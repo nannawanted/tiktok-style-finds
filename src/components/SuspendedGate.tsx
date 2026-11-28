@@ -36,7 +36,7 @@ export function SuspendedGate() {
 
   async function exportData() {
     setBusy(true);
-    const ok = await downloadMyData();
+    const ok = await downloadMyData(t, lang);
     setBusy(false);
     if (ok) toast.success(t("settings.exportDone"));
     else toast.error(t("settings.exportError"));

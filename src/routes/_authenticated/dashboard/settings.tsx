@@ -32,7 +32,7 @@ export const Route = createFileRoute("/_authenticated/dashboard/settings")({
 
 function Settings() {
   const { user } = useAuth();
-  const { t } = useTranslation();
+  const { t, lang } = useTranslation();
   const qc = useQueryClient();
   const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
@@ -50,7 +50,7 @@ function Settings() {
   // RGPD : télécharger toutes ses données (fichier JSON)
   async function downloadMyData() {
     setExporting(true);
-    const ok = await downloadMyDataFile();
+    const ok = await downloadMyDataFile(t, lang);
     setExporting(false);
     if (ok) toast.success(t("settings.exportDone"));
     else toast.error(t("settings.exportError"));
