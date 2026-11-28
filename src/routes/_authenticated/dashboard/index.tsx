@@ -9,7 +9,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { toast } from "sonner";
 import { VisualIndexer } from "@/components/vitrine/VisualIndexer";
 import { REPORT_ALERT_THRESHOLD, useModerationQueue, useMyAccountStatus, usePinPost } from "@/lib/social";
-import { ArrowUpRight, BarChart3, ShieldAlert, ExternalLink, Eye, Heart, Link2, MoreHorizontal, MousePointerClick, Pencil, Pin, PinOff, Plus, Settings, Shirt, Trash2 } from "lucide-react";
+import { ArrowUpRight, BarChart3, ShieldAlert, ExternalLink, Eye, EyeOff, Heart, Link2, MoreHorizontal, MousePointerClick, Pencil, Pin, PinOff, Plus, Settings, Shirt, Trash2 } from "lucide-react";
 import { Avatar } from "@/components/vitrine/OutfitCard";
 import { absoluteUrl, outfitPath, profilePath } from "@/lib/site";
 import {
@@ -43,7 +43,7 @@ function Dashboard() {
     queryFn: async () => {
       const { data, error } = await supabase
         .from("posts")
-        .select("id, title, cover_image, created_at, views, pinned_at, products(id)")
+        .select("id, title, cover_image, created_at, views, pinned_at, hidden_at, products(id)")
         .eq("creator_id", user!.id)
         .order("created_at", { ascending: false });
       if (error) throw error;
@@ -269,6 +269,13 @@ function Dashboard() {
                   <span className="absolute left-2 top-2 rounded-full bg-surface/95 px-2.5 py-1 text-[11px] font-bold">
                     {pieces} {pieces > 1 ? t("card.pieces") : t("card.piece")}
                   </span>
+                  {p.hidden_at && (
+                    <span className="pointer-events-none absolute inset-0 z-[1] flex items-center justify-center bg-ink/50 p-3">
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-surface px-3 py-1.5 text-center text-xs font-bold text-foreground shadow-md">
+                        <EyeOff className="h-3.5 w-3.5 shrink-0" aria-hidden="true" /> {t("card.hiddenBadge")}
+                      </span>
+                    </span>
+                  )}
                   {p.pinned_at && (
                     <span className="absolute right-2 top-2 flex h-7 w-7 items-center justify-center rounded-full bg-ink text-surface" aria-label={t("profile.pinned")}>
                       <Pin className="h-3.5 w-3.5" aria-hidden="true" />

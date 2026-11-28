@@ -90,7 +90,10 @@ function toCreatorCard(row: {
   };
 }
 
-async function withAvatars(rows: RawOutfit[]): Promise<OutfitCard[]> {
+async function withAvatars(allRows: RawOutfit[], includeHidden = false): Promise<OutfitCard[]> {
+  // Un look masqué par la modération n'apparaît dans aucun fil, même pour son créateur
+  // (il ne le voit que sur son profil, son Studio et la page du look, avec un bandeau)
+  const rows = includeHidden ? allRows : allRows.filter((r) => !r.hidden_at);
   const names = [...new Set(rows.map((r) => r.creator_username))];
   const avatars = new Map<string, string | null>();
   const likes = new Map<string, number>();
@@ -159,6 +162,8 @@ export async function fetchOutfits(opts: {
   limit?: number;
   creatorIds?: string[];
   excludeId?: string;
+  /** Profil du créateur lui-même : inclure ses looks masqués (avec bandeau) */
+  includeHidden?: boolean;
 }): Promise<OutfitCard[]> {
   let query = supabase.from("posts").select(OUTFIT_COLUMNS);
   if (opts.style) query = query.contains("styles", [opts.style]);
@@ -173,7 +178,7 @@ export async function fetchOutfits(opts: {
   query = query.order("created_at", { ascending: false });
   const { data, error } = await query.limit(opts.limit ?? 30);
   if (error) throw error;
-  return withAvatars((data ?? []) as RawOutfit[]);
+  return withAvatars((data ?? []) as RawOutfit[], opts.includeHidden);
 }
 
 /** Tenues proches : mêmes styles d'abord, puis les plus récentes pour compléter. */

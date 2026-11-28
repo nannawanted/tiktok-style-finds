@@ -94,7 +94,7 @@ function ProfileContent() {
   const ownLooks = useQuery({
     queryKey: ["own-looks", creator.id],
     enabled: isOwner,
-    queryFn: () => fetchOutfits({ creatorIds: [creator.id], sort: "latest", limit: 300 }),
+    queryFn: () => fetchOutfits({ creatorIds: [creator.id], sort: "latest", limit: 300, includeHidden: true }),
   });
   const outfits = isOwner && ownLooks.data ? ownLooks.data : publicOutfits;
   const [uploading, setUploading] = useState(false);
