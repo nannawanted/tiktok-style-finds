@@ -1,5 +1,3 @@
-import { Link } from "@tanstack/react-router";
-import { Sparkles } from "lucide-react";
 import { useTranslation } from "@/lib/i18n";
 import { useAuth } from "@/lib/auth-context";
 import { useFollowedIds, useFriendIds, useLikedStyles, useMyInterests } from "@/lib/social";
@@ -8,6 +6,7 @@ import type { StyleKey } from "@/lib/styles";
 import { StyleChips } from "./StyleChips";
 import { EmptyBox } from "./EmptyBox";
 import { InfiniteOutfitFeed } from "./InfiniteOutfitFeed";
+import { CompleteProfileCard } from "./CompleteProfileCard";
 import { FeedRefresher } from "./FeedRefresher";
 
 /**
@@ -87,14 +86,7 @@ export function FeedSection({
           <EmptyBox text={t("home2.loginToFollow")} action={{ to: "/login", label: t("nav2.login") }} />
         ) : (
           <>
-            {tab === "foryou" && user && interests && interests.length === 0 && (
-              <Link
-                to="/dashboard/settings"
-                className="mb-5 flex items-center gap-3 rounded-2xl border border-dashed border-border bg-surface/60 px-4 py-3 text-sm font-semibold hover:bg-surface"
-              >
-                <Sparkles className="h-5 w-5 text-primary" aria-hidden="true" /> {t("engage.personalize")} →
-              </Link>
-            )}
+            {tab === "foryou" && user && <CompleteProfileCard />}
             <InfiniteOutfitFeed
               key={`${scope}-${tab}-${style ?? "all"}`}
               queryKey={[scope, tab, style ?? null, tab === "foryou" ? signalsKey : "", tab === "following" || tab === "friends" ? creatorIds.join(",") : ""]}
