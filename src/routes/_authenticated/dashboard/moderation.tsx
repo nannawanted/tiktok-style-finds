@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { BackButton } from "@/components/BackButton";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { ArrowLeft, Ban, Check, ExternalLink, ShieldAlert, Trash2, FileText } from "lucide-react";
 import { toast } from "sonner";
@@ -93,9 +94,7 @@ function Moderation() {
   return (
     <main className="mx-auto max-w-3xl px-4 pb-8 pt-4 md:pt-8">
       <div className="flex items-center gap-3">
-        <Link to="/dashboard" aria-label={t("studio.back")} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-surface">
-          <ArrowLeft className="h-5 w-5" aria-hidden="true" />
-        </Link>
+        <BackButton fallback="/dashboard" />
         <h1 className="font-display text-3xl font-bold">{t("moderation.title")}</h1>
         <Link to="/dashboard/dossier" className="ml-auto flex h-11 items-center gap-1.5 rounded-full bg-surface px-4 text-sm font-semibold">
           <FileText className="h-4 w-4" aria-hidden="true" /> {t("dossier.navLink")}

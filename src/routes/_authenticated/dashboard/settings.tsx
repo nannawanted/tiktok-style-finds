@@ -1,4 +1,5 @@
 import { downloadMyData as downloadMyDataFile } from "@/lib/export-data";
+import { BackButton } from "@/components/BackButton";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState, useRef } from "react";
 import { supabase } from "@/integrations/supabase/client";
@@ -165,6 +166,7 @@ function Settings() {
       setForm(saved);
       initialRef.current = JSON.stringify(saved);
       qc.invalidateQueries({ queryKey: ["my-interests"] });
+      qc.invalidateQueries({ queryKey: ["profile-completion"] });
       qc.invalidateQueries({ queryKey: ["feed"] });
     }
     setLoading(false);
@@ -181,9 +183,7 @@ function Settings() {
   return (
     <main className={`mx-auto max-w-2xl px-4 pt-4 md:pt-8 ${dirty ? "pb-36" : "pb-8"}`}>
       <div className="mb-5 flex items-center gap-3">
-        <Link to="/dashboard" aria-label={t("studio.back")} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-surface transition-transform active:scale-95">
-          <ArrowLeft className="h-5 w-5" aria-hidden="true" />
-        </Link>
+        <BackButton fallback="/dashboard" />
         <h1 className="font-display text-3xl font-bold">{t("settings.title")}</h1>
       </div>
 

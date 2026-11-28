@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { BackButton } from "@/components/BackButton";
 import { ArrowLeft } from "lucide-react";
 import { useTranslation } from "@/lib/i18n";
 
@@ -21,9 +22,7 @@ export function StatsHeader({ title, back = "/dashboard", right }: { title: stri
   const { t } = useTranslation();
   return (
     <div className="flex items-center gap-3">
-      <Link to={back} aria-label={t("studio.back")} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-surface">
-        <ArrowLeft className="h-5 w-5" aria-hidden="true" />
-      </Link>
+      <BackButton fallback={back} />
       <h1 className="font-display min-w-0 flex-1 truncate text-3xl font-bold">{title}</h1>
       {right}
     </div>

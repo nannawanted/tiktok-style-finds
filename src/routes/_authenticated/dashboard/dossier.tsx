@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { BackButton } from "@/components/BackButton";
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowLeft, Loader2, Printer, Search, ShieldCheck, ShieldX } from "lucide-react";
@@ -67,9 +68,7 @@ function DossierPage() {
   return (
     <main className="mx-auto max-w-3xl px-4 pb-10 pt-4 md:pt-8">
       <div className="flex items-center gap-3" data-no-print>
-        <Link to="/dashboard/moderation" aria-label={t("studio.back")} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-surface">
-          <ArrowLeft className="h-5 w-5" aria-hidden="true" />
-        </Link>
+        <BackButton fallback="/dashboard/moderation" />
         <h1 className="font-display text-3xl font-bold">{t("dossier.title")}</h1>
       </div>
       <p className="mt-2 text-sm text-foreground/70" data-no-print>
