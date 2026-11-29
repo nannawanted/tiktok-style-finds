@@ -1,5 +1,5 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { ArrowRight, Play } from "lucide-react";
+import { ArrowRight, Camera, Play } from "lucide-react";
 import { useTranslation } from "@/lib/i18n";
 import { useAuth } from "@/lib/auth-context";
 import { useCreatorSuggestions } from "@/lib/social";
@@ -64,7 +64,15 @@ function HeroCollage({ outfits }: { outfits: OutfitCard[] }) {
             {mid && o && (
               <>
                 <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full bg-ink/85 px-2.5 py-1 text-[11px] font-semibold text-surface">
-                  <Play className="h-3 w-3 fill-current" aria-hidden="true" /> {t("card.video")}
+                  {o.tiktok_url ? (
+                    <>
+                      <Play className="h-3 w-3 fill-current" aria-hidden="true" /> {t("card.video")}
+                    </>
+                  ) : (
+                    <>
+                      <Camera className="h-3 w-3" aria-hidden="true" /> {t("card.photo")}
+                    </>
+                  )}
                 </span>
                 <span className="absolute inset-x-3 bottom-3 rounded-xl bg-surface/95 px-3 py-2 text-left">
                   <span className="block truncate text-xs font-bold text-foreground">{o.title}</span>
