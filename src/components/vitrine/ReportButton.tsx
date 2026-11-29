@@ -13,6 +13,10 @@ const REASONS: { key: string; label: TKey; hint: TKey }[] = [
   { key: "scam", label: "report.scam", hint: "report.scamHint" },
   { key: "shocking", label: "report.shocking", hint: "report.shockingHint" },
   { key: "stolen_photo", label: "report.stolen", hint: "report.stolenHint" },
+  { key: "my_image", label: "report.myImage", hint: "report.myImageHint" },
+  { key: "counterfeit", label: "report.counterfeit", hint: "report.counterfeitHint" },
+  { key: "impersonation", label: "report.impersonation", hint: "report.impersonationHint" },
+  { key: "harassment", label: "report.harassment", hint: "report.harassmentHint" },
   { key: "off_topic", label: "report.offTopic", hint: "report.offTopicHint" },
   { key: "underage", label: "report.underage", hint: "report.underageHint" },
 ];

@@ -229,6 +229,8 @@ function OutfitPage() {
               <PieceRow key={p.id} p={p} i={i} />
             ))}
           </div>
+          {/* Comme Google Shopping : le prix vient du site du vendeur et peut changer */}
+          {products.some((p) => p.price) && <p className="mt-2 text-xs text-muted-foreground">{t("priceNote.text")}</p>}
 
           {products.length > 0 && (
             <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-foreground/50">

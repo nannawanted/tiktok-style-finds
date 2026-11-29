@@ -29,7 +29,12 @@ export function SuspendedGate() {
   if (!user || !status?.blocked || ALLOWED.test(pathname)) return null;
 
   const notice = notices?.find((n) => n.kind === "account_blocked");
-  const reason = notice?.data?.reason === "copyright" ? t("suspended.reasonCopyright") : t("suspended.reasonRules");
+  const reason =
+    notice?.data?.reason === "copyright"
+      ? t("suspended.reasonCopyright")
+      : notice?.data?.reason === "age"
+        ? t("suspended.reasonAge")
+        : t("suspended.reasonRules");
   const since = status.blocked_at
     ? new Date(status.blocked_at).toLocaleDateString(lang === "en" ? "en-GB" : "fr-BE", { day: "numeric", month: "long", year: "numeric" })
     : "";

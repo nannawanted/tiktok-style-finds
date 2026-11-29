@@ -3,8 +3,8 @@ import { AFFILIATE_ENABLED } from "@/lib/features";
 /** Version des conditions d'utilisation en vigueur (= date de dernière mise à jour affichée sur /conditions). */
 export const TERMS_VERSION = "2026-11-10";
 /** Date affichée en haut des pages juridiques. */
-export const LEGAL_UPDATED = "10 novembre 2026";
-export const LEGAL_UPDATED_EN = "10 November 2026";
+export const LEGAL_UPDATED = "29 novembre 2026";
+export const LEGAL_UPDATED_EN = "29 November 2026";
 /** Date de mise à jour dans la langue affichée. */
 export const legalUpdated = (lang: string) => (lang === "en" ? LEGAL_UPDATED_EN : LEGAL_UPDATED);
 

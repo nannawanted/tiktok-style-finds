@@ -172,6 +172,8 @@ function PrivacyPage() {
             <li><strong>PostHog</strong> : statistiques de fréquentation — hébergé dans l'Union européenne.</li>
             <li><strong>Sightengine</strong> (France) : vérification automatique des photos.</li>
             <li><strong>Sentry</strong> (États-Unis) : suivi des erreurs techniques.</li>
+            <li><strong>Retool</strong> (États-Unis) : outil de modération utilisé par l'équipe pour traiter les signalements ; il affiche les données nécessaires à la décision (looks signalés, nom d'utilisateur, motif).</li>
+            <li><strong>Microlink</strong> : lecture des pages produits (nom, image, prix) à partir des liens collés par les créateurs ; il ne reçoit que l'adresse de la page produit, aucune donnée sur vous.</li>
             <li><strong>Resend</strong> (États-Unis) : envoi des e-mails liés à la modération, quand cet envoi est activé.</li>
             <li><strong>Cloudflare Turnstile</strong> (États-Unis) : à l'inscription seulement, vérification anti-robot ; Cloudflare reçoit des informations techniques sur votre navigateur et votre adresse IP.</li>
             <li><strong>Have I Been Pwned</strong> : à l'inscription, pour refuser un mot de passe déjà volé ailleurs, seuls les 5 premiers caractères d'une empreinte chiffrée du mot de passe sont envoyés — jamais le mot de passe, ni aucune donnée sur vous.</li>
@@ -185,13 +187,19 @@ function PrivacyPage() {
     {
       id: "transferts",
       title: "Transferts hors de l'Union européenne",
-      short: "Quatre prestataires sont américains, sous un cadre reconnu par la Commission européenne.",
+      short: "Cinq prestataires sont américains, sous des garanties reconnues par la Commission européenne.",
       body: (
-        <p>
-          Vercel, Sentry, Resend et Cloudflare sont des sociétés américaines. Elles sont certifiées au cadre de protection des données
-          UE–États-Unis (« Data Privacy Framework »), reconnu par la Commission européenne comme offrant un niveau de
-          protection adéquat (décision d'adéquation du 10 juillet 2023).
-        </p>
+        <>
+          <p>
+            Vercel, Sentry, Resend et Cloudflare sont des sociétés américaines. Elles sont certifiées au cadre de protection des données
+            UE–États-Unis (« Data Privacy Framework »), reconnu par la Commission européenne comme offrant un niveau de
+            protection adéquat (décision d'adéquation du 10 juillet 2023).
+          </p>
+          <p>
+            Retool est aussi une société américaine. Les transferts vers Retool sont encadrés par les clauses contractuelles types
+            adoptées par la Commission européenne (article 46 du RGPD), prévues dans son accord de traitement des données.
+          </p>
+        </>
       ),
     },
     {
@@ -454,6 +462,8 @@ function privacyEn(): LegalSection[] {
             <li><strong>PostHog</strong>: audience statistics — hosted in the European Union.</li>
             <li><strong>Sightengine</strong> (France): automated photo checks.</li>
             <li><strong>Sentry</strong> (United States): technical error tracking.</li>
+            <li><strong>Retool</strong> (United States): moderation tool used by the team to handle reports; it shows the data needed for the decision (reported looks, username, reason).</li>
+            <li><strong>Microlink</strong>: reading product pages (name, image, price) from links pasted by creators; it only receives the product page address, no data about you.</li>
             <li><strong>Resend</strong> (United States): sending moderation-related emails, when this sending is enabled.</li>
             <li><strong>Cloudflare Turnstile</strong> (United States): only at sign-up, robot check; Cloudflare receives technical information about your browser and your IP address.</li>
             <li><strong>Have I Been Pwned</strong>: at sign-up, to refuse a password already stolen elsewhere, only the first 5 characters of an encrypted fingerprint of the password are sent — never the password, nor any data about you.</li>
@@ -467,13 +477,19 @@ function privacyEn(): LegalSection[] {
     {
       id: "transferts",
       title: "Transfers outside the European Union",
-      short: "Four providers are American, under a framework recognised by the European Commission.",
+      short: "Five providers are American, under safeguards recognised by the European Commission.",
       body: (
-        <p>
-          Vercel, Sentry, Resend and Cloudflare are American companies. They are certified under the EU–US Data Privacy
-          Framework, recognised by the European Commission as providing an adequate level of protection (adequacy decision
-          of 10 July 2023).
-        </p>
+        <>
+          <p>
+            Vercel, Sentry, Resend and Cloudflare are American companies. They are certified under the EU–US Data Privacy
+            Framework, recognised by the European Commission as providing an adequate level of protection (adequacy decision
+            of 10 July 2023).
+          </p>
+          <p>
+            Retool is also an American company. Transfers to Retool are covered by the standard contractual clauses adopted
+            by the European Commission (Article 46 GDPR), included in its data processing agreement.
+          </p>
+        </>
       ),
     },
     {

@@ -24,6 +24,10 @@ const REASON_LABEL: Record<string, TKey> = {
   stolen_photo: "report.stolen",
   underage: "report.underage",
   off_topic: "report.offTopic",
+  my_image: "report.myImage",
+  counterfeit: "report.counterfeit",
+  impersonation: "report.impersonation",
+  harassment: "report.harassment",
 };
 
 function ReasonCounts({ postId }: { postId: string }) {

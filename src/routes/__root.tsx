@@ -22,6 +22,7 @@ import { OfflineBanner } from "../components/OfflineBanner";
 import { AnalyticsTracker } from "../components/AnalyticsTracker";
 import { TwoFactorGate } from "../components/TwoFactor";
 import { TermsGate } from "../components/TermsGate";
+import { AccountCheckGate } from "../components/AccountCheckGate";
 import { NavProgress } from "../components/NavProgress";
 import { AuthPromptHost } from "../components/AuthPrompt";
 import { SuspendedGate } from "../components/SuspendedGate";
@@ -142,6 +143,7 @@ function RootComponent() {
             <AnalyticsTracker />
             <TwoFactorGate />
             <TermsGate />
+            <AccountCheckGate />
             <AuthPromptHost />
             <SuspendedGate />
             <InterestsDialog />
