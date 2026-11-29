@@ -208,3 +208,8 @@
   body { background: #fff !important; }
   @page { margin: 12mm; }
 }
+
+/* Version des fichiers de style : à augmenter si un ancien fichier doit être retéléchargé partout. */
+:root {
+  --wf-assets-version: 2;
+}

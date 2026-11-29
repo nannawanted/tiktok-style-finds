@@ -73,8 +73,33 @@ function withSecurityHeaders(response: Response, request?: Request): Response {
   return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
 }
 
+// Un fichier /assets/… qui arrive jusqu'ici n'existe pas (les vrais sont servis directement par Vercel).
+// Ça arrive pendant un déploiement : la nouvelle page demande un fichier pas encore disponible partout.
+// On répond « introuvable » SANS mise en cache, sinon le navigateur garderait l'erreur
+// (et un site sans style) pendant un an à cause de la règle « immutable » des fichiers /assets/.
+function missingAsset(request: Request): Response | null {
+  let path = "";
+  try {
+    path = new URL(request.url).pathname;
+  } catch {
+    return null;
+  }
+  if (!path.startsWith("/assets/")) return null;
+  return new Response("Not found", {
+    status: 404,
+    headers: {
+      "content-type": "text/plain; charset=utf-8",
+      "cache-control": "no-store, max-age=0",
+      "cdn-cache-control": "no-store",
+      "vercel-cdn-cache-control": "no-store",
+    },
+  });
+}
+
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
+    const notFoundAsset = missingAsset(request);
+    if (notFoundAsset) return notFoundAsset;
     try {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
