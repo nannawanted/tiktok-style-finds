@@ -42,20 +42,34 @@ async function normalizeCatastrophicSsrResponse(response: Response): Promise<Res
   });
 }
 
-// En-têtes de sécurité sur chaque page. Pas de X-Frame-Options : l'aperçu Lovable
-// affiche le site dans un cadre, on autorise seulement nos domaines et Lovable.
+// En-têtes de sécurité sur chaque page.
 const SECURITY_HEADERS: Record<string, string> = {
   "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
   "X-Content-Type-Options": "nosniff",
   "Referrer-Policy": "strict-origin-when-cross-origin",
   "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
-  "Content-Security-Policy":
-    "frame-ancestors 'self' https://lovable.dev https://*.lovable.dev https://*.lovable.app https://*.lovableproject.com; base-uri 'self'; object-src 'none'",
 };
 
-function withSecurityHeaders(response: Response): Response {
+// Anti-« clickjacking » : en production, aucun site ne peut afficher le nôtre dans un cadre
+// (n'importe qui peut créer une appli *.lovable.app, donc on ne les autorise pas sur le vrai site).
+// Seul l'aperçu de l'éditeur Lovable, qui tourne sur ses propres adresses, garde le droit de cadre.
+const LOVABLE_PREVIEW_HOST = /(^|\.)(lovableproject\.com|lovable\.app|lovable\.dev)$/i;
+const CSP_PRODUCTION = "frame-ancestors 'none'; base-uri 'self'; object-src 'none'";
+const CSP_LOVABLE_PREVIEW =
+  "frame-ancestors 'self' https://lovable.dev https://*.lovable.dev; base-uri 'self'; object-src 'none'";
+
+function withSecurityHeaders(response: Response, request?: Request): Response {
   const headers = new Headers(response.headers);
   for (const [k, v] of Object.entries(SECURITY_HEADERS)) if (!headers.has(k)) headers.set(k, v);
+  let host = "";
+  try {
+    host = request ? new URL(request.url).hostname : "";
+  } catch {
+    host = "";
+  }
+  const isLovablePreview = LOVABLE_PREVIEW_HOST.test(host);
+  if (!headers.has("Content-Security-Policy")) headers.set("Content-Security-Policy", isLovablePreview ? CSP_LOVABLE_PREVIEW : CSP_PRODUCTION);
+  if (!isLovablePreview && !headers.has("X-Frame-Options")) headers.set("X-Frame-Options", "DENY");
   return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
 }
 
@@ -64,7 +78,7 @@ export default {
     try {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
-      return withSecurityHeaders(await normalizeCatastrophicSsrResponse(response));
+      return withSecurityHeaders(await normalizeCatastrophicSsrResponse(response), request);
     } catch (error) {
       await captureServerError(error, { boundary: "server_fetch_catch" });
       console.error(error);
@@ -73,6 +87,7 @@ export default {
           status: 500,
           headers: { "content-type": "text/html; charset=utf-8" },
         }),
+        request,
       );
     }
   },
