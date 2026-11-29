@@ -10,13 +10,14 @@ import { useCollectionActions, useCollections } from "@/lib/social";
 import { OutfitGrid, OutfitGridSkeleton } from "@/components/vitrine/OutfitCard";
 import { EmptyBox } from "@/components/vitrine/EmptyBox";
 
+import { BRAND_COMPACT } from "@/lib/site";
 type Search = { collection?: string };
 
 export const Route = createFileRoute("/_authenticated/enregistres")({
   validateSearch: (s: Record<string, unknown>): Search => ({
     collection: typeof s.collection === "string" && /^[0-9a-f-]{36}$/i.test(s.collection) ? s.collection : undefined,
   }),
-  head: () => ({ meta: [{ title: "Mes tenues enregistrées | WantedFashion" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({ meta: [{ title: `Mes tenues enregistrées | ${BRAND_COMPACT}` }, { name: "robots", content: "noindex" }] }),
   component: SavedPage,
 });
 

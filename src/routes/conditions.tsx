@@ -4,8 +4,9 @@ import { PUBLISHER_NAME, legalUpdated } from "@/lib/legal";
 import { useTranslation } from "@/lib/i18n";
 import { ContactMail, LegalPage, type LegalSection } from "@/components/legal/LegalPage";
 
+import { BRAND_NAME } from "@/lib/site";
 export const Route = createFileRoute("/conditions")({
-  head: () => ({ meta: [{ title: "Conditions d'utilisation — Wanted Fashion" }] }),
+  head: () => ({ meta: [{ title: `Conditions d'utilisation — ${BRAND_NAME}` }] }),
   component: TermsPage,
 });
 
@@ -25,21 +26,21 @@ function TermsPage() {
         <>
           {AFFILIATE_ENABLED ? (
             <p>
-              Wanted Fashion permet à des créateurs de publier des tenues avec des liens d'achat vers des marques
-              partenaires. Wanted Fashion touche une commission sur les ventes réalisées via ces liens, et en reverse une
+              {BRAND_NAME} permet à des créateurs de publier des tenues avec des liens d'achat vers des marques
+              partenaires. {BRAND_NAME} touche une commission sur les ventes réalisées via ces liens, et en reverse une
               partie au créateur concerné.
             </p>
           ) : (
             <p>
-              Wanted Fashion permet à des créateurs de publier leurs tenues avec des liens vers les vêtements portés, sur
-              les sites des marques. Wanted Fashion ne touche aucune commission sur ces liens et ne verse aucun argent aux
+              {BRAND_NAME} permet à des créateurs de publier leurs tenues avec des liens vers les vêtements portés, sur
+              les sites des marques. {BRAND_NAME} ne touche aucune commission sur ces liens et ne verse aucun argent aux
               créateurs. L'utilisation du site est gratuite.
             </p>
           )}
           <p>
             Le site est édité depuis la Belgique{PUBLISHER_NAME ? ` par ${PUBLISHER_NAME}` : ""} (voir{" "}
             {PUBLISHER_NAME ? <Link to="/mentions-legales">Mentions légales</Link> : "le point de contact plus bas"}). En
-            utilisant Wanted Fashion, vous acceptez ces conditions, nos{" "}
+            utilisant {BRAND_NAME}, vous acceptez ces conditions, nos{" "}
             <Link to="/regles">Règles de la communauté</Link> et notre{" "}
             <Link to="/confidentialite">Politique de confidentialité</Link>.
           </p>
@@ -48,12 +49,12 @@ function TermsPage() {
     },
     {
       id: "age",
-      title: "Qui peut utiliser Wanted Fashion",
+      title: `Qui peut utiliser ${BRAND_NAME}`,
       short: "Il faut avoir 18 ans ou plus pour créer un compte.",
       body: (
         <>
           <p>
-            Wanted Fashion est réservé aux personnes de <strong>18 ans et plus</strong>. À l'inscription, vous indiquez
+            {BRAND_NAME} est réservé aux personnes de <strong>18 ans et plus</strong>. À l'inscription, vous indiquez
             votre date de naissance et une adresse e-mail valide. Donner une fausse date de naissance est interdit : si un
             compte appartient à une personne de moins de 18 ans, il est suspendu. Tout le monde peut nous signaler un
             compte qui semble appartenir à une personne mineure.
@@ -87,7 +88,7 @@ function TermsPage() {
         <>
           <p>
             Vous restez propriétaire du contenu que vous publiez (photos, vidéos, descriptions). En le publiant, vous
-            accordez à Wanted Fashion une autorisation gratuite, non exclusive et valable dans le monde entier pour
+            accordez à {BRAND_NAME} une autorisation gratuite, non exclusive et valable dans le monde entier pour
             l'héberger, le reproduire (par exemple en créer des miniatures), l'afficher publiquement sur le site et dans
             les aperçus de partage, et l'analyser avec des outils automatiques (vérification des contenus, suggestions de
             looks qui se ressemblent). Cette autorisation sert uniquement à faire fonctionner le site ; elle prend fin
@@ -99,7 +100,7 @@ function TermsPage() {
             liens produits réels et à ne pas tenter de fausser les statistiques du site (vues, clics).
           </p>
           <p>
-            Le nom Wanted Fashion, son logo et le design du site nous appartiennent : ne les utilisez pas d'une façon qui
+            Le nom {BRAND_NAME}, son logo et le design du site nous appartiennent : ne les utilisez pas d'une façon qui
             pourrait faire croire à un lien avec nous.
           </p>
         </>
@@ -185,12 +186,12 @@ function TermsPage() {
       short: "On ne vend rien : un achat se fait directement chez la marque.",
       body: (
         <p>
-          Wanted Fashion ne vend rien. Un achat fait après avoir cliqué sur un lien se passe directement entre vous et la
+          {BRAND_NAME} ne vend rien. Un achat fait après avoir cliqué sur un lien se passe directement entre vous et la
           marque ou la boutique : c'est elle qui est responsable du produit, de son prix, de la livraison, des retours et
           de votre droit de rétractation. Nous vérifions les liens au moment de leur publication, mais nous ne contrôlons
           pas les sites des marques et ne garantissons pas que le produit, son prix ou sa disponibilité n'ont pas changé.
           {AFFILIATE_ENABLED &&
-            " Les liens affiliés sont signalés « Lien affilié » : le créateur et Wanted Fashion peuvent toucher une commission si vous achetez, sans surcoût pour vous."}
+            ` Les liens affiliés sont signalés « Lien affilié » : le créateur et ${BRAND_NAME} peuvent toucher une commission si vous achetez, sans surcoût pour vous.`}
         </p>
       ),
     },
@@ -200,13 +201,13 @@ function TermsPage() {
       short: "Le créateur reçoit la moitié de la commission, après un délai de sécurité de 30 jours.",
       body: (
         <ul>
-          <li>La part reversée au créateur est de 50 % de la commission perçue par Wanted Fashion sur chaque vente.</li>
+          <li>La part reversée au créateur est de 50 % de la commission perçue par {BRAND_NAME} sur chaque vente.</li>
           <li>
             Une vente n'est comptée comme définitive qu'après un délai de sécurité de 30 jours à compter de sa détection,
             le temps de vérifier qu'elle n'est pas annulée ou remboursée par la marque.
           </li>
           <li>
-            Wanted Fashion peut retenir ou refuser une commission en cas de suspicion raisonnable de fraude (auto-achat,
+            {BRAND_NAME} peut retenir ou refuser une commission en cas de suspicion raisonnable de fraude (auto-achat,
             fausse déclaration de vente, activité anormale).
           </li>
         </ul>
@@ -307,12 +308,12 @@ function TermsPage() {
       title={en ? "Terms of use" : "Conditions d'utilisation"}
       updated={legalUpdated(lang)}
       essentials={en ? [
-        "Wanted Fashion is for people aged 18 and over.",
+        `${BRAND_NAME} is for people aged 18 and over.`,
         "Your photos remain yours: you only allow us to display them to run the site.",
         "We don't sell anything: purchases are made directly with the brand.",
         "A person decides on every removal, and you can always appeal.",
       ] : [
-        "Wanted Fashion est réservé aux 18 ans et plus.",
+        `${BRAND_NAME} est réservé aux 18 ans et plus.`,
         "Tes photos restent à toi : tu nous autorises seulement à les afficher pour faire marcher le site.",
         "On ne vend rien : un achat se fait directement chez la marque.",
         "Une personne décide de chaque retrait, et tu peux toujours contester.",
@@ -335,20 +336,20 @@ function termsEn(): (LegalSection | false)[] {
         <>
           {AFFILIATE_ENABLED ? (
             <p>
-              Wanted Fashion lets creators publish outfits with shopping links to partner brands. Wanted Fashion earns a
+              {BRAND_NAME} lets creators publish outfits with shopping links to partner brands. {BRAND_NAME} earns a
               commission on sales made through these links and passes part of it on to the creator concerned.
             </p>
           ) : (
             <p>
-              Wanted Fashion lets creators publish their outfits with links to the clothes they wear, on the brands'
-              websites. Wanted Fashion earns no commission on these links and pays no money to creators. Using the site is
+              {BRAND_NAME} lets creators publish their outfits with links to the clothes they wear, on the brands'
+              websites. {BRAND_NAME} earns no commission on these links and pays no money to creators. Using the site is
               free.
             </p>
           )}
           <p>
             The site is published from Belgium{PUBLISHER_NAME ? ` by ${PUBLISHER_NAME}` : ""} (see{" "}
             {PUBLISHER_NAME ? <Link to="/mentions-legales">Legal notice</Link> : "the point of contact below"}). By using
-            Wanted Fashion, you accept these terms, our <Link to="/regles">Community guidelines</Link> and our{" "}
+            {BRAND_NAME}, you accept these terms, our <Link to="/regles">Community guidelines</Link> and our{" "}
             <Link to="/confidentialite">Privacy policy</Link>.
           </p>
         </>
@@ -356,12 +357,12 @@ function termsEn(): (LegalSection | false)[] {
     },
     {
       id: "age",
-      title: "Who can use Wanted Fashion",
+      title: `Who can use ${BRAND_NAME}`,
       short: "You must be 18 or over to create an account.",
       body: (
         <>
           <p>
-            Wanted Fashion is for people aged <strong>18 and over</strong>. When you sign up, you give your date of birth
+            {BRAND_NAME} is for people aged <strong>18 and over</strong>. When you sign up, you give your date of birth
             and a valid email address. Giving a false date of birth is prohibited: if an account belongs to a person under
             18, it is suspended. Anyone can report an account that seems to belong to a minor.
           </p>
@@ -394,7 +395,7 @@ function termsEn(): (LegalSection | false)[] {
         <>
           <p>
             You remain the owner of the content you publish (photos, videos, descriptions). By publishing it, you grant
-            Wanted Fashion a free, non-exclusive, worldwide permission to host it, reproduce it (for example to create
+            {BRAND_NAME} a free, non-exclusive, worldwide permission to host it, reproduce it (for example to create
             thumbnails), display it publicly on the site and in share previews, and analyse it with automated tools
             (content checks, suggestions of similar looks). This permission is used only to run the site; it ends when you
             delete the content or your account.
@@ -405,7 +406,7 @@ function termsEn(): (LegalSection | false)[] {
             product links and not to try to distort the site's statistics (views, clicks).
           </p>
           <p>
-            The Wanted Fashion name, its logo and the site's design belong to us: don't use them in a way that could
+            The {BRAND_NAME} name, its logo and the site's design belong to us: don't use them in a way that could
             suggest a connection with us.
           </p>
         </>
@@ -487,12 +488,12 @@ function termsEn(): (LegalSection | false)[] {
       short: "We don't sell anything: purchases are made directly with the brand.",
       body: (
         <p>
-          Wanted Fashion doesn't sell anything. A purchase made after clicking a link takes place directly between you and
+          {BRAND_NAME} doesn't sell anything. A purchase made after clicking a link takes place directly between you and
           the brand or shop: it is responsible for the product, its price, delivery, returns and your right of withdrawal.
           We check links when they are published, but we don't control brands' websites and don't guarantee that the
           product, its price or its availability haven't changed.
           {AFFILIATE_ENABLED &&
-            " Affiliate links are marked “Affiliate link”: the creator and Wanted Fashion may earn a commission if you buy, at no extra cost to you."}
+            ` Affiliate links are marked “Affiliate link”: the creator and ${BRAND_NAME} may earn a commission if you buy, at no extra cost to you.`}
         </p>
       ),
     },
@@ -502,13 +503,13 @@ function termsEn(): (LegalSection | false)[] {
       short: "The creator receives half of the commission, after a 30-day security period.",
       body: (
         <ul>
-          <li>The share paid to the creator is 50% of the commission received by Wanted Fashion on each sale.</li>
+          <li>The share paid to the creator is 50% of the commission received by {BRAND_NAME} on each sale.</li>
           <li>
             A sale only counts as final after a security period of 30 days from its detection, to check that it isn't
             cancelled or refunded by the brand.
           </li>
           <li>
-            Wanted Fashion may withhold or refuse a commission in case of reasonable suspicion of fraud (self-purchase,
+            {BRAND_NAME} may withhold or refuse a commission in case of reasonable suspicion of fraud (self-purchase,
             false sale declaration, abnormal activity).
           </li>
         </ul>

@@ -6,6 +6,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth-context";
 import { useTranslation } from "@/lib/i18n";
 
+import { BRAND_COMPACT } from "@/lib/site";
 // Double vérification (2FA) avec une appli d'authentification (Google Authenticator,
 // Microsoft Authenticator, 1Password…), comme Instagram. Gérée par Supabase Auth.
 // Côté serveur, toute action admin exige le code quand la 2FA est activée (fonction admin_ok).
@@ -54,7 +55,7 @@ export function TwoFactorSettings() {
     setBusy(true);
     // Les essais non terminés sont retirés avant d'en commencer un nouveau
     for (const f of (factors ?? []).filter((x) => x.status !== "verified")) await supabase.auth.mfa.unenroll({ factorId: f.id });
-    const { data, error } = await supabase.auth.mfa.enroll({ factorType: "totp", friendlyName: "WantedFashion" });
+    const { data, error } = await supabase.auth.mfa.enroll({ factorType: "totp", friendlyName: `${BRAND_COMPACT}` });
     setBusy(false);
     if (error || !data) {
       toast.error(t("mfa.error"));

@@ -5,7 +5,7 @@ import { useAuth } from "@/lib/auth-context";
 import { useCreatorSuggestions } from "@/lib/social";
 import { fetchCreators, fetchFeedPage, fetchOutfits, type FeedKind, type OutfitCard } from "@/lib/public-data";
 import { isStyleKey, type StyleKey } from "@/lib/styles";
-import { DEFAULT_OG_IMAGE, SITE_URL } from "@/lib/site";
+import { DEFAULT_OG_IMAGE, SITE_URL, BRAND_COMPACT } from "@/lib/site";
 import { CreatorRow } from "@/components/vitrine/CreatorCard";
 import { FeedSection } from "@/components/vitrine/FeedSection";
 
@@ -31,7 +31,7 @@ export const Route = createFileRoute("/")({
   },
   head: () => ({
     meta: [
-      { title: "WantedFashion — Le look de tes créateurs, pièce par pièce" },
+      { title: `${BRAND_COMPACT} — Le look de tes créateurs, pièce par pièce` },
       { name: "description", content: "Retrouve chaque tenue de tes créateurs TikTok et Instagram préférés, avec le lien de chaque vêtement. Streetwear, clean girl, old money…" },
       { property: "og:url", content: SITE_URL },
       { property: "og:image", content: DEFAULT_OG_IMAGE },
@@ -146,6 +146,48 @@ function Home() {
         firstPage={firstPage}
         onChange={(next) => navigate({ search: (prev) => ({ ...prev, ...next }), resetScroll: false, replace: true })}
       />
+
+      {/* Lancement : tant qu'il y a peu de looks, on le dit franchement et on invite les créateurs */}
+      {!style && (firstPage?.length ?? 0) < LAUNCH_THRESHOLD && <LaunchCard loggedIn={!!user} />}
     </main>
+  );
+}
+
+/** En dessous de ce nombre de looks, l'accueil affiche l'encart « On vient d'ouvrir ». */
+const LAUNCH_THRESHOLD = 8;
+
+function LaunchCard({ loggedIn }: { loggedIn: boolean }) {
+  const { t } = useTranslation();
+  return (
+    <section className="mx-auto mb-12 mt-2 max-w-7xl px-4 md:px-6">
+      <div className="fade-up relative overflow-hidden rounded-[28px] bg-ink p-7 text-surface md:p-10">
+        <div className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-primary/40 blur-3xl" aria-hidden="true" />
+        <div className="pointer-events-none absolute -bottom-20 left-10 h-48 w-48 rounded-full bg-[#BFA587]/30 blur-3xl" aria-hidden="true" />
+        <div className="relative max-w-xl">
+          <p className="inline-flex items-center gap-2 text-[13px] font-bold uppercase tracking-[0.14em] text-surface/70">
+            <span className="relative flex h-2 w-2" aria-hidden="true">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-75" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-primary" />
+            </span>
+            {t("launch.eyebrow")}
+          </p>
+          <h2 className="font-display mt-3 text-3xl font-bold leading-tight md:text-4xl">{t("launch.title")}</h2>
+          <p className="mt-3 text-[16px] leading-relaxed text-surface/80">{t("launch.text")}</p>
+          <div className="mt-6 flex flex-wrap items-center gap-3">
+            <Link
+              to={loggedIn ? "/dashboard/post/new" : "/rejoindre"}
+              className="inline-flex h-12 items-center gap-2 rounded-full bg-surface px-6 font-bold text-foreground shadow-lg transition-transform hover:-translate-y-0.5 active:scale-[0.98]"
+            >
+              {loggedIn ? t("launch.ctaPost") : t("launch.ctaCreator")} <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+            {!loggedIn && (
+              <Link to="/rejoindre" hash="join-steps" className="text-sm font-semibold text-surface/80 underline underline-offset-4">
+                {t("launch.how")}
+              </Link>
+            )}
+          </div>
+        </div>
+      </div>
+    </section>
   );
 }

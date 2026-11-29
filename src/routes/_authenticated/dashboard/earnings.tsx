@@ -5,6 +5,7 @@ import { useAuth } from "@/lib/auth-context";
 import { useTranslation } from "@/lib/i18n";
 import { Loader2 } from "lucide-react";
 
+import { BRAND_NAME } from "@/lib/site";
 type EarningRow = {
   id: string;
   creator_share: number | null;
@@ -15,7 +16,7 @@ type EarningRow = {
 };
 
 export const Route = createFileRoute("/_authenticated/dashboard/earnings")({
-  head: () => ({ meta: [{ title: "Mes gains — Wanted Fashion" }] }),
+  head: () => ({ meta: [{ title: `Mes gains — ${BRAND_NAME}` }] }),
   component: EarningsPage,
 });
 

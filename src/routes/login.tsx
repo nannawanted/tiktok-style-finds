@@ -10,10 +10,11 @@ import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
 import { safeRedirect } from "@/components/AuthPrompt";
 
+import { BRAND_NAME } from "@/lib/site";
 export const Route = createFileRoute("/login")({
   ssr: false,
   validateSearch: (s: Record<string, unknown>): { redirect?: string } => ({ redirect: safeRedirect(s.redirect) }),
-  head: () => ({ meta: [{ title: "Connexion — Wanted Fashion" }] }),
+  head: () => ({ meta: [{ title: `Connexion — ${BRAND_NAME}` }] }),
   component: LoginPage,
 });
 

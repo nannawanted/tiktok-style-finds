@@ -2,7 +2,7 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useTranslation } from "@/lib/i18n";
 import { cleanQuery, fetchFeedPage, logSearchClick, searchOutfits, type FeedKind, type OutfitCard } from "@/lib/public-data";
 import { isStyleKey, type StyleKey } from "@/lib/styles";
-import { absoluteUrl } from "@/lib/site";
+import { absoluteUrl, BRAND_COMPACT } from "@/lib/site";
 import { OutfitGrid } from "@/components/vitrine/OutfitCard";
 import { StyleChips } from "@/components/vitrine/StyleChips";
 import { EmptyBox } from "@/components/vitrine/EmptyBox";
@@ -32,8 +32,8 @@ export const Route = createFileRoute("/explorer")({
     const q = (match.search as Search).q;
     return {
       meta: [
-        { title: q ? `${q} — Tenues et créateurs | WantedFashion` : "Explorer les tenues | WantedFashion" },
-        { name: "description", content: "Cherche une tenue, une pièce, une marque ou un créateur mode sur WantedFashion." },
+        { title: q ? `${q} — Tenues et créateurs | ${BRAND_COMPACT}` : `Explorer les tenues | ${BRAND_COMPACT}` },
+        { name: "description", content: `Cherche une tenue, une pièce, une marque ou un créateur mode sur ${BRAND_COMPACT}.` },
         // Les pages de recherche ne doivent pas encombrer Google
         ...(q ? [{ name: "robots", content: "noindex, follow" }] : []),
       ],

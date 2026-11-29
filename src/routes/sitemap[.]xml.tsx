@@ -14,6 +14,7 @@ async function buildSitemap() {
   const body = [
     url(absoluteUrl("/")),
     url(absoluteUrl("/createurs")),
+    url(absoluteUrl("/rejoindre")),
     url(absoluteUrl("/explorer")),
     ...(creators ?? []).filter((c) => c.username).map((c) => url(absoluteUrl(profilePath(c.username!)), c.created_at)),
     ...(posts ?? []).map((p) => url(absoluteUrl(outfitPath(p.id)), p.created_at)),

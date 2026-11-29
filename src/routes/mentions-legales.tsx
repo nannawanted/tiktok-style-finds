@@ -3,8 +3,9 @@ import { PUBLISHER_NAME, legalUpdated } from "@/lib/legal";
 import { useTranslation } from "@/lib/i18n";
 import { ContactMail, LegalPage, type LegalSection } from "@/components/legal/LegalPage";
 
+import { BRAND_NAME } from "@/lib/site";
 export const Route = createFileRoute("/mentions-legales")({
-  head: () => ({ meta: [{ title: "Mentions légales — Wanted Fashion" }] }),
+  head: () => ({ meta: [{ title: `Mentions légales — ${BRAND_NAME}` }] }),
   component: ImprintPage,
 });
 
@@ -20,7 +21,7 @@ function ImprintPage() {
       title: "Éditeur du site",
       body: PUBLISHER_NAME ? (
         <p>
-          Wanted Fashion est édité par <strong>{PUBLISHER_NAME}</strong>, à titre non commercial, en Belgique. Contact :{" "}
+          {BRAND_NAME} est édité par <strong>{PUBLISHER_NAME}</strong>, à titre non commercial, en Belgique. Contact :{" "}
           <ContactMail />.
         </p>
       ) : (
@@ -85,7 +86,7 @@ function imprintEn(): LegalSection[] {
       title: "Publisher of the site",
       body: PUBLISHER_NAME ? (
         <p>
-          Wanted Fashion is published by <strong>{PUBLISHER_NAME}</strong>, on a non-commercial basis, in Belgium. Contact:{" "}
+          {BRAND_NAME} is published by <strong>{PUBLISHER_NAME}</strong>, on a non-commercial basis, in Belgium. Contact:{" "}
           <ContactMail />.
         </p>
       ) : (

@@ -2,6 +2,7 @@ import { supabase } from "@/integrations/supabase/client";
 import type { TKey } from "@/lib/i18n";
 import { makeZip } from "@/lib/zip";
 
+import { BRAND_NAME } from "@/lib/site";
 type T = (key: TKey) => string;
 type Json = Record<string, unknown>;
 
@@ -51,7 +52,7 @@ function readablePage(d: Json, t: T, lang: string): string {
 
   return `<!doctype html>
 <html lang="${esc(lang)}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(t("export.title"))} — Wanted Fashion</title>
+<title>${esc(t("export.title"))} — ${BRAND_NAME}</title>
 <style>
 :root{--bg:#e3d0b5;--card:#f6efe4;--ink:#1d120c;--muted:#6b5240;--brand:#c0392b}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}

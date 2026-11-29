@@ -11,7 +11,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useTranslation } from "@/lib/i18n";
 import { fetchMoreLikeThis, fetchOutfit } from "@/lib/public-data";
 import { styleLabelKey } from "@/lib/styles";
-import { absoluteUrl, clip, DEFAULT_OG_IMAGE, outfitPath, profilePath, SITE_NAME } from "@/lib/site";
+import { absoluteUrl, clip, DEFAULT_OG_IMAGE, outfitPath, profilePath, SITE_NAME, BRAND_COMPACT } from "@/lib/site";
 import { ShareButton } from "@/components/ShareButton";
 import { Avatar } from "@/components/vitrine/OutfitCard";
 import { SaveButton } from "@/components/vitrine/SaveButton";
@@ -246,7 +246,7 @@ function OutfitPage() {
             <AddToCollectionButton postId={id} />
             <ShareButton
               title={post.title}
-              text={`@${post.creator_username} sur WantedFashion`}
+              text={`@${post.creator_username} sur ${BRAND_COMPACT}`}
               url={pageUrl}
               image={post.cover_image}
               label={t("outfit.share")}

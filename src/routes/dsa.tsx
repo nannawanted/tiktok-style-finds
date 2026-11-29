@@ -3,8 +3,9 @@ import { legalUpdated } from "@/lib/legal";
 import { useTranslation } from "@/lib/i18n";
 import { ContactMail, LegalPage, type LegalSection } from "@/components/legal/LegalPage";
 
+import { BRAND_NAME } from "@/lib/site";
 export const Route = createFileRoute("/dsa")({
-  head: () => ({ meta: [{ title: "Services numériques (DSA) — Wanted Fashion" }] }),
+  head: () => ({ meta: [{ title: `Services numériques (DSA) — ${BRAND_NAME}` }] }),
   component: DsaPage,
 });
 
@@ -25,10 +26,10 @@ function DsaPage() {
     {
       id: "service",
       title: "Le service concerné",
-      short: "Wanted Fashion héberge les looks publiés par ses utilisateurs.",
+      short: `${BRAND_NAME} héberge les looks publiés par ses utilisateurs.`,
       body: (
         <p>
-          Wanted Fashion est un service d'hébergement au sens du règlement (UE) 2022/2065 sur les services numériques
+          {BRAND_NAME} est un service d'hébergement au sens du règlement (UE) 2022/2065 sur les services numériques
           (« DSA ») : il stocke et affiche les looks, photos et liens publiés par ses utilisateurs. Cette page rassemble
           les informations prévues par ce règlement.
         </p>
@@ -150,10 +151,10 @@ function DsaPage() {
     {
       id: "transparence",
       title: "Transparence",
-      short: "Wanted Fashion est une très petite plateforme : les obligations des géants ne s'y appliquent pas.",
+      short: `${BRAND_NAME} est une très petite plateforme : les obligations des géants ne s'y appliquent pas.`,
       body: (
         <p>
-          Wanted Fashion est une très petite structure : les obligations que le DSA réserve aux plateformes plus grandes
+          {BRAND_NAME} est une très petite structure : les obligations que le DSA réserve aux plateformes plus grandes
           (rapports de transparence, publication du nombre d'utilisateurs, etc.) ne s'appliquent pas à elle (articles 15
           §2 et 19 du DSA). Elle compte bien moins de 45 millions d'utilisateurs dans l'Union européenne et n'est donc pas
           une « très grande plateforme ». Nous appliquons malgré tout les règles de signalement, de motivation des
@@ -197,10 +198,10 @@ function dsaEn(): LegalSection[] {
     {
       id: "service",
       title: "The service concerned",
-      short: "Wanted Fashion hosts the looks published by its users.",
+      short: `${BRAND_NAME} hosts the looks published by its users.`,
       body: (
         <p>
-          Wanted Fashion is a hosting service within the meaning of Regulation (EU) 2022/2065 on digital services (the
+          {BRAND_NAME} is a hosting service within the meaning of Regulation (EU) 2022/2065 on digital services (the
           “DSA”): it stores and displays the looks, photos and links published by its users. This page brings together
           the information required by that regulation.
         </p>
@@ -320,10 +321,10 @@ function dsaEn(): LegalSection[] {
     {
       id: "transparence",
       title: "Transparency",
-      short: "Wanted Fashion is a very small platform: the obligations of the giants don't apply to it.",
+      short: `${BRAND_NAME} is a very small platform: the obligations of the giants don't apply to it.`,
       body: (
         <p>
-          Wanted Fashion is a very small organisation: the obligations that the DSA reserves for larger platforms
+          {BRAND_NAME} is a very small organisation: the obligations that the DSA reserves for larger platforms
           (transparency reports, publication of the number of users, etc.) do not apply to it (Articles 15(2) and 19 DSA).
           It has far fewer than 45 million users in the European Union and is therefore not a “very large platform”. We
           nevertheless apply the rules on reporting, statements of reasons and appeals described on this page.

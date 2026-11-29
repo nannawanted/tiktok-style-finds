@@ -30,7 +30,7 @@ export function Footer() {
           <Link to="/createurs" className={link}>
             {t("nav2.creators")}
           </Link>
-          <Link to="/signup" className={link}>
+          <Link to="/rejoindre" className={link}>
             {t("nav2.createPage")}
           </Link>
           <Link to="/legal" className={link}>

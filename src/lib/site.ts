@@ -1,7 +1,14 @@
+// ─── NOM DU SITE ────────────────────────────────────────────────────────────
+// Le nom n'est écrit qu'ici : tout le site (textes, pages légales, e-mails, partages) l'utilise.
+// Pour renommer le site, changer ces deux lignes (+ SITE_URL le jour du nom de domaine).
+// À faire en plus le jour du renommage : logo / images (public/), fonctions e-mail (supabase/functions).
+export const BRAND_NAME = "Wanted Fashion"; // forme avec espace (« Wanted Fashion »)
+export const BRAND_COMPACT = "WantedFashion"; // forme collée (« WantedFashion »)
+
 // Adresse publique du site, utilisée pour les liens absolus (aperçus de liens,
 // plan du site pour Google). À changer le jour où un vrai nom de domaine est acheté.
 export const SITE_URL = "https://wantedfashion.vercel.app";
-export const SITE_NAME = "WantedFashion";
+export const SITE_NAME = BRAND_COMPACT;
 export const DEFAULT_OG_IMAGE = `${SITE_URL}/og-default.png`;
 
 export function absoluteUrl(path: string) {

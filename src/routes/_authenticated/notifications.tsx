@@ -23,8 +23,9 @@ import { Avatar } from "@/components/vitrine/OutfitCard";
 import { FollowButton } from "@/components/vitrine/FollowButton";
 import { EmptyBox } from "@/components/vitrine/EmptyBox";
 
+import { BRAND_COMPACT } from "@/lib/site";
 export const Route = createFileRoute("/_authenticated/notifications")({
-  head: () => ({ meta: [{ title: "Notifications | WantedFashion" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({ meta: [{ title: `Notifications | ${BRAND_COMPACT}` }, { name: "robots", content: "noindex" }] }),
   component: NotificationsPage,
 });
 

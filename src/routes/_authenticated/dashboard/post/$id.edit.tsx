@@ -11,8 +11,9 @@ import { toast } from "sonner";
 import { cleanStyles } from "@/lib/styles";
 import { cleanTags } from "@/lib/tags";
 
+import { BRAND_NAME } from "@/lib/site";
 export const Route = createFileRoute("/_authenticated/dashboard/post/$id/edit")({
-  head: () => ({ meta: [{ title: "Éditer post — Wanted Fashion" }] }),
+  head: () => ({ meta: [{ title: `Éditer post — ${BRAND_NAME}` }] }),
   component: EditPost,
 });
 

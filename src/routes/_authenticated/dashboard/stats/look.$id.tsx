@@ -6,8 +6,9 @@ import { useTranslation, type TKey } from "@/lib/i18n";
 import { Skeleton } from "@/components/ui/skeleton";
 import { BarRow, Card, Empty, fmt, PeriodTabs, SOURCE_KEYS, StatsHeader, type Period } from "@/components/stats/StatsUI";
 
+import { BRAND_NAME } from "@/lib/site";
 export const Route = createFileRoute("/_authenticated/dashboard/stats/look/$id")({
-  head: () => ({ meta: [{ title: "Statistiques du look — Wanted Fashion" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({ meta: [{ title: `Statistiques du look — ${BRAND_NAME}` }, { name: "robots", content: "noindex" }] }),
   component: LookStats,
 });
 

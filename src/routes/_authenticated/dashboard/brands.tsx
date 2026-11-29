@@ -14,6 +14,7 @@ import { getBrandSignalStats } from "@/lib/brand-signal-stats";
 import { Loader2, Trash2, Code2, AlertTriangle, Plus } from "lucide-react";
 import type { Tables } from "@/integrations/supabase/types";
 
+import { BRAND_NAME } from "@/lib/site";
 type Brand = Tables<"brands">;
 type SignalStat = { total_clicks: number; total_sales: number; last_sale_at: string | null };
 type BrandFormState = { name: string; website_url: string; commission_rate: string; currency: string; contact_email: string; status: string; max_order_amount: string };
@@ -23,7 +24,7 @@ const CURRENCIES = ["EUR", "USD", "GBP", "MAD", "CHF", "CAD"];
 const EMPTY_FORM: BrandFormState = { name: "", website_url: "", commission_rate: "10", currency: "EUR", contact_email: "", status: "active", max_order_amount: "" };
 
 export const Route = createFileRoute("/_authenticated/dashboard/brands")({
-  head: () => ({ meta: [{ title: "Marques partenaires — Wanted Fashion" }] }),
+  head: () => ({ meta: [{ title: `Marques partenaires — ${BRAND_NAME}` }] }),
   component: BrandsPage,
 });
 
@@ -142,7 +143,7 @@ function BrandsPage() {
     const origin = window.location.origin;
     const snippet = `<script>
 (function () {
-  // Wanted Fashion — pixel de conversion (${brand.name})
+  // ${BRAND_NAME} — pixel de conversion (${brand.name})
   // À coller sur la page de confirmation de commande.
   // Remplacez MONTANT_COMMANDE et REFERENCE_COMMANDE par les vraies valeurs
   // de la commande juste validée (ex: variables injectées par votre plateforme).
@@ -172,7 +173,7 @@ function BrandsPage() {
     const instructions = `Intégration serveur-à-serveur — ${brand.name}
 (Option plus sécurisée que le pixel : rien n'est exposé au navigateur du client)
 
-1. Quand un visiteur arrive sur votre site via Wanted Fashion, l'URL contient
+1. Quand un visiteur arrive sur votre site via ${BRAND_NAME}, l'URL contient
    un paramètre "wf_click" (ex: https://votresite.com/produit?wf_click=abc123).
    Récupérez et stockez cette valeur avec la commande (session, cookie interne,
    champ caché du panier, etc.) — sur VOTRE serveur, jamais visible du client.

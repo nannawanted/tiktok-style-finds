@@ -5,8 +5,9 @@ import { PUBLISHER_NAME, legalUpdated } from "@/lib/legal";
 import { useTranslation } from "@/lib/i18n";
 import { ContactMail, LegalPage, type LegalSection } from "@/components/legal/LegalPage";
 
+import { BRAND_NAME } from "@/lib/site";
 export const Route = createFileRoute("/confidentialite")({
-  head: () => ({ meta: [{ title: "Politique de confidentialité — Wanted Fashion" }] }),
+  head: () => ({ meta: [{ title: `Politique de confidentialité — ${BRAND_NAME}` }] }),
   component: PrivacyPage,
 });
 
@@ -41,8 +42,8 @@ function PrivacyPage() {
       short: "Une seule adresse pour toutes tes questions sur tes données.",
       body: (
         <p>
-          Wanted Fashion est une plateforme où des créateurs partagent leurs tenues et les liens des vêtements portés. Le
-          responsable du traitement de vos données est {PUBLISHER_NAME ?? "l'équipe Wanted Fashion"}, établi(e) en
+          {BRAND_NAME} est une plateforme où des créateurs partagent leurs tenues et les liens des vêtements portés. Le
+          responsable du traitement de vos données est {PUBLISHER_NAME ?? `l'équipe ${BRAND_NAME}`}, établi(e) en
           Belgique, joignable à <ContactMail />. Pour toute question sur vos données, c'est l'adresse à utiliser.
         </p>
       ),
@@ -177,7 +178,7 @@ function PrivacyPage() {
             <li><strong>Resend</strong> (États-Unis) : envoi des e-mails liés à la modération, quand cet envoi est activé.</li>
             <li><strong>Cloudflare Turnstile</strong> (États-Unis) : à l'inscription seulement, vérification anti-robot ; Cloudflare reçoit des informations techniques sur votre navigateur et votre adresse IP.</li>
             <li><strong>Have I Been Pwned</strong> : à l'inscription, pour refuser un mot de passe déjà volé ailleurs, seuls les 5 premiers caractères d'une empreinte chiffrée du mot de passe sont envoyés — jamais le mot de passe, ni aucune donnée sur vous.</li>
-            {AFFILIATE_ENABLED && <li><strong>Marques partenaires</strong> : lorsqu'un achat est réalisé via un lien du site, la marque sait qu'une vente vient de Wanted Fashion ; aucune donnée personnelle vous concernant ne lui est transmise au-delà de ce qu'elle collecte déjà pour votre commande.</li>}
+            {AFFILIATE_ENABLED && <li><strong>Marques partenaires</strong> : lorsqu'un achat est réalisé via un lien du site, la marque sait qu'une vente vient de {BRAND_NAME} ; aucune donnée personnelle vous concernant ne lui est transmise au-delà de ce qu'elle collecte déjà pour votre commande.</li>}
             <li><strong>Les autres visiteurs</strong> : ce que vous publiez (looks, nom d'utilisateur, photo de profil, bio) est public. Votre e-mail et votre date de naissance ne le sont jamais.</li>
             <li><strong>Autorités</strong> : uniquement si la loi nous y oblige.</li>
           </ul>
@@ -236,7 +237,7 @@ function PrivacyPage() {
       short: "Le site est réservé aux 18 ans et plus.",
       body: (
         <p>
-          Wanted Fashion est réservé aux personnes de 18 ans et plus : une inscription avec une date de naissance de
+          {BRAND_NAME} est réservé aux personnes de 18 ans et plus : une inscription avec une date de naissance de
           moins de 18 ans est refusée et rien n'est gardé. Si nous apprenons qu'un compte appartient à une personne
           mineure, il est suspendu. Un parent peut nous écrire à <ContactMail /> pour demander la suppression des données
           de son enfant.
@@ -320,8 +321,8 @@ function privacyEn(): LegalSection[] {
       short: "One address for all your questions about your data.",
       body: (
         <p>
-          Wanted Fashion is a platform where creators share their outfits and links to the clothes they wear. The
-          controller of your data is {PUBLISHER_NAME ?? "the Wanted Fashion team"}, based in Belgium, reachable at{" "}
+          {BRAND_NAME} is a platform where creators share their outfits and links to the clothes they wear. The
+          controller of your data is {PUBLISHER_NAME ?? `the ${BRAND_NAME} team`}, based in Belgium, reachable at{" "}
           <ContactMail />. For any question about your data, this is the address to use.
         </p>
       ),
@@ -467,7 +468,7 @@ function privacyEn(): LegalSection[] {
             <li><strong>Resend</strong> (United States): sending moderation-related emails, when this sending is enabled.</li>
             <li><strong>Cloudflare Turnstile</strong> (United States): only at sign-up, robot check; Cloudflare receives technical information about your browser and your IP address.</li>
             <li><strong>Have I Been Pwned</strong>: at sign-up, to refuse a password already stolen elsewhere, only the first 5 characters of an encrypted fingerprint of the password are sent — never the password, nor any data about you.</li>
-            {AFFILIATE_ENABLED && <li><strong>Partner brands</strong>: when a purchase is made through a link on the site, the brand knows that a sale comes from Wanted Fashion; no personal data about you is passed on beyond what it already collects for your order.</li>}
+            {AFFILIATE_ENABLED && <li><strong>Partner brands</strong>: when a purchase is made through a link on the site, the brand knows that a sale comes from {BRAND_NAME}; no personal data about you is passed on beyond what it already collects for your order.</li>}
             <li><strong>Other visitors</strong>: what you publish (looks, username, profile picture, bio) is public. Your email and date of birth never are.</li>
             <li><strong>Authorities</strong>: only if the law requires us to.</li>
           </ul>
@@ -525,7 +526,7 @@ function privacyEn(): LegalSection[] {
       short: "The site is for people aged 18 and over.",
       body: (
         <p>
-          Wanted Fashion is for people aged 18 and over: a sign-up with a date of birth under 18 is refused and nothing is
+          {BRAND_NAME} is for people aged 18 and over: a sign-up with a date of birth under 18 is refused and nothing is
           kept. If we learn that an account belongs to a minor, it is suspended. A parent can write to us at <ContactMail />{" "}
           to ask for their child's data to be deleted.
         </p>

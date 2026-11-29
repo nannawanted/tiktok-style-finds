@@ -16,6 +16,7 @@ import { searchCompletions } from "@/lib/visual-concepts";
 import { normalizeTag } from "@/lib/tags";
 import { Avatar } from "@/components/vitrine/OutfitCard";
 
+import { BRAND_COMPACT } from "@/lib/site";
 function SearchBox({ className = "" }: { className?: string }) {
   const { t } = useTranslation();
   const navigate = useNavigate();
@@ -282,7 +283,7 @@ export function Header() {
         )}
         <Link
           to="/"
-          aria-label="WantedFashion"
+          aria-label={`${BRAND_COMPACT}`}
           className="shrink-0"
           onClick={(e) => {
             // Comme le logo d'Instagram ou de X : déjà sur l'accueil → on remonte tout en haut
@@ -327,7 +328,7 @@ export function Header() {
                 {t("nav2.login")}
               </Link>
               <Link
-                to="/signup"
+                to="/rejoindre"
                 className="rounded-full bg-primary px-5 py-2.5 text-[15px] font-bold text-primary-foreground shadow-sm transition-all hover:-translate-y-0.5 hover:bg-primary/90"
               >
                 {t("nav2.createPage")}
@@ -385,7 +386,7 @@ export function Header() {
                 </button>
               ) : (
                 <>
-                  <Link to="/signup" onClick={() => setOpen(false)} className="flex h-12 items-center justify-center rounded-full bg-primary font-bold text-primary-foreground">
+                  <Link to="/rejoindre" onClick={() => setOpen(false)} className="flex h-12 items-center justify-center rounded-full bg-primary font-bold text-primary-foreground">
                     {t("nav2.createPage")}
                   </Link>
                   <Link to="/login" onClick={() => setOpen(false)} className="flex h-12 items-center justify-center rounded-full border border-border font-bold">

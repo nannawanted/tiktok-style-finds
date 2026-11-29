@@ -5,7 +5,7 @@ import { Link2, Loader2, Printer } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { useTranslation } from "@/lib/i18n";
-import { absoluteUrl } from "@/lib/site";
+import { absoluteUrl, BRAND_NAME, BRAND_COMPACT } from "@/lib/site";
 import { Skeleton } from "@/components/ui/skeleton";
 import { BrandReportView, type BrandReport } from "@/components/stats/BrandReportView";
 import { Empty, PeriodTabs, StatsHeader, type Period } from "@/components/stats/StatsUI";
@@ -17,7 +17,7 @@ export const Route = createFileRoute("/_authenticated/dashboard/rapport-marque")
     brand: typeof s.brand === "string" ? s.brand.slice(0, 120) : "",
     days: [7, 30, 90].includes(Number(s.days)) ? Number(s.days) : undefined,
   }),
-  head: () => ({ meta: [{ title: "Rapport marque — Wanted Fashion" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({ meta: [{ title: `Rapport marque — ${BRAND_NAME}` }, { name: "robots", content: "noindex" }] }),
   component: BrandReportAdmin,
 });
 
@@ -47,7 +47,7 @@ function BrandReportAdmin() {
     }
     const url = absoluteUrl(`/rapport/${token as unknown as string}`);
     try {
-      if (navigator.share) await navigator.share({ title: `${data?.brand ?? brand} × WantedFashion`, url });
+      if (navigator.share) await navigator.share({ title: `${data?.brand ?? brand} × ${BRAND_COMPACT}`, url });
       else {
         await navigator.clipboard.writeText(url);
         toast.success(t("brandReport.linkCopied"));

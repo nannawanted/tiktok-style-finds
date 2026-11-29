@@ -10,8 +10,9 @@ import { styleLabelKey, isStyleKey } from "@/lib/styles";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Bars, BarRow, Card, Empty, fmt, Kpi, PeriodTabs, StatsHeader, trend, type Period } from "@/components/stats/StatsUI";
 
+import { BRAND_NAME } from "@/lib/site";
 export const Route = createFileRoute("/_authenticated/dashboard/stats/")({
-  head: () => ({ meta: [{ title: "Statistiques — Wanted Fashion" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({ meta: [{ title: `Statistiques — ${BRAND_NAME}` }, { name: "robots", content: "noindex" }] }),
   component: CreatorStats,
 });
 

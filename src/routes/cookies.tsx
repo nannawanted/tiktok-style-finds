@@ -5,8 +5,9 @@ import { useTranslation } from "@/lib/i18n";
 import { ContactMail, LegalPage, type LegalSection } from "@/components/legal/LegalPage";
 import { openCookieSettings } from "@/components/CookieConsent";
 
+import { BRAND_NAME } from "@/lib/site";
 export const Route = createFileRoute("/cookies")({
-  head: () => ({ meta: [{ title: "Politique cookies — Wanted Fashion" }] }),
+  head: () => ({ meta: [{ title: `Politique cookies — ${BRAND_NAME}` }] }),
   component: CookiesPage,
 });
 
@@ -43,7 +44,7 @@ function CookiesPage() {
           {AFFILIATE_ENABLED && (
             <>
               <h3>Suivi des achats — seulement avec votre accord</h3>
-              <p>Ils permettent de savoir qu'un achat chez une marque vient d'un lien de Wanted Fashion, pour attribuer la vente au bon créateur.</p>
+              <p>Ils permettent de savoir qu'un achat chez une marque vient d'un lien de {BRAND_NAME}, pour attribuer la vente au bon créateur.</p>
             </>
           )}
           <p>Nous n'utilisons aucun cookie publicitaire et ne vendons aucune donnée.</p>
@@ -230,7 +231,7 @@ function cookiesEn(): LegalSection[] {
           {AFFILIATE_ENABLED && (
             <>
               <h3>Purchase tracking — only with your consent</h3>
-              <p>They let us know that a purchase from a brand came from a Wanted Fashion link, to credit the sale to the right creator.</p>
+              <p>They let us know that a purchase from a brand came from a {BRAND_NAME} link, to credit the sale to the right creator.</p>
             </>
           )}
           <p>We use no advertising cookies and sell no data.</p>

@@ -4,6 +4,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useTranslation } from "@/lib/i18n";
 import { BrandReportView, type BrandReport } from "@/components/stats/BrandReportView";
 
+import { BRAND_COMPACT } from "@/lib/site";
 // Lien secret envoyé à une marque : une photo figée des chiffres au moment du partage.
 export const Route = createFileRoute("/rapport/$token")({
   loader: async ({ params }) => {
@@ -12,7 +13,7 @@ export const Route = createFileRoute("/rapport/$token")({
   },
   head: ({ loaderData }) => ({
     meta: [
-      { title: loaderData ? `${loaderData.brand} × WantedFashion — Rapport de performance` : "Rapport — WantedFashion" },
+      { title: loaderData ? `${loaderData.brand} × ${BRAND_COMPACT} — Rapport de performance` : `Rapport — ${BRAND_COMPACT}` },
       { name: "robots", content: "noindex, nofollow" },
     ],
   }),
@@ -27,7 +28,7 @@ function PublicReport() {
       <main className="mx-auto flex max-w-md flex-col items-center gap-4 px-4 py-24 text-center">
         <p className="text-lg text-foreground/75">{t("brandReport.notFound")}</p>
         <Link to="/" className="rounded-full bg-ink px-6 py-3 font-bold text-surface">
-          WantedFashion
+          {BRAND_COMPACT}
         </Link>
       </main>
     );

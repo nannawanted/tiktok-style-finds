@@ -11,7 +11,7 @@ import { VisualIndexer } from "@/components/vitrine/VisualIndexer";
 import { REPORT_ALERT_THRESHOLD, useModerationQueue, useMyAccountStatus, usePinPost } from "@/lib/social";
 import { ArrowUpRight, BarChart3, ShieldAlert, ExternalLink, Eye, EyeOff, Heart, Link2, MoreHorizontal, MousePointerClick, Pencil, Pin, PinOff, Plus, Settings, Shirt, Trash2 } from "lucide-react";
 import { Avatar } from "@/components/vitrine/OutfitCard";
-import { absoluteUrl, outfitPath, profilePath } from "@/lib/site";
+import { absoluteUrl, outfitPath, profilePath, BRAND_NAME } from "@/lib/site";
 import {
   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent,
   AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
@@ -19,7 +19,7 @@ import {
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 
 export const Route = createFileRoute("/_authenticated/dashboard/")({
-  head: () => ({ meta: [{ title: "Dashboard — Wanted Fashion" }] }),
+  head: () => ({ meta: [{ title: `Dashboard — ${BRAND_NAME}` }] }),
   component: Dashboard,
 });
 

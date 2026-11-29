@@ -7,6 +7,7 @@ import { Loader2, AlertTriangle } from "lucide-react";
 import { toast } from "sonner";
 import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 
+import { BRAND_NAME } from "@/lib/site";
 type SaleRow = {
   id: string;
   order_amount: number;
@@ -24,7 +25,7 @@ type SaleRow = {
 type Period = "week" | "month" | "year";
 
 export const Route = createFileRoute("/_authenticated/dashboard/sales")({
-  head: () => ({ meta: [{ title: "Ventes — Wanted Fashion" }] }),
+  head: () => ({ meta: [{ title: `Ventes — ${BRAND_NAME}` }] }),
   component: SalesPage,
 });
 

@@ -21,12 +21,12 @@ import { StylePicker } from "@/components/vitrine/StyleChips";
 import { ImageCropDialog } from "@/components/vitrine/ImageCropDialog";
 import { cleanStyles, MAX_STYLES, type StyleKey } from "@/lib/styles";
 import { USERNAME_PATTERN, isReservedUsername } from "@/lib/username-rules";
-import { SITE_URL } from "@/lib/site";
+import { SITE_URL, BRAND_NAME } from "@/lib/site";
 import { ArrowLeft, ArrowUpRight, Camera, Download, ImagePlus, Loader2, LogOut, Mail } from "lucide-react";
 import { SiInstagram, SiTiktok } from "react-icons/si";
 
 export const Route = createFileRoute("/_authenticated/dashboard/settings")({
-  head: () => ({ meta: [{ title: "Paramètres — Wanted Fashion" }] }),
+  head: () => ({ meta: [{ title: `Paramètres — ${BRAND_NAME}` }] }),
   component: Settings,
 });
 

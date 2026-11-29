@@ -3,8 +3,9 @@ import { legalUpdated } from "@/lib/legal";
 import { useTranslation } from "@/lib/i18n";
 import { ContactMail, LegalPage, type LegalSection } from "@/components/legal/LegalPage";
 
+import { BRAND_NAME } from "@/lib/site";
 export const Route = createFileRoute("/regles")({
-  head: () => ({ meta: [{ title: "Règles de la communauté — Wanted Fashion" }] }),
+  head: () => ({ meta: [{ title: `Règles de la communauté — ${BRAND_NAME}` }] }),
   component: RulesPage,
 });
 
@@ -16,12 +17,12 @@ function RulesPage() {
   const sections: LegalSection[] = en ? rulesEn() : [
     {
       id: "esprit",
-      title: "L'esprit de Wanted Fashion",
+      title: `L'esprit de ${BRAND_NAME}`,
       short: "De vraies tenues, de vrais liens, et du respect.",
       body: (
         <>
           <p>
-            Wanted Fashion sert à partager des tenues et à aider les gens à retrouver les vêtements portés. Ces règles
+            {BRAND_NAME} sert à partager des tenues et à aider les gens à retrouver les vêtements portés. Ces règles
             s'appliquent à tout ce qui est publié sur le site : looks, photos, textes, liens, photos de profil, bannières,
             bios et noms d'utilisateur. Elles font partie des <Link to="/conditions">Conditions d'utilisation</Link>.
           </p>
@@ -57,7 +58,7 @@ function RulesPage() {
         <ul>
           <li>Tout contenu d'exploitation sexuelle de mineurs est interdit, supprimé immédiatement et signalé aux autorités compétentes.</li>
           <li>Sont aussi interdits : les représentations sexualisées de mineurs, la sollicitation ou la manipulation de mineurs, et la nudité, même partielle, de mineurs.</li>
-          <li>Wanted Fashion est réservé aux 18 ans et plus : signalez-nous tout compte qui semble appartenir à une personne mineure.</li>
+          <li>{BRAND_NAME} est réservé aux 18 ans et plus : signalez-nous tout compte qui semble appartenir à une personne mineure.</li>
         </ul>
       ),
     },
@@ -278,12 +279,12 @@ function rulesEn(): LegalSection[] {
   return [
     {
       id: "esprit",
-      title: "The spirit of Wanted Fashion",
+      title: `The spirit of ${BRAND_NAME}`,
       short: "Real outfits, real links, and respect.",
       body: (
         <>
           <p>
-            Wanted Fashion is for sharing outfits and helping people find the clothes being worn. These rules apply to
+            {BRAND_NAME} is for sharing outfits and helping people find the clothes being worn. These rules apply to
             everything published on the site: looks, photos, texts, links, profile pictures, banners, bios and usernames.
             They are part of the <Link to="/conditions">Terms of use</Link>.
           </p>
@@ -319,7 +320,7 @@ function rulesEn(): LegalSection[] {
         <ul>
           <li>Any content involving the sexual exploitation of minors is prohibited, removed immediately and reported to the competent authorities.</li>
           <li>Also prohibited: sexualised depictions of minors, soliciting or manipulating minors, and nudity, even partial, of minors.</li>
-          <li>Wanted Fashion is for people aged 18 and over: report to us any account that seems to belong to a minor.</li>
+          <li>{BRAND_NAME} is for people aged 18 and over: report to us any account that seems to belong to a minor.</li>
         </ul>
       ),
     },

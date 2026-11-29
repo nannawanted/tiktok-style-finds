@@ -23,6 +23,7 @@ import { Route as LegalRouteImport } from './routes/legal'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as MentionsLegalesRouteImport } from './routes/mentions-legales'
 import { Route as ReglesRouteImport } from './routes/regles'
+import { Route as RejoindreRouteImport } from './routes/rejoindre'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as SignupRouteImport } from './routes/signup'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
@@ -116,6 +117,11 @@ const MentionsLegalesRoute = MentionsLegalesRouteImport.update({
 const ReglesRoute = ReglesRouteImport.update({
   id: '/regles',
   path: '/regles',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RejoindreRoute = RejoindreRouteImport.update({
+  id: '/rejoindre',
+  path: '/rejoindre',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RobotsDottxtRoute = RobotsDottxtRouteImport.update({
@@ -269,6 +275,7 @@ export interface FileRoutesByFullPath {
   '/login': typeof LoginRoute
   '/mentions-legales': typeof MentionsLegalesRoute
   '/regles': typeof ReglesRoute
+  '/rejoindre': typeof RejoindreRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/signup': typeof SignupRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -308,6 +315,7 @@ export interface FileRoutesByTo {
   '/login': typeof LoginRoute
   '/mentions-legales': typeof MentionsLegalesRoute
   '/regles': typeof ReglesRoute
+  '/rejoindre': typeof RejoindreRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/signup': typeof SignupRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -349,6 +357,7 @@ export interface FileRoutesById {
   '/login': typeof LoginRoute
   '/mentions-legales': typeof MentionsLegalesRoute
   '/regles': typeof ReglesRoute
+  '/rejoindre': typeof RejoindreRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/signup': typeof SignupRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -390,6 +399,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/mentions-legales'
     | '/regles'
+    | '/rejoindre'
     | '/robots.txt'
     | '/signup'
     | '/sitemap.xml'
@@ -429,6 +439,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/mentions-legales'
     | '/regles'
+    | '/rejoindre'
     | '/robots.txt'
     | '/signup'
     | '/sitemap.xml'
@@ -469,6 +480,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/mentions-legales'
     | '/regles'
+    | '/rejoindre'
     | '/robots.txt'
     | '/signup'
     | '/sitemap.xml'
@@ -510,6 +522,7 @@ export interface RootRouteChildren {
   LoginRoute: typeof LoginRoute
   MentionsLegalesRoute: typeof MentionsLegalesRoute
   ReglesRoute: typeof ReglesRoute
+  RejoindreRoute: typeof RejoindreRoute
   RobotsDottxtRoute: typeof RobotsDottxtRoute
   SignupRoute: typeof SignupRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
@@ -618,6 +631,13 @@ declare module '@tanstack/react-router' {
       path: '/regles'
       fullPath: '/regles'
       preLoaderRoute: typeof ReglesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/rejoindre': {
+      id: '/rejoindre'
+      path: '/rejoindre'
+      fullPath: '/rejoindre'
+      preLoaderRoute: typeof RejoindreRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/robots.txt': {
@@ -851,6 +871,7 @@ const rootRouteChildren: RootRouteChildren = {
   LoginRoute: LoginRoute,
   MentionsLegalesRoute: MentionsLegalesRoute,
   ReglesRoute: ReglesRoute,
+  RejoindreRoute: RejoindreRoute,
   RobotsDottxtRoute: RobotsDottxtRoute,
   SignupRoute: SignupRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,

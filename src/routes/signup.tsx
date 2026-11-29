@@ -17,10 +17,11 @@ import { TurnstileWidget } from "@/components/TurnstileWidget";
 import { CAPTCHA_ENABLED } from "@/lib/captcha";
 import { USERNAME_PATTERN, isReservedUsername } from "@/lib/username-rules";
 
+import { BRAND_NAME } from "@/lib/site";
 export const Route = createFileRoute("/signup")({
   ssr: false,
   validateSearch: (s: Record<string, unknown>): { redirect?: string } => ({ redirect: safeRedirect(s.redirect) }),
-  head: () => ({ meta: [{ title: "Inscription — Wanted Fashion" }] }),
+  head: () => ({ meta: [{ title: `Inscription — ${BRAND_NAME}` }] }),
   component: SignupPage,
 });
 

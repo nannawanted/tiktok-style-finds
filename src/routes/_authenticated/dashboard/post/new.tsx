@@ -10,11 +10,11 @@ import { useTranslation } from "@/lib/i18n";
 import { PostForm, clearPostDraft, type PostFormData } from "@/components/PostForm";
 import { ShareButton } from "@/components/ShareButton";
 import { useMyAccountStatus } from "@/lib/social";
-import { absoluteUrl, outfitPath, profilePath } from "@/lib/site";
+import { absoluteUrl, outfitPath, profilePath, BRAND_NAME, BRAND_COMPACT } from "@/lib/site";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/_authenticated/dashboard/post/new")({
-  head: () => ({ meta: [{ title: "Nouveau look — Wanted Fashion" }] }),
+  head: () => ({ meta: [{ title: `Nouveau look — ${BRAND_NAME}` }] }),
   component: NewPost,
 });
 
@@ -157,7 +157,7 @@ function PublishedScreen({ published, onAnother }: { published: Published; onAno
       <div className="grid w-full grid-cols-2 gap-2.5">
         <ShareButton
           title={published.title}
-          text={`@${published.username} sur WantedFashion`}
+          text={`@${published.username} sur ${BRAND_COMPACT}`}
           url={postUrl}
           image={published.cover || undefined}
           label={t("outfit.share")}

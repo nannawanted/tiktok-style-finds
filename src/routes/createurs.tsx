@@ -5,7 +5,7 @@ import { Search } from "lucide-react";
 import { useTranslation } from "@/lib/i18n";
 import { cleanQuery, fetchCreators } from "@/lib/public-data";
 import { isStyleKey, type StyleKey } from "@/lib/styles";
-import { absoluteUrl } from "@/lib/site";
+import { absoluteUrl, BRAND_COMPACT } from "@/lib/site";
 import { CreatorGrid } from "@/components/vitrine/CreatorCard";
 import { StyleChips } from "@/components/vitrine/StyleChips";
 import { EmptyBox } from "@/components/vitrine/EmptyBox";
@@ -22,7 +22,7 @@ export const Route = createFileRoute("/createurs")({
   loader: ({ deps }) => fetchCreators({ q: deps.q, style: deps.style, limit: 60 }).catch(() => null),
   head: () => ({
     meta: [
-      { title: "Créateurs mode francophones par style | WantedFashion" },
+      { title: `Créateurs mode francophones par style | ${BRAND_COMPACT}` },
       { name: "description", content: "Découvre les créateurs mode francophones par style : streetwear, clean girl, old money, Y2K… et retrouve toutes leurs tenues." },
       { property: "og:url", content: absoluteUrl("/createurs") },
     ],

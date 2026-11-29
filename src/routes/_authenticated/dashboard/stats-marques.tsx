@@ -8,8 +8,9 @@ import { useIsAdmin } from "@/lib/social";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Empty, fmt, PeriodTabs, StatsHeader, trend, type Period } from "@/components/stats/StatsUI";
 
+import { BRAND_NAME } from "@/lib/site";
 export const Route = createFileRoute("/_authenticated/dashboard/stats-marques")({
-  head: () => ({ meta: [{ title: "Marques — Wanted Fashion" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({ meta: [{ title: `Marques — ${BRAND_NAME}` }, { name: "robots", content: "noindex" }] }),
   component: BrandsAdmin,
 });
 

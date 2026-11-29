@@ -1,0 +1,65 @@
+# Sauvegarde automatique de la base Supabase (formule gratuite = aucune sauvegarde fournie).
+# Méthode officielle Supabase : `supabase db dump` en 3 fichiers (rôles, structure, données).
+# Le fichier est CHIFFRÉ (GPG, AES-256) avant d'être gardé : sans le mot de passe, il est illisible.
+#
+# À configurer une seule fois dans GitHub → Settings → Secrets and variables → Actions :
+#   SUPABASE_DB_URL     : chaîne de connexion « Session pooler » (Supabase → Connect), avec le mot de passe de la base
+#   BACKUP_PASSPHRASE   : un long mot de passe choisi par toi, à garder précieusement (sans lui, impossible de restaurer)
+#
+# Restaurer : télécharger l'archive (onglet Actions → une exécution → Artifacts), puis
+#   gpg --decrypt backup.tar.gz.gpg > backup.tar.gz && tar xzf backup.tar.gz
+#   et suivre https://supabase.com/docs/guides/platform/migrating-within-supabase/backup-restore
+name: Sauvegarde de la base
+
+on:
+  schedule:
+    - cron: "17 3 * * *" # chaque nuit à 3 h 17 (UTC)
+  workflow_dispatch: {} # bouton « Run workflow » pour lancer une sauvegarde à la main
+
+permissions:
+  contents: read
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Vérifier les secrets
+        env:
+          DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+        run: |
+          if [ -z "$DB_URL" ] || [ -z "$PASSPHRASE" ]; then
+            echo "::error::Ajoute les secrets SUPABASE_DB_URL et BACKUP_PASSPHRASE dans GitHub (Settings → Secrets and variables → Actions)."
+            exit 1
+          fi
+
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+
+      - name: Exporter la base (rôles, structure, données)
+        env:
+          DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          mkdir -p backup
+          supabase db dump --db-url "$DB_URL" -f backup/roles.sql --role-only
+          supabase db dump --db-url "$DB_URL" -f backup/schema.sql
+          supabase db dump --db-url "$DB_URL" -f backup/data.sql --use-copy --data-only
+          ls -la backup
+
+      - name: Chiffrer la sauvegarde
+        env:
+          PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+        run: |
+          tar czf backup.tar.gz backup
+          echo "$PASSPHRASE" | gpg --batch --yes --pinentry-mode loopback --passphrase-fd 0 \
+            --symmetric --cipher-algo AES256 -o backup.tar.gz.gpg backup.tar.gz
+          rm -rf backup backup.tar.gz
+
+      - name: Garder la sauvegarde 30 jours
+        uses: actions/upload-artifact@v4
+        with:
+          name: sauvegarde-${{ github.run_number }}
+          path: backup.tar.gz.gpg
+          retention-days: 30

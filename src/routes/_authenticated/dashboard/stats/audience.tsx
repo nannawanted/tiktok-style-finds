@@ -7,8 +7,9 @@ import { isStyleKey, styleLabelKey } from "@/lib/styles";
 import { Skeleton } from "@/components/ui/skeleton";
 import { BarRow, Bars, Card, Empty, fmt, SOURCE_KEYS, StatsHeader } from "@/components/stats/StatsUI";
 
+import { BRAND_NAME } from "@/lib/site";
 export const Route = createFileRoute("/_authenticated/dashboard/stats/audience")({
-  head: () => ({ meta: [{ title: "Ton audience — Wanted Fashion" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({ meta: [{ title: `Ton audience — ${BRAND_NAME}` }, { name: "robots", content: "noindex" }] }),
   component: Audience,
 });
 

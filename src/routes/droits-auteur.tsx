@@ -3,7 +3,7 @@ import { useState, type ReactNode } from "react";
 import { AlertTriangle, CheckCircle2, Copyright, Loader2, Tag } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useTranslation, type TKey } from "@/lib/i18n";
-import { absoluteUrl } from "@/lib/site";
+import { absoluteUrl, BRAND_COMPACT } from "@/lib/site";
 import { legalUpdated } from "@/lib/legal";
 import { ContactMail } from "@/components/legal/LegalPage";
 
@@ -32,7 +32,7 @@ export const Route = createFileRoute("/droits-auteur")({
     post: typeof s.post === "string" && /^[0-9a-f-]{36}$/i.test(s.post) ? s.post : undefined,
     type: s.type === "trademark" || s.type === "illegal" || s.type === "copyright" ? s.type : undefined,
   }),
-  head: () => ({ meta: [{ title: "Signaler un contenu — WantedFashion" }] }),
+  head: () => ({ meta: [{ title: `Signaler un contenu — ${BRAND_COMPACT}` }] }),
   component: ReportPage,
 });
 

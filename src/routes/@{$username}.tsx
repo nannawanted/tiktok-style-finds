@@ -9,7 +9,7 @@ import { useTranslation } from "@/lib/i18n";
 import { fetchCreatorProfile, fetchOutfits } from "@/lib/public-data";
 import { useQuery } from "@tanstack/react-query";
 import { styleLabelKey } from "@/lib/styles";
-import { absoluteUrl, clip, DEFAULT_OG_IMAGE, profilePath, SITE_NAME } from "@/lib/site";
+import { absoluteUrl, clip, DEFAULT_OG_IMAGE, profilePath, SITE_NAME, BRAND_COMPACT } from "@/lib/site";
 import { ShareButton } from "@/components/ShareButton";
 import { Avatar } from "@/components/vitrine/OutfitCard";
 import { ProfileLooks } from "@/components/vitrine/ProfileLooks";
@@ -29,7 +29,7 @@ export const Route = createFileRoute("/@{$username}")({
     const { creator, outfits } = loaderData;
     const url = absoluteUrl(profilePath(creator.username));
     const description = clip(
-      `${creator.bio ? `${creator.bio} — ` : ""}@${creator.username} : ${outfits.length} tenue${outfits.length > 1 ? "s" : ""}, toutes avec le lien de chaque pièce, sur WantedFashion.`,
+      `${creator.bio ? `${creator.bio} — ` : ""}@${creator.username} : ${outfits.length} tenue${outfits.length > 1 ? "s" : ""}, toutes avec le lien de chaque pièce, sur ${BRAND_COMPACT}.`,
     );
     const image = outfits.find((o) => o.cover_image)?.cover_image ?? creator.profile_image ?? DEFAULT_OG_IMAGE;
     const jsonLd = {
@@ -50,7 +50,7 @@ export const Route = createFileRoute("/@{$username}")({
         { title: `@${creator.username} — ses tenues pièce par pièce | ${SITE_NAME}` },
         { name: "description", content: description },
         { property: "og:type", content: "profile" },
-        { property: "og:title", content: `@${creator.username} sur WantedFashion` },
+        { property: "og:title", content: `@${creator.username} sur ${BRAND_COMPACT}` },
         { property: "og:description", content: description },
         { property: "og:url", content: url },
         { property: "og:image", content: image },
@@ -153,7 +153,7 @@ function ProfileContent() {
             </button>
           )}
           <ShareButton
-            title={`@${creator.username} sur WantedFashion`}
+            title={`@${creator.username} sur ${BRAND_COMPACT}`}
             image={creator.profile_image}
             url={absoluteUrl(profilePath(creator.username))}
             className="flex h-11 w-11 items-center justify-center rounded-full bg-surface/95"

@@ -5,8 +5,9 @@ import { LEGAL_PAGES, type LegalPath } from "@/components/legal/legal-pages";
 import { ContactMail } from "@/components/legal/LegalPage";
 import { legalUpdated } from "@/lib/legal";
 
+import { BRAND_NAME } from "@/lib/site";
 export const Route = createFileRoute("/legal")({
-  head: () => ({ meta: [{ title: "Centre juridique — Wanted Fashion" }] }),
+  head: () => ({ meta: [{ title: `Centre juridique — ${BRAND_NAME}` }] }),
   component: LegalHub,
 });
 

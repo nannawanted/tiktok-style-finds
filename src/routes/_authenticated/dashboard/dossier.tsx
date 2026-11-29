@@ -7,10 +7,11 @@ import { supabase } from "@/integrations/supabase/client";
 import { useTranslation, type TKey } from "@/lib/i18n";
 import { useIsAdmin } from "@/lib/social";
 
+import { BRAND_NAME } from "@/lib/site";
 type Event = { id: number; at: string; kind: "signup_age" | "terms_accept" | "cookie_choice" | "account_deleted"; data: Record<string, unknown>; hash: string };
 
 export const Route = createFileRoute("/_authenticated/dashboard/dossier")({
-  head: () => ({ meta: [{ title: "Dossier d'un compte — Wanted Fashion" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({ meta: [{ title: `Dossier d'un compte — ${BRAND_NAME}` }, { name: "robots", content: "noindex" }] }),
   component: DossierPage,
 });
 

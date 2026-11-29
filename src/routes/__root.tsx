@@ -30,6 +30,7 @@ import { SITE_NAME, DEFAULT_OG_IMAGE } from "../lib/site";
 import { CollectionPickerProvider } from "../components/vitrine/CollectionPicker";
 import { InterestsDialog } from "../components/vitrine/InterestsDialog";
 
+import { BRAND_COMPACT } from "@/lib/site";
 function NotFoundComponent() {
   return (
     <>
@@ -89,12 +90,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
       { name: "theme-color", content: "#E3D0B5" },
-      { title: "WantedFashion — Le look de tes créateurs, pièce par pièce" },
+      { title: `${BRAND_COMPACT} — Le look de tes créateurs, pièce par pièce` },
       { name: "description", content: "Retrouve chaque tenue de tes créateurs TikTok et Instagram préférés, avec le lien de chaque vêtement. Streetwear, clean girl, old money…" },
       { property: "og:site_name", content: SITE_NAME },
       { property: "og:locale", content: "fr_FR" },
       { property: "og:type", content: "website" },
-      { property: "og:title", content: "WantedFashion — Le look de tes créateurs, pièce par pièce" },
+      { property: "og:title", content: `${BRAND_COMPACT} — Le look de tes créateurs, pièce par pièce` },
       { property: "og:description", content: "Chaque tenue de tes créateurs préférés, avec le lien de chaque vêtement." },
       { property: "og:image", content: DEFAULT_OG_IMAGE },
       { name: "twitter:card", content: "summary_large_image" },
