@@ -131,8 +131,8 @@ export function BrandReportView({ r }: { r: BrandReport }) {
 
       <footer className="flex break-inside-avoid flex-col gap-4 border-t border-[#e6d5bb] pt-5 sm:flex-row sm:items-center sm:justify-between">
         <p className="max-w-[480px] text-xs leading-relaxed text-foreground/65">{t("brandReport.method").replace("{domain}", r.domain ?? r.brand)}</p>
-        <a href="mailto:nannawanted@gmail.com" className="shrink-0 rounded-full bg-ink px-5 py-3.5 text-center text-sm font-bold text-surface">
-          {t("brandReport.partner")} · nannawanted@gmail.com
+        <a href="mailto:hurrryfashion@gmail.com" className="shrink-0 rounded-full bg-ink px-5 py-3.5 text-center text-sm font-bold text-surface">
+          {t("brandReport.partner")} · hurrryfashion@gmail.com
         </a>
       </footer>
     </article>

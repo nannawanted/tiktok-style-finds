@@ -173,12 +173,12 @@ function DsaPage() {
         "Anyone can report illegal content, even without an account.",
         "Every report is read by a person, who replies to you.",
         "You can appeal a decision for free for 6 months.",
-        "Single point of contact: nannawanted@gmail.com (FR / EN).",
+        "Single point of contact: hurrryfashion@gmail.com (FR / EN).",
       ] : [
         "Tout le monde peut signaler un contenu illégal, même sans compte.",
         "Chaque signalement est lu par une personne, qui te répond.",
         "Tu peux contester une décision gratuitement pendant 6 mois.",
-        "Point de contact unique : nannawanted@gmail.com (FR / EN).",
+        "Point de contact unique : hurrryfashion@gmail.com (FR / EN).",
       ]}
       sections={sections}
     />

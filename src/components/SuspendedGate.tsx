@@ -70,7 +70,7 @@ export function SuspendedGate() {
         </div>
 
         <a
-          href={`mailto:nannawanted@gmail.com?subject=${encodeURIComponent(t("suspended.appealSubject"))}`}
+          href={`mailto:hurrryfashion@gmail.com?subject=${encodeURIComponent(t("suspended.appealSubject"))}`}
           className="mt-6 flex h-12 w-full items-center justify-center gap-2 rounded-full bg-ink font-bold text-surface"
         >
           <Mail className="h-4 w-4" aria-hidden="true" /> {t("suspended.appeal")}

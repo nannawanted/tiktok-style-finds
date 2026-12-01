@@ -18,8 +18,8 @@ export function Footer() {
           <Logo className="h-12" />
           <p className="mt-3 text-sm leading-relaxed text-foreground/70">
             {t("footer.partnershipCta")}{" "}
-            <a href="mailto:nannawanted@gmail.com" className="font-semibold text-primary hover:underline">
-              nannawanted@gmail.com
+            <a href="mailto:hurrryfashion@gmail.com" className="font-semibold text-primary hover:underline">
+              hurrryfashion@gmail.com
             </a>
           </p>
         </div>
@@ -48,7 +48,7 @@ export function Footer() {
           <button type="button" onClick={openCookieSettings} className={link}>
             {t("cookies.manage")}
           </button>
-          <a href="mailto:nannawanted@gmail.com" className={link}>
+          <a href="mailto:hurrryfashion@gmail.com" className={link}>
             Contact
           </a>
         </nav>
