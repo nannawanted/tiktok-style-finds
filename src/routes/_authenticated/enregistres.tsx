@@ -1,5 +1,6 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
+import { useState } from "react";
 import { Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
@@ -9,6 +10,7 @@ import { fetchOutfitsByIds } from "@/lib/public-data";
 import { useCollectionActions, useCollections } from "@/lib/social";
 import { OutfitGrid, OutfitGridSkeleton } from "@/components/vitrine/OutfitCard";
 import { EmptyBox } from "@/components/vitrine/EmptyBox";
+import { DeleteCollectionDialog } from "@/components/vitrine/DeleteCollectionDialog";
 
 import { BRAND_COMPACT } from "@/lib/site";
 type Search = { collection?: string };
@@ -29,6 +31,7 @@ function SavedPage() {
   const { data: collections } = useCollections();
   const actions = useCollectionActions();
   const current = collections?.find((c) => c.id === collection) ?? null;
+  const [confirmDelete, setConfirmDelete] = useState(false);
 
   const { data, isLoading } = useQuery({
     queryKey: collection ? ["collection-items", collection] : ["saved-outfits", user?.id],
@@ -65,20 +68,27 @@ function SavedPage() {
       {current && (
         <button
           type="button"
-          onClick={async () => {
-            if (!window.confirm(t("engage.deleteCollectionConfirm"))) return;
-            try {
-              await actions.remove(current.id);
-              navigate({ search: {} });
-            } catch {
-              toast.error(t("card.actionError"));
-            }
-          }}
+          onClick={() => setConfirmDelete(true)}
           className="mb-5 inline-flex h-11 items-center gap-1.5 rounded-full border border-border bg-surface px-4 text-sm font-semibold text-foreground/75 hover:border-destructive hover:text-destructive"
         >
           <Trash2 className="h-4 w-4" aria-hidden="true" /> {t("engage.deleteCollection")}
         </button>
       )}
+
+      <DeleteCollectionDialog
+        name={confirmDelete && current ? current.name : null}
+        onCancel={() => setConfirmDelete(false)}
+        onConfirm={async () => {
+          if (!current) return;
+          setConfirmDelete(false);
+          try {
+            await actions.remove(current.id);
+            navigate({ search: {} });
+          } catch {
+            toast.error(t("card.actionError"));
+          }
+        }}
+      />
 
       {isLoading || !user ? (
         <OutfitGridSkeleton />

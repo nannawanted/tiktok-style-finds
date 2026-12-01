@@ -3,7 +3,8 @@ import { Check, FolderPlus, Plus, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { useTranslation } from "@/lib/i18n";
-import { useCollectionActions, useCollections, usePostCollections } from "@/lib/social";
+import { useCollectionActions, useCollections, usePostCollections, type Collection } from "@/lib/social";
+import { DeleteCollectionDialog } from "@/components/vitrine/DeleteCollectionDialog";
 
 type PickerCtx = { open: (postId: string) => void };
 const Ctx = createContext<PickerCtx>({ open: () => {} });
@@ -30,6 +31,7 @@ function CollectionPickerDialog({ postId, onClose }: { postId: string | null; on
   const actions = useCollectionActions();
   const [name, setName] = useState("");
   const [busy, setBusy] = useState(false);
+  const [toDelete, setToDelete] = useState<Collection | null>(null);
 
   async function create() {
     if (!postId || !name.trim()) return;
@@ -71,14 +73,7 @@ function CollectionPickerDialog({ postId, onClose }: { postId: string | null; on
                 <button
                   type="button"
                   aria-label={`${t("engage.deleteCollection")} : ${c.name}`}
-                  onClick={async () => {
-                    if (!window.confirm(t("engage.deleteCollectionConfirm"))) return;
-                    try {
-                      await actions.remove(c.id);
-                    } catch {
-                      toast.error(t("card.actionError"));
-                    }
-                  }}
+                  onClick={() => setToDelete(c)}
                   className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-foreground/55 hover:bg-card hover:text-destructive"
                 >
                   <Trash2 className="h-4 w-4" aria-hidden="true" />
@@ -113,6 +108,20 @@ function CollectionPickerDialog({ postId, onClose }: { postId: string | null; on
         <button type="button" onClick={onClose} className="h-11 rounded-full border border-border text-sm font-bold">
           {t("engage.done")}
         </button>
+        <DeleteCollectionDialog
+          name={toDelete?.name ?? null}
+          onCancel={() => setToDelete(null)}
+          onConfirm={async () => {
+            const target = toDelete;
+            setToDelete(null);
+            if (!target) return;
+            try {
+              await actions.remove(target.id);
+            } catch {
+              toast.error(t("card.actionError"));
+            }
+          }}
+        />
       </DialogContent>
     </Dialog>
   );
