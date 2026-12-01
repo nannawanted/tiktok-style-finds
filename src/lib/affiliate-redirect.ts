@@ -130,7 +130,7 @@ export const resolveAffiliateRedirect = createServerFn({ method: "GET" })
     const targetUrl = new URL(link);
     targetUrl.searchParams.set("wf_click", cookieId);
     // Étiquette UTM : la marque voit elle-même, dans son propre outil de statistiques (Google Analytics,
-    // Shopify…), les visites venues de HurryFashion et de quel créateur. Jamais d'écrasement d'une
+    // Shopify…), les visites venues de Hurry Fashion et de quel créateur. Jamais d'écrasement d'une
     // étiquette déjà présente dans le lien (lien d'affiliation fourni par la marque).
     if (!targetUrl.searchParams.has("utm_source")) {
       targetUrl.searchParams.set("utm_source", "hurryfashion");

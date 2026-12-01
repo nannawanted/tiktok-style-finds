@@ -44,7 +44,7 @@ Deno.serve(async (req) => {
     }
     if (!emails.length) return json({ ok: true, sent: false, reason: "no_admin_email" });
 
-    const from = Deno.env.get("ALERT_FROM_EMAIL") ?? "HurryFashion <onboarding@resend.dev>";
+    const from = Deno.env.get("ALERT_FROM_EMAIL") ?? "Hurry Fashion <onboarding@resend.dev>";
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },

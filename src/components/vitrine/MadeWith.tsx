@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { useTranslation } from "@/lib/i18n";
 import { useAuth } from "@/lib/auth-context";
 
-/** Badge « Fait avec HurryFashion » : chaque page partagée fait connaître le site. */
+/** Badge « Fait avec Hurry Fashion » : chaque page partagée fait connaître le site. */
 export function MadeWithBadge() {
   const { t } = useTranslation();
   const { user } = useAuth();
