@@ -1,4 +1,6 @@
 import { Link, useRouterState } from "@tanstack/react-router";
+import { SiInstagram, SiTiktok, SiX } from "react-icons/si";
+import { SOCIAL_LINKS } from "@/lib/site";
 import { useTranslation } from "@/lib/i18n";
 import { Logo } from "./Logo";
 import { openCookieSettings } from "./CookieConsent";
@@ -22,6 +24,39 @@ export function Footer() {
               hurrryfashion@gmail.com
             </a>
           </p>
+          <div className="-ml-2.5 mt-2 flex items-center">
+            <a
+              href={SOCIAL_LINKS.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full transition-colors hover:bg-card"
+            >
+              <SiInstagram className="h-6 w-6" style={{ color: "#E4405F" }} aria-hidden="true" />
+            </a>
+            <a
+              href={SOCIAL_LINKS.tiktok}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="TikTok"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full transition-colors hover:bg-card"
+            >
+              <span className="relative block h-6 w-6 text-foreground" aria-hidden="true">
+                <SiTiktok className="absolute inset-0 h-6 w-6" style={{ color: "#25F4EE", transform: "translate(-1px, -1px)" }} />
+                <SiTiktok className="absolute inset-0 h-6 w-6" style={{ color: "#FE2C55", transform: "translate(1px, 1px)" }} />
+                <SiTiktok className="absolute inset-0 h-6 w-6" />
+              </span>
+            </a>
+            <a
+              href={SOCIAL_LINKS.x}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="X"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full text-foreground transition-colors hover:bg-card"
+            >
+              <SiX className="h-6 w-6" aria-hidden="true" />
+            </a>
+          </div>
         </div>
         <nav className="flex flex-wrap gap-x-6 gap-y-3 text-sm">
           <Link to="/explorer" className={link}>

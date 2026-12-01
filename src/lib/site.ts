@@ -8,6 +8,13 @@ export const BRAND_COMPACT = "Hurry Fashion"; // même valeur (gardé car utilis
 // Adresse publique du site, utilisée pour les liens absolus (aperçus de liens,
 // plan du site pour Google). À changer le jour où un vrai nom de domaine est acheté.
 export const SITE_URL = "https://wantedfashion.vercel.app";
+// Comptes officiels du site (même pseudo partout) : utilisés par les icônes du pied de page.
+export const SOCIAL_HANDLE = "hurrryfashion";
+export const SOCIAL_LINKS = {
+  instagram: `https://www.instagram.com/${SOCIAL_HANDLE}`,
+  tiktok: `https://www.tiktok.com/@${SOCIAL_HANDLE}`,
+  x: `https://x.com/${SOCIAL_HANDLE}`,
+} as const;
 export const SITE_NAME = BRAND_COMPACT;
 export const DEFAULT_OG_IMAGE = `${SITE_URL}/og-default.png`;
 
