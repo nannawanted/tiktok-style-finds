@@ -1,5 +1,5 @@
 import { createContext, useContext, useState, type ReactNode } from "react";
-import { Check, FolderPlus, Plus } from "lucide-react";
+import { Check, FolderPlus, Plus, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { useTranslation } from "@/lib/i18n";
@@ -56,17 +56,32 @@ function CollectionPickerDialog({ postId, onClose }: { postId: string | null; on
           {(collections ?? []).map((c) => {
             const isIn = !!inside?.has(c.id);
             return (
-              <li key={c.id}>
+              <li key={c.id} className="flex items-center gap-1">
                 <button
                   type="button"
                   aria-pressed={isIn}
                   onClick={() => postId && actions.toggle(c.id, postId, isIn).catch(() => toast.error(t("card.actionError")))}
-                  className="flex w-full items-center gap-3 rounded-2xl px-3 py-3 text-left font-semibold hover:bg-card"
+                  className="flex min-w-0 flex-1 items-center gap-3 rounded-2xl px-3 py-3 text-left font-semibold hover:bg-card"
                 >
                   <span className={`flex h-9 w-9 items-center justify-center rounded-xl ${isIn ? "bg-primary text-primary-foreground" : "bg-card text-foreground/70"}`}>
                     {isIn ? <Check className="h-4 w-4" aria-hidden="true" /> : <FolderPlus className="h-4 w-4" aria-hidden="true" />}
                   </span>
                   <span className="truncate">{c.name}</span>
+                </button>
+                <button
+                  type="button"
+                  aria-label={`${t("engage.deleteCollection")} : ${c.name}`}
+                  onClick={async () => {
+                    if (!window.confirm(t("engage.deleteCollectionConfirm"))) return;
+                    try {
+                      await actions.remove(c.id);
+                    } catch {
+                      toast.error(t("card.actionError"));
+                    }
+                  }}
+                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-foreground/55 hover:bg-card hover:text-destructive"
+                >
+                  <Trash2 className="h-4 w-4" aria-hidden="true" />
                 </button>
               </li>
             );

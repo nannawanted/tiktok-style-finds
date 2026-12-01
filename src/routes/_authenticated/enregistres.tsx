@@ -74,7 +74,7 @@ function SavedPage() {
               toast.error(t("card.actionError"));
             }
           }}
-          className="mb-5 inline-flex items-center gap-1.5 text-sm font-semibold text-foreground/65 hover:text-destructive"
+          className="mb-5 inline-flex h-11 items-center gap-1.5 rounded-full border border-border bg-surface px-4 text-sm font-semibold text-foreground/75 hover:border-destructive hover:text-destructive"
         >
           <Trash2 className="h-4 w-4" aria-hidden="true" /> {t("engage.deleteCollection")}
         </button>

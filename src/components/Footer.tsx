@@ -24,13 +24,13 @@ export function Footer() {
               hurrryfashion@gmail.com
             </a>
           </p>
-          <div className="-ml-2.5 mt-2 flex items-center">
+          <div className="mt-3 flex items-center gap-2.5">
             <a
               href={SOCIAL_LINKS.instagram}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Instagram"
-              className="inline-flex h-11 w-11 items-center justify-center rounded-full transition-colors hover:bg-card"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-border bg-card shadow-sm transition-transform hover:-translate-y-0.5"
             >
               <SiInstagram className="h-6 w-6" style={{ color: "#E4405F" }} aria-hidden="true" />
             </a>
@@ -39,7 +39,7 @@ export function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="TikTok"
-              className="inline-flex h-11 w-11 items-center justify-center rounded-full transition-colors hover:bg-card"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-border bg-card shadow-sm transition-transform hover:-translate-y-0.5"
             >
               <span className="relative block h-6 w-6 text-foreground" aria-hidden="true">
                 <SiTiktok className="absolute inset-0 h-6 w-6" style={{ color: "#25F4EE", transform: "translate(-1px, -1px)" }} />
@@ -52,7 +52,7 @@ export function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="X"
-              className="inline-flex h-11 w-11 items-center justify-center rounded-full text-foreground transition-colors hover:bg-card"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-border bg-card text-foreground shadow-sm transition-transform hover:-translate-y-0.5"
             >
               <SiX className="h-6 w-6" aria-hidden="true" />
             </a>

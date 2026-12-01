@@ -191,6 +191,12 @@ export function PostForm({
     }, 500);
     return () => clearTimeout(id);
   }, [data, mode, draftKey]);
+  // Quitter la page en naviguant dans l'appli : au retour on repart d'un formulaire vide.
+  // Un rechargement ou la fermeture de l'onglet ne passe pas par ici : le brouillon est gardé et repris.
+  useEffect(() => {
+    if (mode !== "new" || !draftKey) return;
+    return () => clearPostDraft(draftKey);
+  }, [mode, draftKey]);
 
   useEffect(() => {
     const url = data.cover_image;
