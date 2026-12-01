@@ -1050,6 +1050,12 @@ const dict = {
     draftSaved: { fr: "Brouillon enregistré", en: "Draft saved" },
     draftRestored: { fr: "Brouillon retrouvé", en: "Draft restored" },
     restart: { fr: "Recommencer", en: "Start over" },
+    discardTitle: { fr: "Abandonner ce look ?", en: "Discard this look?" },
+    discardDesc: {
+      fr: "Si tu reviens au début, la photo et tout ce que tu as rempli seront effacés.",
+      en: "If you go back to the start, the photo and everything you filled in will be erased.",
+    },
+    discardKeep: { fr: "Continuer", en: "Keep editing" },
     startTitle: { fr: "Montre ton look.", en: "Show your look." },
     startLead: { fr: "Une photo, le lien de chaque pièce, et ta communauté sait enfin « c'est d'où ».", en: "A photo, a link for every piece, and your community finally knows where it's from." },
     fromVideo: { fr: "Depuis ma vidéo TikTok / Instagram", en: "From my TikTok / Instagram video" },

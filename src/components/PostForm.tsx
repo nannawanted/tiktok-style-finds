@@ -6,6 +6,16 @@ import {
 import { SiInstagram, SiTiktok } from "react-icons/si";
 import { StylePicker } from "@/components/vitrine/StyleChips";
 import { ImageCropDialog } from "@/components/vitrine/ImageCropDialog";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 import { MAX_STYLES, styleLabelKey, type StyleKey } from "@/lib/styles";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -142,6 +152,7 @@ export function PostForm({
   const [, setAi] = useState<{ status: "idle" | "loading" | "done" | "error"; keys: string[] }>({ status: "idle", keys: [] });
   const [partnerBrands, setPartnerBrands] = useState<PartnerBrand[]>([]);
   const [draftSavedAt, setDraftSavedAt] = useState<number | null>(null);
+  const [confirmDiscard, setConfirmDiscard] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
   const pieceFileRef = useRef<HTMLInputElement>(null);
   const pieceTarget = useRef<string | null>(null);
@@ -244,6 +255,26 @@ export function PostForm({
       setTopic({ url, state: r.status === "ok" ? "ok" : "error" });
     });
     return p;
+  }
+
+  // Retour à la page de départ avec un look commencé : on demande, puis on repart de zéro
+  // (le brouillon enregistré est effacé, comme « Abandonner » sur Instagram).
+  function startOver() {
+    if (draftKey) clearPostDraft(draftKey);
+    topicRef.current = null;
+    setTopic(null);
+    setAi({ status: "idle", keys: [] });
+    setData(withKeys(EMPTY));
+    setStep(0);
+    setReached(1);
+    setShowVideoField(false);
+    setCoverNotice(null);
+    setPieceUrl("");
+    setTagInput("");
+    setLinkIssue({});
+    setDraftSavedAt(null);
+    setConfirmDiscard(false);
+    if (typeof window !== "undefined") window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   function go(n: number) {
@@ -608,7 +639,11 @@ export function PostForm({
           <button
             type="button"
             aria-label={t("studio.back")}
-            onClick={() => (!single && (step > 1 || (step === 1 && mode === "new")) ? go(step - 1) : window.history.back())}
+            onClick={() => {
+              if (!single && mode === "new" && step === 1 && hasContent(data)) setConfirmDiscard(true);
+              else if (!single && (step > 1 || (step === 1 && mode === "new"))) go(step - 1);
+              else window.history.back();
+            }}
             className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-surface transition-transform active:scale-95"
           >
             <ArrowLeft className="h-5 w-5" aria-hidden="true" />
@@ -648,6 +683,19 @@ export function PostForm({
           </nav>
         )}
       </div>
+
+      <AlertDialog open={confirmDiscard} onOpenChange={setConfirmDiscard}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>{t("studio.discardTitle")}</AlertDialogTitle>
+            <AlertDialogDescription>{t("studio.discardDesc")}</AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>{t("studio.discardKeep")}</AlertDialogCancel>
+            <AlertDialogAction onClick={startOver}>{t("studio.restart")}</AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
 
       {/* 0 · Départ */}
       {step === 0 && (
