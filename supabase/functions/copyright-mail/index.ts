@@ -20,7 +20,7 @@ function json(body: unknown, status = 200) {
 }
 
 async function send(key: string, to: string[], subject: string, text: string) {
-  const from = Deno.env.get("ALERT_FROM_EMAIL") ?? "WantedFashion <onboarding@resend.dev>";
+  const from = Deno.env.get("ALERT_FROM_EMAIL") ?? "HurryFashion <onboarding@resend.dev>";
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
@@ -64,7 +64,7 @@ Deno.serve(async (req) => {
         [r.email],
         `Signalement (${label}) reçu — réf. ${r.ref}`,
         `Bonjour ${r.full_name},\n\nNous avons bien reçu votre signalement concernant le look « ${r.post_title ?? ""} » (${SITE}/post/${r.post_snap}).\n` +
-          `Référence : ${r.ref}\n\nNous l'examinons et vous informerons de notre décision par e-mail.\n\nWantedFashion — ${CONTACT}`,
+          `Référence : ${r.ref}\n\nNous l'examinons et vous informerons de notre décision par e-mail.\n\nHurryFashion — ${CONTACT}`,
       );
       // Alerte aux admins
       const { data: admins } = await admin.from("creators").select("id").eq("is_admin", true);
@@ -102,8 +102,8 @@ Deno.serve(async (req) => {
         [r.email],
         `Décision sur votre signalement — réf. ${r.ref}`,
         `Bonjour ${r.full_name},\n\nDécision concernant le look « ${r.post_title ?? ""} » : ` +
-          (removed ? "le contenu a été retiré de WantedFashion." : notFound) +
-          note + `\n\nCette décision a été prise par une personne, sans outil automatique.\n\n${REDRESS}\n\nWantedFashion`,
+          (removed ? "le contenu a été retiré de HurryFashion." : notFound) +
+          note + `\n\nCette décision a été prise par une personne, sans outil automatique.\n\n${REDRESS}\n\nHurryFashion`,
       );
       // Au créateur (art. 17) si le look est retiré
       if (removed && r.creator_id) {
@@ -127,11 +127,11 @@ Deno.serve(async (req) => {
             key,
             [data.user.email],
             `Ton look « ${r.post_title ?? ""} » a été retiré (${KIND_LABEL[r.kind] ?? "droits d'auteur"})`,
-            `Bonjour,\n\nTon look « ${r.post_title ?? ""} » a été supprimé définitivement, sur tout le site WantedFashion.\n\n` +
+            `Bonjour,\n\nTon look « ${r.post_title ?? ""} » a été supprimé définitivement, sur tout le site HurryFashion.\n\n` +
               `Pourquoi : à la suite d'un signalement (réf. ${r.ref}), ${why}` +
               note +
               strikeText +
-              `\n\n${REDRESS}\n\nWantedFashion`,
+              `\n\n${REDRESS}\n\nHurryFashion`,
           );
         }
       }

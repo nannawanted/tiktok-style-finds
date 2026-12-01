@@ -11,7 +11,7 @@ export const Route = createFileRoute("/conditions")({
 });
 
 // Organisation inspirée des conditions de Pinterest (service, compte, contenus, sécurité, résiliation,
-// responsabilité, litiges, modifications), adaptée à ce que WantedFashion fait réellement.
+// responsabilité, litiges, modifications), adaptée à ce que HurryFashion fait réellement.
 function TermsPage() {
   const { lang } = useTranslation();
   const en = lang === "en";

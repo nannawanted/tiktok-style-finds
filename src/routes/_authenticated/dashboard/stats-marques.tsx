@@ -25,7 +25,7 @@ const host = (url: string | null | undefined) => {
   }
 };
 
-/** Admin : ce que WantedFashion envoie à chaque marque — l'outil pour négocier les partenariats. */
+/** Admin : ce que HurryFashion envoie à chaque marque — l'outil pour négocier les partenariats. */
 function BrandsAdmin() {
   const { t } = useTranslation();
   const { data: isAdmin, isLoading: checking } = useIsAdmin();

@@ -65,7 +65,7 @@ export const recordConversion = createServerFn({ method: "POST" })
     const creatorId = (click.products as any)?.posts?.creator_id as string | undefined;
 
     const commissionAmount = Math.round(data.amount * (brand.commission_rate / 100) * 100) / 100;
-    // Split 50/50 entre WantedFashion et le créateur, sur la commission
+    // Split 50/50 entre HurryFashion et le créateur, sur la commission
     // (pas sur le montant total de la commande).
     const creatorShare = Math.round(commissionAmount * 0.5 * 100) / 100;
 

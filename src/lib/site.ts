@@ -2,8 +2,8 @@
 // Le nom n'est écrit qu'ici : tout le site (textes, pages légales, e-mails, partages) l'utilise.
 // Pour renommer le site, changer ces deux lignes (+ SITE_URL le jour du nom de domaine).
 // À faire en plus le jour du renommage : logo / images (public/), fonctions e-mail (supabase/functions).
-export const BRAND_NAME = "Wanted Fashion"; // forme avec espace (« Wanted Fashion »)
-export const BRAND_COMPACT = "WantedFashion"; // forme collée (« WantedFashion »)
+export const BRAND_NAME = "Hurry Fashion"; // forme avec espace (« Hurry Fashion »)
+export const BRAND_COMPACT = "HurryFashion"; // forme collée (« HurryFashion »)
 
 // Adresse publique du site, utilisée pour les liens absolus (aperçus de liens,
 // plan du site pour Google). À changer le jour où un vrai nom de domaine est acheté.

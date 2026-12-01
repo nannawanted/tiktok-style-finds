@@ -111,7 +111,7 @@ export async function downloadMyData(t: T, lang: string): Promise<boolean> {
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
-  a.download = `wantedfashion-mes-donnees-${day}.zip`;
+  a.download = `hurryfashion-mes-donnees-${day}.zip`;
   document.body.appendChild(a);
   a.click();
   a.remove();
