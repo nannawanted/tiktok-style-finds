@@ -5,6 +5,7 @@ import { useEffect, useState, useRef } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { checkUploadedImage } from "@/lib/nsfw-check";
 import { TwoFactorSettings } from "@/components/TwoFactor";
+import { PasswordSettings } from "@/components/PasswordSettings";
 import { useAuth } from "@/lib/auth-context";
 import { useTranslation } from "@/lib/i18n";
 import { deleteAccount } from "@/lib/delete-account";
@@ -74,6 +75,22 @@ function Settings() {
     await supabase.auth.signOut();
     navigate({ to: "/" });
   }
+
+  // Arrivée depuis « Ce n'était pas moi » : on descend jusqu'à la section Sécurité (la page se charge en plusieurs temps)
+  useEffect(() => {
+    if (typeof window === "undefined" || window.location.hash !== "#securite") return;
+    let tries = 0;
+    const timer = setInterval(() => {
+      const el = document.getElementById("securite");
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+        clearInterval(timer);
+      } else if (++tries > 20) {
+        clearInterval(timer);
+      }
+    }, 150);
+    return () => clearInterval(timer);
+  }, []);
 
   useEffect(() => {
     if (!user) return;
@@ -317,9 +334,10 @@ function Settings() {
         </section>
 
         {/* SÉCURITÉ */}
-        <section className={section}>
+        <section className={section} id="securite">
           <h2 className={h2}>{t("mfa.section")}</h2>
-          <div className="mt-3">
+          <div className="mt-3 space-y-6">
+            <PasswordSettings />
             <TwoFactorSettings />
           </div>
         </section>

@@ -118,6 +118,13 @@ function PrivacyPage() {
               basis="Obligation légale (règlement européen sur les services numériques, art. 16 et 17) ; intérêt légitime pour les signalements simples."
               keep="Signalement d'un look : tant que le look existe. Formulaire public : le temps de traiter la demande et jusqu'à la fin des recours possibles."
             />
+            <Row
+              title="Alerte de connexion"
+              data="Un identifiant aléatoire gardé dans votre navigateur (seule son empreinte chiffrée est enregistrée), un nom lisible du navigateur et de l'appareil (par exemple « Safari · iPhone »), la ville et le pays approximatifs, les dates de première et de dernière connexion. Jamais l'adresse IP."
+              why="Vous prévenir quand quelqu'un se connecte à votre compte depuis un nouvel appareil, pour que vous puissiez réagir (changer le mot de passe, vous déconnecter partout)."
+              basis="Intérêt légitime : la sécurité de votre compte."
+              keep="Tant que le compte existe ; seuls les 30 appareils les plus récents sont gardés."
+            />
             {AFFILIATE_ENABLED && (
             <Row
               title="Ventes et commissions (créateurs)"
@@ -405,6 +412,14 @@ function privacyEn(): LegalSection[] {
               why="Handle the report, reply to you, inform the creator concerned of the reason for a removal. Your name and email are only shared with them if strictly necessary."
               basis="Legal obligation (EU Digital Services Act, Art. 16 and 17); legitimate interest for simple reports."
               keep="Report of a look: as long as the look exists. Public form: the time needed to handle the request and until the end of possible appeals."
+            />
+            <Row
+              en
+              title="Sign-in alerts"
+              data="A random identifier kept in your browser (only its encrypted fingerprint is stored), a readable name for the browser and device (for example “Safari · iPhone”), the approximate city and country, and the dates of first and last sign-in. Never the IP address."
+              why="Warn you when someone signs in to your account from a new device, so you can react (change your password, sign out everywhere)."
+              basis="Legitimate interest: the security of your account."
+              keep="As long as the account exists; only the 30 most recent devices are kept."
             />
             {AFFILIATE_ENABLED && (
               <Row

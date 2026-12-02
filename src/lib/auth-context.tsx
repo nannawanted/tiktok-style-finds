@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import type { Session, User } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
+import { reportLogin } from "@/lib/login-report";
 
 type AuthCtx = {
   user: User | null;
@@ -25,6 +26,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     });
     return () => sub.subscription.unsubscribe();
   }, []);
+
+  // Alerte « nouvelle connexion » : on signale cet appareil une fois par session de navigation
+  const userId = session?.user?.id;
+  const accessToken = session?.access_token;
+  useEffect(() => {
+    if (userId && accessToken) void reportLogin(userId, accessToken);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [userId]);
 
   return (
     <AuthContext.Provider value={{ user: session?.user ?? null, session, loading }}>
