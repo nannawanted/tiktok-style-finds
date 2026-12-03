@@ -22,7 +22,9 @@ import { Route as ExplorerRouteImport } from './routes/explorer'
 import { Route as LegalRouteImport } from './routes/legal'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as MentionsLegalesRouteImport } from './routes/mentions-legales'
+import { Route as MotDePasseOublieRouteImport } from './routes/mot-de-passe-oublie'
 import { Route as ReglesRouteImport } from './routes/regles'
+import { Route as ReinitialiserMotDePasseRouteImport } from './routes/reinitialiser-mot-de-passe'
 import { Route as RejoindreRouteImport } from './routes/rejoindre'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as SignupRouteImport } from './routes/signup'
@@ -114,9 +116,19 @@ const MentionsLegalesRoute = MentionsLegalesRouteImport.update({
   path: '/mentions-legales',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MotDePasseOublieRoute = MotDePasseOublieRouteImport.update({
+  id: '/mot-de-passe-oublie',
+  path: '/mot-de-passe-oublie',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ReglesRoute = ReglesRouteImport.update({
   id: '/regles',
   path: '/regles',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReinitialiserMotDePasseRoute = ReinitialiserMotDePasseRouteImport.update({
+  id: '/reinitialiser-mot-de-passe',
+  path: '/reinitialiser-mot-de-passe',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RejoindreRoute = RejoindreRouteImport.update({
@@ -274,7 +286,9 @@ export interface FileRoutesByFullPath {
   '/legal': typeof LegalRoute
   '/login': typeof LoginRoute
   '/mentions-legales': typeof MentionsLegalesRoute
+  '/mot-de-passe-oublie': typeof MotDePasseOublieRoute
   '/regles': typeof ReglesRoute
+  '/reinitialiser-mot-de-passe': typeof ReinitialiserMotDePasseRoute
   '/rejoindre': typeof RejoindreRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/signup': typeof SignupRoute
@@ -314,7 +328,9 @@ export interface FileRoutesByTo {
   '/legal': typeof LegalRoute
   '/login': typeof LoginRoute
   '/mentions-legales': typeof MentionsLegalesRoute
+  '/mot-de-passe-oublie': typeof MotDePasseOublieRoute
   '/regles': typeof ReglesRoute
+  '/reinitialiser-mot-de-passe': typeof ReinitialiserMotDePasseRoute
   '/rejoindre': typeof RejoindreRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/signup': typeof SignupRoute
@@ -356,7 +372,9 @@ export interface FileRoutesById {
   '/legal': typeof LegalRoute
   '/login': typeof LoginRoute
   '/mentions-legales': typeof MentionsLegalesRoute
+  '/mot-de-passe-oublie': typeof MotDePasseOublieRoute
   '/regles': typeof ReglesRoute
+  '/reinitialiser-mot-de-passe': typeof ReinitialiserMotDePasseRoute
   '/rejoindre': typeof RejoindreRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/signup': typeof SignupRoute
@@ -398,7 +416,9 @@ export interface FileRouteTypes {
     | '/legal'
     | '/login'
     | '/mentions-legales'
+    | '/mot-de-passe-oublie'
     | '/regles'
+    | '/reinitialiser-mot-de-passe'
     | '/rejoindre'
     | '/robots.txt'
     | '/signup'
@@ -438,7 +458,9 @@ export interface FileRouteTypes {
     | '/legal'
     | '/login'
     | '/mentions-legales'
+    | '/mot-de-passe-oublie'
     | '/regles'
+    | '/reinitialiser-mot-de-passe'
     | '/rejoindre'
     | '/robots.txt'
     | '/signup'
@@ -479,7 +501,9 @@ export interface FileRouteTypes {
     | '/legal'
     | '/login'
     | '/mentions-legales'
+    | '/mot-de-passe-oublie'
     | '/regles'
+    | '/reinitialiser-mot-de-passe'
     | '/rejoindre'
     | '/robots.txt'
     | '/signup'
@@ -521,7 +545,9 @@ export interface RootRouteChildren {
   LegalRoute: typeof LegalRoute
   LoginRoute: typeof LoginRoute
   MentionsLegalesRoute: typeof MentionsLegalesRoute
+  MotDePasseOublieRoute: typeof MotDePasseOublieRoute
   ReglesRoute: typeof ReglesRoute
+  ReinitialiserMotDePasseRoute: typeof ReinitialiserMotDePasseRoute
   RejoindreRoute: typeof RejoindreRoute
   RobotsDottxtRoute: typeof RobotsDottxtRoute
   SignupRoute: typeof SignupRoute
@@ -626,11 +652,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MentionsLegalesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/mot-de-passe-oublie': {
+      id: '/mot-de-passe-oublie'
+      path: '/mot-de-passe-oublie'
+      fullPath: '/mot-de-passe-oublie'
+      preLoaderRoute: typeof MotDePasseOublieRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/regles': {
       id: '/regles'
       path: '/regles'
       fullPath: '/regles'
       preLoaderRoute: typeof ReglesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reinitialiser-mot-de-passe': {
+      id: '/reinitialiser-mot-de-passe'
+      path: '/reinitialiser-mot-de-passe'
+      fullPath: '/reinitialiser-mot-de-passe'
+      preLoaderRoute: typeof ReinitialiserMotDePasseRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/rejoindre': {
@@ -870,7 +910,9 @@ const rootRouteChildren: RootRouteChildren = {
   LegalRoute: LegalRoute,
   LoginRoute: LoginRoute,
   MentionsLegalesRoute: MentionsLegalesRoute,
+  MotDePasseOublieRoute: MotDePasseOublieRoute,
   ReglesRoute: ReglesRoute,
+  ReinitialiserMotDePasseRoute: ReinitialiserMotDePasseRoute,
   RejoindreRoute: RejoindreRoute,
   RobotsDottxtRoute: RobotsDottxtRoute,
   SignupRoute: SignupRoute,

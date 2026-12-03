@@ -22,7 +22,6 @@ import { SwipeToDelete } from "@/components/vitrine/SwipeToDelete";
 import { Avatar } from "@/components/vitrine/OutfitCard";
 import { FollowButton } from "@/components/vitrine/FollowButton";
 import { EmptyBox } from "@/components/vitrine/EmptyBox";
-import { LoginAlerts } from "@/components/LoginAlerts";
 
 import { BRAND_COMPACT } from "@/lib/site";
 export const Route = createFileRoute("/_authenticated/notifications")({
@@ -83,7 +82,6 @@ function NotificationsPage() {
   return (
     <main className="mx-auto max-w-2xl px-4 pt-6 md:pt-10">
       <h1 className="font-display fade-up mb-6 text-4xl font-bold">{t("engage.notifications")}</h1>
-      <LoginAlerts />
       {/* Messages de la modération (look supprimé, compte bloqué / débloqué) */}
       {notices && notices.length > 0 && (
         <ul className="mb-5 space-y-2">

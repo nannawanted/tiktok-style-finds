@@ -184,6 +184,7 @@ function PrivacyPage() {
             <li><strong>Microlink</strong> : lecture des pages produits (nom, image, prix) à partir des liens collés par les créateurs ; il ne reçoit que l'adresse de la page produit, aucune donnée sur vous.</li>
             <li><strong>Resend</strong> (États-Unis) : envoi des e-mails liés à la modération, quand cet envoi est activé.</li>
             <li><strong>Cloudflare Turnstile</strong> (États-Unis) : à l'inscription seulement, vérification anti-robot ; Cloudflare reçoit des informations techniques sur votre navigateur et votre adresse IP.</li>
+            <li><strong>Google (Gmail)</strong> (États-Unis) : envoi des e-mails liés à votre compte (confirmation d'inscription, mot de passe oublié, alerte de nouvelle connexion) ; Google reçoit votre adresse e-mail et le contenu du message.</li>
             <li><strong>Have I Been Pwned</strong> : à l'inscription, pour refuser un mot de passe déjà volé ailleurs, seuls les 5 premiers caractères d'une empreinte chiffrée du mot de passe sont envoyés — jamais le mot de passe, ni aucune donnée sur vous.</li>
             {AFFILIATE_ENABLED && <li><strong>Marques partenaires</strong> : lorsqu'un achat est réalisé via un lien du site, la marque sait qu'une vente vient de {BRAND_NAME} ; aucune donnée personnelle vous concernant ne lui est transmise au-delà de ce qu'elle collecte déjà pour votre commande.</li>}
             <li><strong>Les autres visiteurs</strong> : ce que vous publiez (looks, nom d'utilisateur, photo de profil, bio) est public. Votre e-mail et votre date de naissance ne le sont jamais.</li>
@@ -482,6 +483,7 @@ function privacyEn(): LegalSection[] {
             <li><strong>Microlink</strong>: reading product pages (name, image, price) from links pasted by creators; it only receives the product page address, no data about you.</li>
             <li><strong>Resend</strong> (United States): sending moderation-related emails, when this sending is enabled.</li>
             <li><strong>Cloudflare Turnstile</strong> (United States): only at sign-up, robot check; Cloudflare receives technical information about your browser and your IP address.</li>
+            <li><strong>Google (Gmail)</strong> (United States): sending of account emails (sign-up confirmation, forgotten password, new sign-in alert); Google receives your email address and the content of the message.</li>
             <li><strong>Have I Been Pwned</strong>: at sign-up, to refuse a password already stolen elsewhere, only the first 5 characters of an encrypted fingerprint of the password are sent — never the password, nor any data about you.</li>
             {AFFILIATE_ENABLED && <li><strong>Partner brands</strong>: when a purchase is made through a link on the site, the brand knows that a sale comes from {BRAND_NAME}; no personal data about you is passed on beyond what it already collects for your order.</li>}
             <li><strong>Other visitors</strong>: what you publish (looks, username, profile picture, bio) is public. Your email and date of birth never are.</li>

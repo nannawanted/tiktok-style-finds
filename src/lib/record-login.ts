@@ -7,7 +7,7 @@ import { BRAND_NAME, SITE_URL } from "@/lib/site";
 // - le serveur n'enregistre qu'une empreinte de cet identifiant, un nom lisible (« Safari · iPhone »)
 //   et la ville / le pays approximatifs fournis par l'hébergeur. Jamais l'adresse IP.
 // - le premier appareil d'un compte est enregistré sans alerte ; chaque appareil suivant déclenche une alerte
-//   dans les notifications (et un e-mail, une fois l'envoi d'e-mails configuré).
+//   par e-mail, envoyée dès que le fournisseur d'e-mails est configuré (voir mailer.server.ts).
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -62,11 +62,11 @@ function cleanCity(raw: string | null): string | null {
   return v || null;
 }
 
-/** E-mail d'alerte. Désactivé tant que LOGIN_ALERT_EMAIL_ENABLED n'est pas « true » (il faut un domaine d'envoi vérifié). */
+/** E-mail d'alerte « nouvelle connexion » (n'est envoyé que si un fournisseur d'e-mails est configuré, voir mailer.server.ts). */
 async function sendLoginAlertEmail(to: string | undefined, d: { label: string; city: string | null; country: string | null }) {
-  const key = process.env.RESEND_API_KEY;
-  const from = process.env.LOGIN_ALERT_FROM;
-  if (process.env.LOGIN_ALERT_EMAIL_ENABLED !== "true" || !key || !from || !to) return;
+  if (!to) return;
+  const { sendMail, mailerConfigured } = await import("@/lib/mailer.server");
+  if (!mailerConfigured()) return;
   const when = new Intl.DateTimeFormat("fr-BE", { dateStyle: "long", timeStyle: "short", timeZone: "Europe/Brussels" }).format(new Date());
   let place = "";
   if (d.city || d.country) {
@@ -81,7 +81,7 @@ async function sendLoginAlertEmail(to: string | undefined, d: { label: string; c
   const link = `${SITE_URL}/dashboard/settings#securite`;
   const subject = `Nouvelle connexion à ton compte ${BRAND_NAME}`;
   const lines = [`Appareil : ${d.label}`, ...(place ? [`Lieu approximatif : ${place}`] : []), `Date : ${when}`];
-  const text = `${subject}\n\n${lines.join("\n")}\n\nC'était toi ? Tu n'as rien à faire.\nCe n'était pas toi ? Change ton mot de passe et déconnecte tous les appareils : ${link}\n\n—\nNew sign-in to your ${BRAND_NAME} account from a new device. If it wasn't you, change your password: ${link}`;
+  const text = `${subject}\n\n${lines.join("\n")}\n\nC'était toi ? Tu n'as rien à faire.\nCe n'était pas toi ? Change ton mot de passe tout de suite : ${link}\n\n—\nNew sign-in to your ${BRAND_NAME} account from a new device. If it wasn't you, change your password: ${link}`;
   const html = `<div style="font-family:Arial,sans-serif;max-width:480px;margin:auto;color:#1a1a1a">
 <h2 style="margin:0 0 12px">${esc(subject)}</h2>
 <p style="margin:0 0 12px">${lines.map(esc).join("<br>")}</p>
@@ -89,11 +89,7 @@ async function sendLoginAlertEmail(to: string | undefined, d: { label: string; c
 <p style="margin:0 0 20px"><a href="${esc(link)}" style="background:#a52d45;color:#fff;text-decoration:none;padding:12px 20px;border-radius:999px;display:inline-block">Ce n'était pas moi</a></p>
 <p style="margin:0;color:#666;font-size:12px">New sign-in to your ${esc(BRAND_NAME)} account from a new device. If it wasn't you, use the button above to change your password.</p>
 </div>`;
-  await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ from, to: [to], subject, html, text }),
-  });
+  await sendMail({ to, subject, html, text });
 }
 
 export const recordLogin = createServerFn({ method: "POST" })

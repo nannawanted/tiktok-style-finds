@@ -393,49 +393,6 @@ export function useModerationQueue(min = 1) {
 /** Seuil d'alerte : à partir de 3 signalements, l'admin est prévenu. */
 export const REPORT_ALERT_THRESHOLD = 3;
 
-// ——— Alertes « nouvelle connexion » ———
-
-export type LoginAlert = { id: string; label: string; city: string | null; country: string | null; first_seen_at: string };
-
-/** Connexions depuis un nouvel appareil (30 derniers jours) que la personne n'a pas encore confirmées. */
-export function useLoginAlerts() {
-  const { user } = useAuth();
-  return useQuery({
-    queryKey: ["login-alerts", user?.id],
-    enabled: !!user,
-    refetchInterval: 120_000,
-    queryFn: async () => {
-      const since = new Date(Date.now() - 30 * 86_400_000).toISOString();
-      const { data, error } = await supabase
-        .from("login_devices" as never)
-        .select("id, label, city, country, first_seen_at")
-        .eq("user_id", user!.id)
-        .eq("alerted", true)
-        .is("acknowledged_at", null)
-        .gte("first_seen_at", since)
-        .order("first_seen_at", { ascending: false })
-        .limit(3);
-      if (error) throw error;
-      return (data ?? []) as unknown as LoginAlert[];
-    },
-  });
-}
-
-export function useAckLoginAlert() {
-  const { user } = useAuth();
-  const qc = useQueryClient();
-  return useMutation({
-    mutationFn: async (id: string) => {
-      const { error } = await supabase
-        .from("login_devices" as never)
-        .update({ acknowledged_at: new Date().toISOString() } as never)
-        .eq("id", id);
-      if (error) throw error;
-    },
-    onSuccess: () => qc.invalidateQueries({ queryKey: ["login-alerts", user?.id] }),
-  });
-}
-
 // ——— Messages de modération pour le créateur ———
 
 export type ModerationNotice = {

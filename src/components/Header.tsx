@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate, useRouter, useRouterState } from "@tanstack/react-router";
 import { Search, Menu, Heart, LayoutGrid, Users, Compass, LogOut, Bell, ArrowLeft } from "lucide-react";
-import { REPORT_ALERT_THRESHOLD, quotaNearlyUsed, useCopyrightQueue, useImageQuota, useLoginAlerts, useModerationNotices, useModerationQueue, useNotifications } from "@/lib/social";
+import { REPORT_ALERT_THRESHOLD, quotaNearlyUsed, useCopyrightQueue, useImageQuota, useModerationNotices, useModerationQueue, useNotifications } from "@/lib/social";
 import { toast } from "sonner";
 import { Logo } from "./Logo";
 import { LanguageSwitch } from "./LanguageSwitch";
@@ -178,7 +178,6 @@ function NotificationBell({ className = "" }: { className?: string }) {
   const { data } = useNotifications();
   const { data: alerts } = useModerationQueue(REPORT_ALERT_THRESHOLD);
   const { data: notices } = useModerationNotices();
-  const { data: loginAlerts } = useLoginAlerts();
   // Admin : les looks signalés 3 fois comptent dans la pastille ; créateur : les messages de modération
   const { data: quota } = useImageQuota();
   const { data: copyright } = useCopyrightQueue();
@@ -186,7 +185,6 @@ function NotificationBell({ className = "" }: { className?: string }) {
     (data?.filter((n) => !n.read_at).length ?? 0) +
     (alerts?.length ?? 0) +
     (notices?.filter((n) => !n.read_at).length ?? 0) +
-    (loginAlerts?.length ?? 0) +
     (quotaNearlyUsed(quota) ? 1 : 0) +
     (quota?.unverified_open ? 1 : 0) +
     (copyright?.length ?? 0);

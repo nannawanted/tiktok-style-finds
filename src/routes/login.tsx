@@ -64,6 +64,9 @@ function LoginPage() {
           <div>
             <Label htmlFor="password">{t("auth.password")}</Label>
             <PasswordInput id="password" name="password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} />
+            <div className="mt-1.5 text-right">
+              <Link to="/mot-de-passe-oublie" className="text-sm font-semibold text-brand hover:underline">{t("auth.forgotPassword")}</Link>
+            </div>
           </div>
           <Button type="submit" disabled={loading} className="w-full bg-brand text-brand-foreground hover:bg-brand/90">
             {loading ? t("auth.loggingIn") : t("auth.login")}
