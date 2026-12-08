@@ -127,7 +127,7 @@ function SignupPage() {
       // Le username est enregistré dans les métadonnées du compte : c'est le
       // serveur qui le relit pour créer le profil (jamais une valeur envoyée
       // directement par le navigateur à la création du profil).
-      options: { emailRedirectTo: window.location.origin, data: { username: clean, birth_date: birthDate } },
+      options: { emailRedirectTo: window.location.origin, data: { username: clean, birth_date: birthDate, language: lang } },
     });
     if (error || !data.user) {
       setLoading(false);

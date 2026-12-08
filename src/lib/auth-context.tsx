@@ -2,6 +2,7 @@ import { createContext, useContext, useEffect, useState, type ReactNode } from "
 import type { Session, User } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
 import { reportLogin } from "@/lib/login-report";
+import { useTranslation } from "@/lib/i18n";
 
 type AuthCtx = {
   user: User | null;
@@ -14,6 +15,7 @@ const AuthContext = createContext<AuthCtx>({ user: null, session: null, loading:
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<Session | null>(null);
   const [loading, setLoading] = useState(true);
+  const { lang } = useTranslation();
 
   useEffect(() => {
     const { data: sub } = supabase.auth.onAuthStateChange((_event, s) => {
@@ -34,6 +36,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (userId && accessToken) void reportLogin(userId, accessToken);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [userId]);
+
+  // La langue du compte suit celle choisie sur le site : c'est elle qui décide de la langue des e-mails
+  // (comme chez Instagram ou Google). Petit délai : au chargement, la langue enregistrée est lue juste après le premier affichage.
+  const accountLang = session?.user?.user_metadata?.language as string | undefined;
+  useEffect(() => {
+    if (!userId || accountLang === lang) return;
+    const id = setTimeout(() => {
+      void supabase.auth.updateUser({ data: { language: lang } });
+    }, 1500);
+    return () => clearTimeout(id);
+  }, [userId, lang, accountLang]);
 
   return (
     <AuthContext.Provider value={{ user: session?.user ?? null, session, loading }}>
