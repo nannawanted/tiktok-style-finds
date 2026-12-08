@@ -17,6 +17,17 @@ function getDeviceId(): string | null {
   }
 }
 
+/** Langue de la personne : celle choisie sur le site, sinon celle du navigateur (comme le fait le site pour s'afficher). */
+function getLang(): "fr" | "en" {
+  try {
+    const stored = localStorage.getItem("wf-lang");
+    if (stored === "fr" || stored === "en") return stored;
+  } catch {
+    /* on regarde le navigateur */
+  }
+  return typeof navigator !== "undefined" && navigator.language?.toLowerCase().startsWith("en") ? "en" : "fr";
+}
+
 /** Signale cet appareil au serveur, une fois par session de navigation. Sans identifiant d'appareil : aucune alerte (pas de fausse alerte). */
 export async function reportLogin(userId: string, accessToken: string) {
   if (typeof window === "undefined") return;
@@ -30,7 +41,7 @@ export async function reportLogin(userId: string, accessToken: string) {
     /* on continue : le serveur ne crée jamais deux fois le même appareil */
   }
   try {
-    await recordLogin({ data: { accessToken, deviceId } });
+    await recordLogin({ data: { accessToken, deviceId, lang: getLang() } });
   } catch {
     try {
       sessionStorage.removeItem(flag);

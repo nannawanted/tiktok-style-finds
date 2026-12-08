@@ -62,38 +62,56 @@ function cleanCity(raw: string | null): string | null {
   return v || null;
 }
 
-/** E-mail d'alerte « nouvelle connexion » (n'est envoyé que si un fournisseur d'e-mails est configuré, voir mailer.server.ts). */
-async function sendLoginAlertEmail(to: string | undefined, d: { label: string; city: string | null; country: string | null }) {
+/** E-mail d'alerte « nouvelle connexion », dans la langue de la personne (n'est envoyé que si un fournisseur d'e-mails est configuré, voir mailer.server.ts). */
+async function sendLoginAlertEmail(to: string | undefined, d: { label: string; city: string | null; country: string | null }, lang: "fr" | "en") {
   if (!to) return;
   const { sendMail, mailerConfigured } = await import("@/lib/mailer.server");
   if (!mailerConfigured()) return;
-  const when = new Intl.DateTimeFormat("fr-BE", { dateStyle: "long", timeStyle: "short", timeZone: "Europe/Brussels" }).format(new Date());
+  const en = lang === "en";
+  const when = new Intl.DateTimeFormat(en ? "en-GB" : "fr-BE", { dateStyle: "long", timeStyle: "short", timeZone: "Europe/Brussels" }).format(new Date());
   let place = "";
   if (d.city || d.country) {
     let countryName = d.country ?? "";
     try {
-      if (d.country) countryName = new Intl.DisplayNames(["fr"], { type: "region" }).of(d.country) ?? d.country;
+      if (d.country) countryName = new Intl.DisplayNames([lang], { type: "region" }).of(d.country) ?? d.country;
     } catch {
       /* code pays brut */
     }
     place = [d.city, countryName].filter(Boolean).join(", ");
   }
   const link = `${SITE_URL}/dashboard/settings#securite`;
-  const subject = `Nouvelle connexion à ton compte ${BRAND_NAME}`;
-  const lines = [`Appareil : ${d.label}`, ...(place ? [`Lieu approximatif : ${place}`] : []), `Date : ${when}`];
-  const text = `${subject}\n\n${lines.join("\n")}\n\nC'était toi ? Tu n'as rien à faire.\nCe n'était pas toi ? Change ton mot de passe tout de suite : ${link}\n\n—\nNew sign-in to your ${BRAND_NAME} account from a new device. If it wasn't you, change your password: ${link}`;
+  const T = en
+    ? {
+        subject: `New sign-in to your ${BRAND_NAME} account`,
+        device: "Device",
+        location: "Approximate location",
+        date: "Date",
+        itWasMe: "Was it you? You don't need to do anything.",
+        notMeText: "Wasn't you? Change your password right away:",
+        button: "It wasn't me",
+      }
+    : {
+        subject: `Nouvelle connexion à ton compte ${BRAND_NAME}`,
+        device: "Appareil",
+        location: "Lieu approximatif",
+        date: "Date",
+        itWasMe: "C'était toi ? Tu n'as rien à faire.",
+        notMeText: "Ce n'était pas toi ? Change ton mot de passe tout de suite :",
+        button: "Ce n'était pas moi",
+      };
+  const lines = [`${T.device} : ${d.label}`, ...(place ? [`${T.location} : ${place}`] : []), `${T.date} : ${when}`];
+  const text = `${T.subject}\n\n${lines.join("\n")}\n\n${T.itWasMe}\n${T.notMeText} ${link}`;
   const html = `<div style="font-family:Arial,sans-serif;max-width:480px;margin:auto;color:#1a1a1a">
-<h2 style="margin:0 0 12px">${esc(subject)}</h2>
+<h2 style="margin:0 0 12px">${esc(T.subject)}</h2>
 <p style="margin:0 0 12px">${lines.map(esc).join("<br>")}</p>
-<p style="margin:0 0 16px">C'était toi ? Tu n'as rien à faire.</p>
-<p style="margin:0 0 20px"><a href="${esc(link)}" style="background:#a52d45;color:#fff;text-decoration:none;padding:12px 20px;border-radius:999px;display:inline-block">Ce n'était pas moi</a></p>
-<p style="margin:0;color:#666;font-size:12px">New sign-in to your ${esc(BRAND_NAME)} account from a new device. If it wasn't you, use the button above to change your password.</p>
+<p style="margin:0 0 16px">${esc(T.itWasMe)}</p>
+<p style="margin:0 0 20px"><a href="${esc(link)}" style="background:#a52d45;color:#fff;text-decoration:none;padding:12px 20px;border-radius:999px;display:inline-block">${esc(T.button)}</a></p>
 </div>`;
-  await sendMail({ to, subject, html, text });
+  await sendMail({ to, subject: T.subject, html, text });
 }
 
 export const recordLogin = createServerFn({ method: "POST" })
-  .inputValidator((data: { accessToken: string; deviceId: string }) => data)
+  .inputValidator((data: { accessToken: string; deviceId: string; lang?: string }) => data)
   .handler(async ({ data }) => {
     if (!UUID.test(data.deviceId)) return { ok: false, isNew: false };
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
@@ -146,7 +164,7 @@ export const recordLogin = createServerFn({ method: "POST" })
 
     if (alerted) {
       try {
-        await sendLoginAlertEmail(user.email, { label, city, country });
+        await sendLoginAlertEmail(user.email, { label, city, country }, data.lang === "en" ? "en" : "fr");
       } catch {
         /* l'alerte dans les notifications existe déjà ; l'e-mail est un plus */
       }
