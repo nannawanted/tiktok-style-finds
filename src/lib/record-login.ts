@@ -1,6 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { getRequest } from "@tanstack/react-start/server";
 import { BRAND_NAME, SITE_URL } from "@/lib/site";
+import { emailHtml } from "@/lib/email-layout";
 
 // Alerte « nouvelle connexion » (comme Instagram, Google ou Pinterest) :
 // - le navigateur envoie son access token + un identifiant d'appareil aléatoire (gardé dans le navigateur) ;
@@ -101,12 +102,15 @@ async function sendLoginAlertEmail(to: string | undefined, d: { label: string; c
       };
   const lines = [`${T.device} : ${d.label}`, ...(place ? [`${T.location} : ${place}`] : []), `${T.date} : ${when}`];
   const text = `${T.subject}\n\n${lines.join("\n")}\n\n${T.itWasMe}\n${T.notMeText} ${link}`;
-  const html = `<div style="font-family:Arial,sans-serif;max-width:480px;margin:auto;color:#1a1a1a">
-<h2 style="margin:0 0 12px">${esc(T.subject)}</h2>
-<p style="margin:0 0 12px">${lines.map(esc).join("<br>")}</p>
-<p style="margin:0 0 16px">${esc(T.itWasMe)}</p>
-<p style="margin:0 0 20px"><a href="${esc(link)}" style="background:#a52d45;color:#fff;text-decoration:none;padding:12px 20px;border-radius:999px;display:inline-block">${esc(T.button)}</a></p>
-</div>`;
+  const html = emailHtml({
+    lang,
+    title: T.subject,
+    lines: [...lines, "", T.itWasMe],
+    button: T.button,
+    url: link,
+    note: T.notMeText,
+    preheader: `${d.label}${place ? ` · ${place}` : ""}`,
+  });
   await sendMail({ to, subject: T.subject, html, text });
 }
 
