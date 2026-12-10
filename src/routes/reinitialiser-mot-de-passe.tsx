@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useTranslation } from "@/lib/i18n";
 import { isPwnedPassword } from "@/lib/pwned";
+import { clearRecoveryFlags, hasRecoveryError, hasRecoveryFlag } from "@/lib/recovery-flag";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { PasswordInput } from "@/components/PasswordInput";
@@ -25,25 +26,34 @@ function ResetPasswordPage() {
   const [confirm, setConfirm] = useState("");
   const [busy, setBusy] = useState(false);
 
-  // Le lien de l'e-mail ouvre cette page avec un jeton dans l'adresse : Supabase le lit tout seul et ouvre une
-  // session « récupération ». Un lien expiré ou déjà utilisé revient avec une erreur dans l'adresse.
+  // Le lien de l'e-mail ouvre cette page avec un jeton dans l'adresse : Supabase le lit tout seul, ouvre une session
+  // « récupération » puis efface le jeton de l'adresse. On s'appuie donc sur la mémoire de recovery-flag.ts
+  // (écrite au tout début du chargement) et sur la session ouverte, pas sur l'adresse. Un lien expiré ou déjà
+  // utilisé revient avec une erreur, notée au même endroit.
   useEffect(() => {
-    const hash = window.location.hash;
-    if (/error=|error_code=/.test(hash) || /[?&]error=/.test(window.location.search)) {
+    if (hasRecoveryError()) {
       setStatus("invalid");
       return;
     }
+    let cancelled = false;
     const { data: sub } = supabase.auth.onAuthStateChange((event) => {
       if (event === "PASSWORD_RECOVERY") setStatus("ready");
     });
-    // Sécurité : si l'événement est déjà passé, on vérifie la session ; sans jeton valide, le lien est invalide
-    const timer = setTimeout(async () => {
-      const { data } = await supabase.auth.getSession();
-      setStatus((s) => (s === "checking" ? (data.session && /type=recovery/.test(hash) ? "ready" : "invalid") : s));
-    }, 2500);
+    // On laisse jusqu'à ~4 secondes à la session pour s'ouvrir (réseau lent), en vérifiant plusieurs fois
+    (async () => {
+      for (let i = 0; i < 8 && !cancelled; i++) {
+        const { data } = await supabase.auth.getSession();
+        if (data.session && hasRecoveryFlag()) {
+          setStatus("ready");
+          return;
+        }
+        await new Promise((r) => setTimeout(r, 500));
+      }
+      if (!cancelled) setStatus((s) => (s === "checking" ? "invalid" : s));
+    })();
     return () => {
+      cancelled = true;
       sub.subscription.unsubscribe();
-      clearTimeout(timer);
     };
   }, []);
 
@@ -65,6 +75,7 @@ function ResetPasswordPage() {
       }
       // Comme Instagram ou Google : après un changement de mot de passe, les autres appareils sont déconnectés
       void supabase.auth.signOut({ scope: "others" });
+      clearRecoveryFlags();
       toast.success(t("auth.resetDone"));
       navigate({ to: "/dashboard" });
     } catch {
