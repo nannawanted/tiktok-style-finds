@@ -154,7 +154,7 @@ function SearchBox({ className = "" }: { className?: string }) {
                   className="flex items-center gap-3 rounded-2xl px-3 py-2 hover:bg-card"
                 >
                   <span className="h-11 w-9 shrink-0 overflow-hidden rounded-lg bg-card">
-                    {o.cover_image && <img src={o.cover_image} alt="" referrerPolicy="no-referrer" className="h-full w-full object-cover" />}
+                    {(o.cover_thumb || o.cover_image) && <img src={o.cover_thumb || o.cover_image || ""} alt="" referrerPolicy="no-referrer" className="h-full w-full object-cover" />}
                   </span>
                   <span className="min-w-0">
                     <span className="block truncate text-sm font-semibold">{o.title}</span>

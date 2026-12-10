@@ -1,3 +1,4 @@
+import { IMMUTABLE_CACHE, shrinkImage } from "@/lib/shrink-image";
 import { downloadMyData as downloadMyDataFile } from "@/lib/export-data";
 import { BackButton } from "@/components/BackButton";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
@@ -119,7 +120,8 @@ function Settings() {
     const ext = (file.name.split(".").pop() || "jpg").toLowerCase().replace(/[^a-z0-9]/g, "") || "jpg";
     // Nom unique : si la photo est refusée, l'ancienne reste en place
     const path = `${user.id}.${Date.now()}.${ext}`;
-    const { error: upErr } = await supabase.storage.from("avatars").upload(path, file, { upsert: true, contentType: file.type || "image/jpeg" });
+    const small = await shrinkImage(file, { maxSide: 512, quality: 0.9 }); // affiché en petit : 512 px suffisent largement
+    const { error: upErr } = await supabase.storage.from("avatars").upload(path, small, { upsert: true, contentType: small.type || "image/jpeg", cacheControl: IMMUTABLE_CACHE });
     if (upErr) { toast.error(t("settings.uploadPhotoError")); setUploading(false); return; }
     if ((await checkUploadedImage("avatars", path)) === "explicit") { toast.error(t("safety.explicit")); setUploading(false); return; }
     const { data: urlData } = supabase.storage.from("avatars").getPublicUrl(path);
@@ -134,7 +136,8 @@ function Settings() {
     const ext = (file.name.split(".").pop() || "jpg").toLowerCase().replace(/[^a-z0-9]/g, "") || "jpg";
     // Nom unique : si la photo est refusée, l'ancienne reste en place
     const path = `${user.id}.${Date.now()}.${ext}`;
-    const { error: upErr } = await supabase.storage.from("banners").upload(path, file, { upsert: true, contentType: file.type || "image/jpeg" });
+    const small = await shrinkImage(file, { maxSide: 1600, quality: 0.88 });
+    const { error: upErr } = await supabase.storage.from("banners").upload(path, small, { upsert: true, contentType: small.type || "image/jpeg", cacheControl: IMMUTABLE_CACHE });
     if (upErr) { toast.error(t("settings.uploadBannerError")); setUploading(false); return; }
     if ((await checkUploadedImage("banners", path)) === "explicit") { toast.error(t("safety.explicit")); setUploading(false); return; }
     const { data: urlData } = supabase.storage.from("banners").getPublicUrl(path);

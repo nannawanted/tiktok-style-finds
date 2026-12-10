@@ -67,7 +67,7 @@ function NotificationsPage() {
     queryFn: async () => {
       const [actors, posts] = await Promise.all([
         actorIds.length ? supabase.from("creators_public").select("id, username, profile_image").in("id", actorIds) : Promise.resolve({ data: [] }),
-        postIds.length ? supabase.from("posts").select("id, title, cover_image").in("id", postIds) : Promise.resolve({ data: [] }),
+        postIds.length ? supabase.from("posts").select("id, title, cover_image, cover_thumb").in("id", postIds) : Promise.resolve({ data: [] }),
       ]);
       return {
         actors: new Map((actors.data ?? []).map((a) => [a.id as string, a])),
@@ -306,9 +306,9 @@ function NotificationsPage() {
                 </div>
                 {n.type === "new_follower" && n.actor_id ? (
                   <FollowButton creatorId={n.actor_id} className="h-9 px-4" />
-                ) : post?.cover_image && n.post_id ? (
+                ) : (post?.cover_thumb || post?.cover_image) && n.post_id ? (
                   <Link to="/post/$id" params={{ id: n.post_id }} className="h-14 w-11 shrink-0 overflow-hidden rounded-lg bg-card">
-                    <img src={post.cover_image} alt="" referrerPolicy="no-referrer" className="h-full w-full object-cover" />
+                    <img src={post.cover_thumb || post.cover_image || ""} alt="" referrerPolicy="no-referrer" className="h-full w-full object-cover" />
                   </Link>
                 ) : null}
                 </SwipeToDelete>

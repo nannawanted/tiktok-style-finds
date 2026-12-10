@@ -551,7 +551,7 @@ async function copyThumbnailToStorage(imageUrl: string): Promise<string> {
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   const ext = type === "image/png" ? "png" : type === "image/webp" ? "webp" : "jpg";
   const path = `${crypto.randomUUID()}.${ext}`;
-  const { error } = await supabaseAdmin.storage.from("covers").upload(path, bytes, { contentType: type });
+  const { error } = await supabaseAdmin.storage.from("covers").upload(path, bytes, { contentType: type, cacheControl: "31536000" });
   if (error) return imageUrl;
   return supabaseAdmin.storage.from("covers").getPublicUrl(path).data.publicUrl;
 }

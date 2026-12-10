@@ -1,4 +1,5 @@
 import { supabase } from "@/integrations/supabase/client";
+import { IMMUTABLE_CACHE } from "@/lib/shrink-image";
 
 // Comme Instagram / Pinterest :
 //  - une MINIATURE légère (640 px de large) pour le fil, la grande photo seulement sur la page du look ;
@@ -60,7 +61,7 @@ export async function makeCoverMeta(src: string | Blob): Promise<CoverMeta | nul
     const blob = await new Promise<Blob | null>((r) => canvas.toBlob(r, "image/jpeg", 0.78));
     if (!blob) return null;
     const path = `thumbs/${crypto.randomUUID()}.jpg`;
-    const { error } = await supabase.storage.from("covers").upload(path, blob, { contentType: "image/jpeg" });
+    const { error } = await supabase.storage.from("covers").upload(path, blob, { contentType: "image/jpeg", cacheControl: IMMUTABLE_CACHE });
     if (error) return null;
     return { thumb: supabase.storage.from("covers").getPublicUrl(path).data.publicUrl, w, h, color };
   } catch (e) {

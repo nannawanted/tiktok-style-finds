@@ -1,3 +1,4 @@
+import { IMMUTABLE_CACHE, shrinkImage } from "@/lib/shrink-image";
 import { useRef, useState } from "react";
 import { createFileRoute, Link, notFound, useRouter } from "@tanstack/react-router";
 import { Camera, Instagram, Music2, Plus } from "lucide-react";
@@ -111,7 +112,8 @@ function ProfileContent() {
     setUploading(true);
     const ext = file.type.split("/")[1].replace("jpeg", "jpg");
     const path = `${creator.id}.${Date.now()}.${ext}`;
-    const { error: upErr } = await supabase.storage.from(kind).upload(path, file, { upsert: true, contentType: file.type });
+    const small = await shrinkImage(file, kind === "avatars" ? { maxSide: 512, quality: 0.9 } : { maxSide: 1600, quality: 0.88 });
+    const { error: upErr } = await supabase.storage.from(kind).upload(path, small, { upsert: true, contentType: small.type, cacheControl: IMMUTABLE_CACHE });
     if (upErr) {
       setUploading(false);
       toast.error(t("profile.uploadError"));

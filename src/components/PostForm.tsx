@@ -6,6 +6,7 @@ import {
 import { SiInstagram, SiTiktok } from "react-icons/si";
 import { StylePicker } from "@/components/vitrine/StyleChips";
 import { ImageCropDialog } from "@/components/vitrine/ImageCropDialog";
+import { IMMUTABLE_CACHE } from "@/lib/shrink-image";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -290,7 +291,7 @@ export function PostForm({
     try {
       const ext = (file.name.split(".").pop() || "jpg").toLowerCase().replace(/[^a-z0-9]/g, "") || "jpg";
       const path = `${crypto.randomUUID()}.${ext}`;
-      const { error: upErr } = await supabase.storage.from("covers").upload(path, file, { upsert: true, contentType: file.type || "image/jpeg" });
+      const { error: upErr } = await supabase.storage.from("covers").upload(path, file, { upsert: true, contentType: file.type || "image/jpeg", cacheControl: IMMUTABLE_CACHE });
       if (upErr) {
         console.warn("[cover] envoi refusé", upErr);
         setCoverNotice(t("postForm.uploadPhotoFailed"));
@@ -464,7 +465,7 @@ export function PostForm({
     try {
       const ext = (file.name.split(".").pop() || "jpg").toLowerCase().replace(/[^a-z0-9]/g, "") || "jpg";
       const path = `${crypto.randomUUID()}.${ext}`;
-      const { error: upErr } = await supabase.storage.from("covers").upload(path, file, { upsert: true, contentType: file.type || "image/jpeg" });
+      const { error: upErr } = await supabase.storage.from("covers").upload(path, file, { upsert: true, contentType: file.type || "image/jpeg", cacheControl: IMMUTABLE_CACHE });
       if (upErr) throw upErr;
       // Même vérification que pour la photo du look (nudité, sur le serveur)
       if ((await checkUploadedImage("covers", path)) === "explicit") {

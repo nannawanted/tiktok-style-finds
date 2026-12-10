@@ -43,7 +43,7 @@ function Dashboard() {
     queryFn: async () => {
       const { data, error } = await supabase
         .from("posts")
-        .select("id, title, cover_image, created_at, views, pinned_at, hidden_at, products(id)")
+        .select("id, title, cover_image, cover_thumb, created_at, views, pinned_at, hidden_at, products(id)")
         .eq("creator_id", user!.id)
         .order("created_at", { ascending: false });
       if (error) throw error;
@@ -265,7 +265,7 @@ function Dashboard() {
             return (
               <li key={p.id} className="fade-up flex flex-col" style={{ animationDelay: `${Math.min(i, 12) * 40}ms` }}>
                 <Link to="/dashboard/post/$id/edit" params={{ id: p.id }} className="group relative block aspect-[3/4] overflow-hidden rounded-2xl bg-card">
-                  {p.cover_image && <img src={p.cover_image} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]" />}
+                  {(p.cover_thumb || p.cover_image) && <img src={p.cover_thumb || p.cover_image || ""} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]" />}
                   <span className="absolute left-2 top-2 rounded-full bg-surface/95 px-2.5 py-1 text-[11px] font-bold">
                     {pieces} {pieces > 1 ? t("card.pieces") : t("card.piece")}
                   </span>
