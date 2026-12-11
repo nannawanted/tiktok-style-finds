@@ -13,8 +13,10 @@ export function mailerConfigured(): boolean {
   return Boolean((e.SMTP_HOST && e.SMTP_USER && e.SMTP_PASS) || (e.RESEND_API_KEY && e.MAIL_FROM));
 }
 
-/** Retourne true si le message a été remis au fournisseur. Ne lève jamais d'erreur. */
-export async function sendMail(mail: Mail): Promise<boolean> {
+export type MailStatus = "sent" | "not_configured" | "failed_auth" | "failed_network" | "failed_other";
+
+/** Remet le message au fournisseur et dit ce qui s'est passé (sans détail technique). Ne lève jamais d'erreur. */
+export async function sendMail(mail: Mail): Promise<MailStatus> {
   const e = process.env;
   try {
     if (e.SMTP_HOST && e.SMTP_USER && e.SMTP_PASS) {
@@ -36,7 +38,7 @@ export async function sendMail(mail: Mail): Promise<boolean> {
         html: mail.html,
         text: mail.text,
       });
-      return true;
+      return "sent";
     }
     if (e.RESEND_API_KEY && e.MAIL_FROM) {
       const res = await fetch("https://api.resend.com/emails", {
@@ -44,10 +46,14 @@ export async function sendMail(mail: Mail): Promise<boolean> {
         headers: { Authorization: `Bearer ${e.RESEND_API_KEY}`, "Content-Type": "application/json" },
         body: JSON.stringify({ from: e.MAIL_FROM, to: [mail.to], subject: mail.subject, html: mail.html, text: mail.text }),
       });
-      return res.ok;
+      return res.ok ? "sent" : res.status === 401 || res.status === 403 ? "failed_auth" : "failed_other";
     }
+    return "not_configured";
   } catch (err) {
-    console.error("[mailer] envoi impossible :", err instanceof Error ? err.message : err);
+    const msg = err instanceof Error ? err.message : String(err);
+    console.error("[mailer] envoi impossible :", msg);
+    if (/535|auth|credential|username and password/i.test(msg)) return "failed_auth";
+    if (/ETIMEDOUT|ECONN|ENOTFOUND|EAI_AGAIN|timeout|socket/i.test(msg)) return "failed_network";
+    return "failed_other";
   }
-  return false;
 }

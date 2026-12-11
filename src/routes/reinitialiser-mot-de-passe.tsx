@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useTranslation } from "@/lib/i18n";
 import { isPwnedPassword } from "@/lib/pwned";
+import { isWeakPasswordError, passwordProblems } from "@/lib/password-rules";
 import { clearRecoveryFlags, hasRecoveryError, hasRecoveryFlag } from "@/lib/recovery-flag";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
@@ -60,7 +61,7 @@ function ResetPasswordPage() {
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (busy) return;
-    if (password.length < 8) return void toast.error(t("auth.passwordHint"));
+    if (passwordProblems(password).length > 0) return void toast.error(t("auth.pwRulesError"));
     if (password !== confirm) return void toast.error(t("auth.pwNoMatch"));
     setBusy(true);
     try {
@@ -70,7 +71,7 @@ function ResetPasswordPage() {
       }
       const { error } = await supabase.auth.updateUser({ password });
       if (error) {
-        toast.error(t("security.changeError"));
+        toast.error(isWeakPasswordError(error) ? t("auth.pwRulesError") : t("security.changeError"));
         return;
       }
       // Comme Instagram ou Google : après un changement de mot de passe, les autres appareils sont déconnectés
@@ -107,7 +108,7 @@ function ResetPasswordPage() {
               <Label htmlFor="confirm-password">{t("security.confirmNewPassword")}</Label>
               <PasswordInput id="confirm-password" name="confirm-password" autoComplete="new-password" required value={confirm} onChange={(e) => setConfirm(e.target.value)} />
             </div>
-            <Button type="submit" disabled={busy || password.length < 8 || !confirm} className="w-full bg-brand text-brand-foreground hover:bg-brand/90">
+            <Button type="submit" disabled={busy || !password || !confirm} className="w-full bg-brand text-brand-foreground hover:bg-brand/90">
               {t("auth.resetSubmit")}
             </Button>
           </form>

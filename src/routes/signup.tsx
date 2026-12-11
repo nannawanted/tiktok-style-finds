@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 import { Check, X } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { isPwnedPassword } from "@/lib/pwned";
+import { isWeakPasswordError, passwordProblems } from "@/lib/password-rules";
 import { adultBirthDate } from "@/lib/create-creator-profile";
 import { useAuth } from "@/lib/auth-context";
 import { useTranslation } from "@/lib/i18n";
@@ -30,7 +31,7 @@ function SignupPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [password2, setPassword2] = useState("");
-  // Vérification « fuite de données » en direct pendant la frappe, comme Google ou Apple
+  // Mot de passe trop courant ? Vérifié en direct pendant la frappe (comme Google ou Apple), sans jamais afficher de message rassurant ou alarmant sur des « fuites »
   const [pwned, setPwned] = useState<boolean | null>(null);
   useEffect(() => {
     setPwned(null);
@@ -91,8 +92,12 @@ function SignupPage() {
       return;
     }
 
-    if (password.length < 8 || new TextEncoder().encode(password).length > 72) {
-      toast.error(t("auth.pwRuleLength"));
+    if (new TextEncoder().encode(password).length > 72) {
+      toast.error(t("auth.pwTooLong"));
+      return;
+    }
+    if (passwordProblems(password).length > 0) {
+      toast.error(t("auth.pwRulesError"));
       return;
     }
     if (password !== password2) {
@@ -131,7 +136,7 @@ function SignupPage() {
     });
     if (error || !data.user) {
       setLoading(false);
-      toast.error(error?.message ?? t("auth.signupError"));
+      toast.error(isWeakPasswordError(error) ? t("auth.pwRulesError") : (error?.message ?? t("auth.signupError")));
       return;
     }
 
@@ -211,11 +216,11 @@ function SignupPage() {
             <PasswordInput id="password" name="new-password" autoComplete="new-password" required minLength={8} value={password} onChange={(e) => setPassword(e.target.value)} aria-describedby="password-rules" />
             <ul id="password-rules" className="mt-1.5 space-y-0.5 text-xs">
               <Rule ok={password.length >= 8} active={password.length > 0} label={t("auth.pwRuleLength")} />
+              <Rule ok={/[a-z]/.test(password)} active={password.length > 0} label={t("auth.pwRuleLower")} />
+              <Rule ok={/[A-Z]/.test(password)} active={password.length > 0} label={t("auth.pwRuleUpper")} />
+              <Rule ok={/[0-9]/.test(password)} active={password.length > 0} label={t("auth.pwRuleDigit")} />
               {new TextEncoder().encode(password).length > 72 && <Rule ok={false} active label={t("auth.pwTooLong")} />}
-              {password.length >= 8 && pwned !== null && (
-                <Rule ok={!pwned} active label={pwned ? t("auth.pwnedPassword") : t("auth.pwRuleNotLeaked")} />
-              )}
-              <li className="text-muted-foreground">{t("auth.pwRuleAny")}</li>
+              {passwordProblems(password).length === 0 && pwned === true && <Rule ok={false} active label={t("auth.pwnedPassword")} />}
             </ul>
           </div>
           <div>

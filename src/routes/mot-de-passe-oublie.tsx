@@ -1,7 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useTranslation } from "@/lib/i18n";
+import { useAuth } from "@/lib/auth-context";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -17,7 +18,12 @@ export const Route = createFileRoute("/mot-de-passe-oublie")({
 // Comme Instagram ou Google : le message est le même que le compte existe ou non (on ne révèle pas qui est inscrit).
 function ForgotPasswordPage() {
   const { t } = useTranslation();
+  const { user } = useAuth();
   const [email, setEmail] = useState("");
+  // Quand on arrive depuis « Changer le mot de passe » (connecté), l'adresse du compte est déjà remplie
+  useEffect(() => {
+    if (user?.email) setEmail((e) => e || user.email!);
+  }, [user?.email]);
   const [loading, setLoading] = useState(false);
   const [sent, setSent] = useState(false);
 

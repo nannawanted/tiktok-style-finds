@@ -64,10 +64,10 @@ function cleanCity(raw: string | null): string | null {
 }
 
 /** E-mail d'alerte « nouvelle connexion », dans la langue de la personne (n'est envoyé que si un fournisseur d'e-mails est configuré, voir mailer.server.ts). */
-async function sendLoginAlertEmail(to: string | undefined, d: { label: string; city: string | null; country: string | null }, lang: "fr" | "en") {
-  if (!to) return;
+async function sendLoginAlertEmail(to: string | undefined, d: { label: string; city: string | null; country: string | null }, lang: "fr" | "en"): Promise<string> {
+  if (!to) return "failed_other";
   const { sendMail, mailerConfigured } = await import("@/lib/mailer.server");
-  if (!mailerConfigured()) return;
+  if (!mailerConfigured()) return "not_configured";
   const en = lang === "en";
   const when = new Intl.DateTimeFormat(en ? "en-GB" : "fr-BE", { dateStyle: "long", timeStyle: "short", timeZone: "Europe/Brussels" }).format(new Date());
   let place = "";
@@ -111,7 +111,7 @@ async function sendLoginAlertEmail(to: string | undefined, d: { label: string; c
     note: T.notMeText,
     preheader: `${d.label}${place ? ` · ${place}` : ""}`,
   });
-  await sendMail({ to, subject: T.subject, html, text });
+  return await sendMail({ to, subject: T.subject, html, text });
 }
 
 export const recordLogin = createServerFn({ method: "POST" })
@@ -167,11 +167,14 @@ export const recordLogin = createServerFn({ method: "POST" })
     }
 
     if (alerted) {
+      let status = "failed_other";
       try {
-        await sendLoginAlertEmail(user.email, { label, city, country }, data.lang === "en" ? "en" : "fr");
+        status = await sendLoginAlertEmail(user.email, { label, city, country }, data.lang === "en" ? "en" : "fr");
       } catch {
-        /* l'alerte dans les notifications existe déjà ; l'e-mail est un plus */
+        /* on garde « failed_other » */
       }
+      // On note ce qui s'est passé (jamais de détail technique) : sans ça, un e-mail qui ne part pas reste invisible
+      await supabaseAdmin.from(table).update({ alert_email: status } as never).eq("user_id", user.id).eq("device_hash", hash);
     }
     return { ok: true, isNew: true };
   });
