@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate, useRouter, useRouterState } from "@tanstack/react-router";
-import { Search, Menu, Heart, LayoutGrid, Users, Compass, LogOut, Bell, ArrowLeft } from "lucide-react";
+import { Search, ChevronDown, Menu, Heart, LayoutGrid, Users, Compass, LogOut, Bell, ArrowLeft } from "lucide-react";
 import { REPORT_ALERT_THRESHOLD, quotaNearlyUsed, useCopyrightQueue, useImageQuota, useModerationNotices, useModerationQueue, useNotifications } from "@/lib/social";
 import { toast } from "sonner";
 import { Logo } from "./Logo";
@@ -17,12 +17,21 @@ import { normalizeTag } from "@/lib/tags";
 import { Avatar } from "@/components/vitrine/OutfitCard";
 
 import { BRAND_COMPACT } from "@/lib/site";
+type SearchScope = "looks" | "creators";
+
 function SearchBox({ className = "" }: { className?: string }) {
   const { t } = useTranslation();
   const navigate = useNavigate();
+  // Comme Vinted (« Articles / Membres ») : la barre cherche des looks ou des créateurs,
+  // réglée d'office selon la page où l'on est (page Créateurs = créateurs).
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const pageScope: SearchScope = pathname === "/createurs" ? "creators" : "looks";
   const currentQ = useRouterState({
-    select: (s) => (s.location.pathname === "/explorer" ? String((s.location.search as { q?: string }).q ?? "") : ""),
+    select: (s) =>
+      s.location.pathname === "/explorer" || s.location.pathname === "/createurs" ? String((s.location.search as { q?: string }).q ?? "") : "",
   });
+  const [scope, setScope] = useState<SearchScope>(pageScope);
+  useEffect(() => setScope(pageScope), [pageScope]);
   const [q, setQ] = useState(currentQ);
   const [open, setOpen] = useState(false);
   const [debounced, setDebounced] = useState("");
@@ -34,10 +43,13 @@ function SearchBox({ className = "" }: { className?: string }) {
 
   // Suggestions en direct pendant la frappe (créateurs + tenues)
   const suggestions = useQuery({
-    queryKey: ["search-suggest", debounced],
+    queryKey: ["search-suggest", scope, debounced],
     enabled: debounced.length >= 2,
     staleTime: 30_000,
     queryFn: async () => {
+      if (scope === "creators") {
+        return { creators: await fetchCreators({ q: debounced, limit: 6 }), outfits: [] as Awaited<ReturnType<typeof searchOutfits>>, terms: [] as string[] };
+      }
       const [creators, outfits, tags] = await Promise.all([
         fetchCreators({ q: debounced, limit: 3 }),
         searchOutfits(debounced, null, 4),
@@ -60,7 +72,9 @@ function SearchBox({ className = "" }: { className?: string }) {
     setOpen(false);
     (document.activeElement as HTMLElement | null)?.blur();
     setQ(value);
-    navigate({ to: "/explorer", search: { q: value.trim() || undefined } });
+    const clean = value.trim() || undefined;
+    if (scope === "creators") navigate({ to: "/createurs", search: { q: clean } });
+    else navigate({ to: "/explorer", search: { q: clean } });
   }
 
   const data = suggestions.data;
@@ -79,25 +93,43 @@ function SearchBox({ className = "" }: { className?: string }) {
         if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setOpen(false);
       }}
     >
-      <label className="flex h-11 items-center gap-2.5 rounded-full border border-border bg-surface px-4 transition-colors focus-within:border-foreground/50">
-        <Search className="h-[18px] w-[18px] shrink-0 text-secondary" aria-hidden="true" />
-        <span className="sr-only">{t("nav2.searchLabel")}</span>
-        <input
-          type="search"
-          value={q}
-          onChange={(e) => {
-            setQ(e.target.value);
-            setOpen(true);
-          }}
-          onFocus={() => setOpen(true)}
-          onKeyDown={(e) => e.key === "Escape" && setOpen(false)}
-          placeholder={t("nav2.searchPlaceholder")}
-          enterKeyHint="search"
-          maxLength={60}
-          autoComplete="off"
-          className="w-full min-w-0 bg-transparent text-[15px] text-foreground outline-none placeholder:text-foreground/50"
-        />
-      </label>
+      <div className="flex h-11 items-center rounded-full border border-border bg-surface transition-colors focus-within:border-foreground/50">
+        <label className="relative flex h-full shrink-0 items-center">
+          <span className="sr-only">{t("nav2.scopeLabel")}</span>
+          <select
+            value={scope}
+            onChange={(e) => {
+              setScope(e.target.value as SearchScope);
+              setOpen(true);
+            }}
+            className="h-full cursor-pointer appearance-none rounded-l-full bg-transparent pl-4 pr-7 text-sm font-semibold text-foreground outline-none"
+          >
+            <option value="looks">{t("nav2.scopeLooks")}</option>
+            <option value="creators">{t("nav2.scopeCreators")}</option>
+          </select>
+          <ChevronDown className="pointer-events-none absolute right-2 h-3.5 w-3.5 text-foreground/60" aria-hidden="true" />
+        </label>
+        <span className="h-5 w-px shrink-0 bg-border" aria-hidden="true" />
+        <label className="flex h-full min-w-0 flex-1 items-center gap-2.5 pl-3 pr-4">
+          <Search className="h-[18px] w-[18px] shrink-0 text-secondary" aria-hidden="true" />
+          <span className="sr-only">{t("nav2.searchLabel")}</span>
+          <input
+            type="search"
+            value={q}
+            onChange={(e) => {
+              setQ(e.target.value);
+              setOpen(true);
+            }}
+            onFocus={() => setOpen(true)}
+            onKeyDown={(e) => e.key === "Escape" && setOpen(false)}
+            placeholder={scope === "creators" ? t("creatorsPage.searchPlaceholder") : t("nav2.searchPlaceholder")}
+            enterKeyHint="search"
+            maxLength={60}
+            autoComplete="off"
+            className="w-full min-w-0 bg-transparent text-[15px] text-foreground outline-none placeholder:text-foreground/50"
+          />
+        </label>
+      </div>
       {show && (
         <div
           // Empêche le champ de perdre le focus au toucher (sur iPhone, le menu se
@@ -106,7 +138,7 @@ function SearchBox({ className = "" }: { className?: string }) {
           className="absolute inset-x-0 top-[calc(100%+6px)] z-50 max-h-[70vh] overflow-y-auto rounded-3xl border border-border bg-surface p-2 shadow-[var(--shadow-card-hover)]"
         >
           {suggestions.isLoading && <p className="px-3 py-3 text-sm text-foreground/60">…</p>}
-          {empty && <p className="px-3 py-3 text-sm text-foreground/60">{t("explore.noOutfits")}</p>}
+          {empty && <p className="px-3 py-3 text-sm text-foreground/60">{scope === "creators" ? t("explore.noCreators") : t("explore.noOutfits")}</p>}
           {data && data.terms.length > 0 && (
             <div className="pb-1">
               {data.terms.map((term) => (
