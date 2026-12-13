@@ -34,9 +34,10 @@ jobs:
             exit 1
           fi
 
+      # Version fixée : « latest » oblige à interroger GitHub, qui refuse parfois (« rate limit exceeded »)
       - uses: supabase/setup-cli@v1
         with:
-          version: latest
+          version: 2.122.1
 
       - name: Exporter la base (rôles, structure, données)
         env:
