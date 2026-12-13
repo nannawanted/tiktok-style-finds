@@ -1,30 +1,18 @@
 import type { TKey } from "./i18n";
 
-// Liste fermée des styles. Doit rester identique à la fonction SQL
-// public.is_valid_style_list (sinon la base refuse l'enregistrement).
+// Liste fermée des styles : seulement des styles connus de tout le monde, pour faire pro
+// (comme les grandes plateformes, pas d'esthétiques de niche). La fonction SQL
+// public.is_valid_style_list en accepte davantage (anciennes valeurs) : c'est sans risque,
+// le site ne propose et n'affiche que ceux-ci.
 export const STYLE_KEYS = [
   "streetwear",
-  "clean-girl",
-  "old-money",
-  "y2k",
-  "minimal",
-  "soiree",
   "casual",
-  "sport",
-  "vintage",
   "chic",
-  // Esthétiques les plus présentes sur TikTok / Instagram (études Ipsos, Synthesio,
-  // classements 2025) — garder identique à public.is_valid_style_list
-  "coquette",
-  "cottagecore",
-  "grunge",
-  "balletcore",
-  "office-siren",
-  "boheme",
-  "goth",
-  "preppy",
-  "blokecore",
-  "gorpcore",
+  "old-money",
+  "minimal",
+  "y2k",
+  "vintage",
+  "sport",
 ] as const;
 
 export type StyleKey = (typeof STYLE_KEYS)[number];

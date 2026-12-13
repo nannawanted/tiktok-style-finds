@@ -808,7 +808,7 @@ const dict = {
   styles: {
     streetwear: { fr: "Streetwear", en: "Streetwear" },
     "clean-girl": { fr: "Clean girl", en: "Clean girl" },
-    "old-money": { fr: "Old money / Quiet luxury", en: "Old money / Quiet luxury" },
+    "old-money": { fr: "Old money", en: "Old money" },
     y2k: { fr: "Y2K", en: "Y2K" },
     minimal: { fr: "Minimal", en: "Minimal" },
     soiree: { fr: "Soirée", en: "Party" },

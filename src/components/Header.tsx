@@ -90,7 +90,13 @@ function SearchBox({ className = "" }: { className?: string }) {
         go();
       }}
       onBlur={(e) => {
-        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setOpen(false);
+        // Petit délai avant de fermer : sur téléphone, le toucher d'une suggestion doit
+        // avoir le temps d'être pris en compte (sinon le menu disparaît sous le doigt).
+        const form = e.currentTarget;
+        if (form.contains(e.relatedTarget as Node | null)) return;
+        setTimeout(() => {
+          if (!form.contains(document.activeElement)) setOpen(false);
+        }, 200);
       }}
     >
       <div className="flex h-11 items-center rounded-full border border-border bg-surface transition-colors focus-within:border-foreground/50">
@@ -132,9 +138,10 @@ function SearchBox({ className = "" }: { className?: string }) {
       </div>
       {show && (
         <div
-          // Empêche le champ de perdre le focus au toucher (sur iPhone, le menu se
-          // fermait avant que le clic sur un résultat soit pris en compte).
-          onPointerDown={(e) => e.preventDefault()}
+          // Garde le champ actif pendant le clic sur une suggestion, sans bloquer le toucher :
+          // onMouseDown (méthode des barres de recherche Google / Algolia / Downshift), car
+          // bloquer onPointerDown peut empêcher le « clic » au doigt sur certains téléphones.
+          onMouseDown={(e) => e.preventDefault()}
           className="absolute inset-x-0 top-[calc(100%+6px)] z-50 max-h-[70vh] overflow-y-auto rounded-3xl border border-border bg-surface p-2 shadow-[var(--shadow-card-hover)]"
         >
           {suggestions.isLoading && <p className="px-3 py-3 text-sm text-foreground/60">…</p>}
@@ -196,7 +203,7 @@ function SearchBox({ className = "" }: { className?: string }) {
               ))}
             </div>
           )}
-          <button type="submit" className="mt-1 w-full rounded-2xl px-3 py-2.5 text-left text-sm font-bold text-primary hover:bg-card">
+          <button type="button" onClick={() => go()} className="mt-1 w-full rounded-2xl px-3 py-2.5 text-left text-sm font-bold text-primary hover:bg-card">
             {t("explore.resultsFor")} « {q.trim()} » →
           </button>
         </div>
