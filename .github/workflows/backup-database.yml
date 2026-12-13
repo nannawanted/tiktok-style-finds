@@ -34,6 +34,32 @@ jobs:
             exit 1
           fi
 
+      # Diagnostic sans rien révéler : vérifie la FORME du lien (jamais le mot de passe)
+      - name: Vérifier la forme du lien de la base
+        env:
+          DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          python3 - <<'PY'
+          import os, re, urllib.parse as u
+          raw = os.environ["DB_URL"]
+          msgs = []
+          if raw != raw.strip(): msgs.append("espace ou retour à la ligne au début/à la fin du lien")
+          s = raw.strip()
+          if s[:1] in "\"'" or s[-1:] in "\"'": msgs.append("guillemets autour du lien (à enlever)")
+          if "[" in s or "]" in s: msgs.append("crochets [ ] encore présents")
+          if "YOUR-PASSWORD" in s.upper(): msgs.append("YOUR-PASSWORD pas remplacé")
+          m = re.match(r"^postgres(?:ql)?://([^:@/]+):(.*)@([^@/:]+):(\d+)/(\w+)", s.strip("\"'"))
+          if not m:
+              msgs.append("le lien n'a pas la forme postgresql://utilisateur:motdepasse@adresse:port/postgres")
+          else:
+              user, pw, host, port, db = m.groups()
+              msgs.append(f"utilisateur={user} adresse={host} port={port} base={db}")
+              msgs.append(f"mot de passe: {len(pw)} caractères, caractères spéciaux: {'oui' if re.search(r'[^A-Za-z0-9]', pw) else 'non'}")
+              if "pooler.supabase.com" in host and "." not in user: msgs.append("PROBLÈME: avec le Session pooler, l'utilisateur doit être postgres.lwgccuruqttsjjhyiikm")
+              if port != "5432": msgs.append("PROBLÈME: le port doit être 5432 (Session pooler)")
+          for x in msgs: print(f"::notice::{x}")
+          PY
+
       # Version fixée : « latest » oblige à interroger GitHub, qui refuse parfois (« rate limit exceeded »)
       - uses: supabase/setup-cli@v1
         with:
