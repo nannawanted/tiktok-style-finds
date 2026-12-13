@@ -32,24 +32,20 @@ import { InterestsDialog } from "../components/vitrine/InterestsDialog";
 
 import { BRAND_COMPACT } from "@/lib/site";
 function NotFoundComponent() {
+  // La barre du haut et le pied de page viennent déjà de la mise en page commune (RootComponent)
+  const { t } = useTranslation();
   return (
-    <>
-      <Header />
-      <div className="flex min-h-[60vh] items-center justify-center px-4">
-        <div className="max-w-md text-center">
-          <h1 className="text-7xl font-bold text-foreground">404</h1>
-          <p className="mt-4 text-muted-foreground">Page introuvable.</p>
-          <div className="mt-6">
-            <Link
-              to="/"
-              className="inline-flex items-center justify-center rounded-md bg-brand px-4 py-2 text-sm font-medium text-brand-foreground hover:bg-brand/90"
-            >
-              Retour à l'accueil
-            </Link>
-          </div>
+    <main className="flex min-h-[60vh] items-center justify-center px-4">
+      <div className="max-w-md text-center">
+        <h1 className="font-display text-7xl font-bold text-foreground">404</h1>
+        <p className="mt-4 text-foreground/70">{t("root.notFoundTitle")}</p>
+        <div className="mt-6">
+          <Link to="/" className="inline-flex items-center justify-center rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-brand-foreground hover:bg-brand/90">
+            {t("root.backHome")}
+          </Link>
         </div>
       </div>
-    </>
+    </main>
   );
 }
 
