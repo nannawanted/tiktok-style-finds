@@ -24,7 +24,7 @@ import { fetchProductMetadata, isHttpUrl, isTikTokUrl } from "@/lib/url-metadata
 import { checkLinkShape, type LinkProblem } from "@/lib/link-safety";
 import { supabase } from "@/integrations/supabase/client";
 import { checkUploadedImage } from "@/lib/nsfw-check";
-import { makeCoverMeta, type CoverMeta } from "@/lib/cover-meta";
+import { makeCoverMeta, ownUploadName, type CoverMeta } from "@/lib/cover-meta";
 import { useTranslation, type TKey } from "@/lib/i18n";
 import { MAX_TAGS, cleanTags, normalizeTag, parseTags } from "@/lib/tags";
 import { checkPhotoTopic, preloadVision, suggestVisualTags, type TopicResult } from "@/lib/visual-embedding";
@@ -290,7 +290,7 @@ export function PostForm({
     setCoverNotice(null);
     try {
       const ext = (file.name.split(".").pop() || "jpg").toLowerCase().replace(/[^a-z0-9]/g, "") || "jpg";
-      const path = `${crypto.randomUUID()}.${ext}`;
+      const path = await ownUploadName(ext);
       const { error: upErr } = await supabase.storage.from("covers").upload(path, file, { upsert: true, contentType: file.type || "image/jpeg", cacheControl: IMMUTABLE_CACHE });
       if (upErr) {
         console.warn("[cover] envoi refusé", upErr);
@@ -464,7 +464,7 @@ export function PostForm({
     setPieceUploading((s) => ({ ...s, [key]: true }));
     try {
       const ext = (file.name.split(".").pop() || "jpg").toLowerCase().replace(/[^a-z0-9]/g, "") || "jpg";
-      const path = `${crypto.randomUUID()}.${ext}`;
+      const path = await ownUploadName(ext);
       const { error: upErr } = await supabase.storage.from("covers").upload(path, file, { upsert: true, contentType: file.type || "image/jpeg", cacheControl: IMMUTABLE_CACHE });
       if (upErr) throw upErr;
       // Même vérification que pour la photo du look (nudité, sur le serveur)

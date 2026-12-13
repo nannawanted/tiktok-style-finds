@@ -40,6 +40,18 @@ function dominantColor(img: HTMLImageElement): string {
   return `#${hex(r)}${hex(g)}${hex(b)}`;
 }
 
+/**
+ * Nom de fichier pour une photo envoyée par un membre : commence par son identifiant
+ * (comme les dossiers par utilisateur d'Instagram / la méthode Supabase). La base refuse
+ * tout fichier qui ne porte pas l'identifiant de la personne connectée.
+ */
+export async function ownUploadName(ext: string): Promise<string> {
+  const { data } = await supabase.auth.getSession();
+  const uid = data.session?.user.id;
+  if (!uid) throw new Error("not_signed_in");
+  return `${uid}_${crypto.randomUUID()}.${ext}`;
+}
+
 /** Fabrique la miniature, l'envoie dans le stockage et renvoie ses infos. null si impossible. */
 export async function makeCoverMeta(src: string | Blob): Promise<CoverMeta | null> {
   let objectUrl: string | null = null;
@@ -60,7 +72,7 @@ export async function makeCoverMeta(src: string | Blob): Promise<CoverMeta | nul
     const color = dominantColor(img);
     const blob = await new Promise<Blob | null>((r) => canvas.toBlob(r, "image/jpeg", 0.78));
     if (!blob) return null;
-    const path = `thumbs/${crypto.randomUUID()}.jpg`;
+    const path = `thumbs/${await ownUploadName("jpg")}`;
     const { error } = await supabase.storage.from("covers").upload(path, blob, { contentType: "image/jpeg", cacheControl: IMMUTABLE_CACHE });
     if (error) return null;
     return { thumb: supabase.storage.from("covers").getPublicUrl(path).data.publicUrl, w, h, color };
