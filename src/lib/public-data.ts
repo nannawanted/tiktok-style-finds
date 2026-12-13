@@ -201,16 +201,28 @@ export async function fetchSimilarOutfits(id: string, styles: StyleKey[], limit 
   return found;
 }
 
-export async function fetchCreators(opts: { style?: StyleKey | null; q?: string; limit?: number }): Promise<CreatorCard[]> {
+export async function fetchCreators(opts: { style?: StyleKey | null; q?: string; limit?: number; withLooks?: boolean }): Promise<CreatorCard[]> {
+  const limit = opts.limit ?? 48;
   let query = supabase
     .from("creators_public")
     .select("id, username, bio, profile_image, banner_image, styles, tiktok_url, instagram_url");
   if (opts.style) query = query.contains("styles", [opts.style]);
   const q = cleanQuery(opts.q);
   if (q) query = query.or(`username.ilike.%${q}%,bio.ilike.%${q}%`);
-  const { data, error } = await query.order("created_at", { ascending: false }).limit(opts.limit ?? 48);
+  // withLooks : comme Instagram, on ne propose pas des comptes vides à des inconnus
+  const { data, error } = await query.order("created_at", { ascending: false }).limit(opts.withLooks ? limit * 4 : limit);
   if (error) throw error;
-  return (data ?? []).map(toCreatorCard).filter((c): c is CreatorCard => c !== null);
+  const cards = (data ?? []).map(toCreatorCard).filter((c): c is CreatorCard => c !== null);
+  if (!opts.withLooks || !cards.length) return cards;
+  const { data: posts, error: postsError } = await supabase
+    .from("posts")
+    .select("creator_id")
+    .in("creator_id", cards.map((c) => c.id))
+    .is("hidden_at", null)
+    .limit(2000);
+  if (postsError) throw postsError;
+  const withLooks = new Set((posts ?? []).map((p) => (p as { creator_id: string }).creator_id));
+  return cards.filter((c) => withLooks.has(c.id)).slice(0, limit);
 }
 
 /**

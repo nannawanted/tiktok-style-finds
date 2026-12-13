@@ -23,7 +23,7 @@ export const Route = createFileRoute("/")({
     // Réseau lent ou coupé : la page s'affiche quand même, le fil réessaie de son côté
     const [firstPage, creators, weekTop] = await Promise.all([
       fetchFeedPage({ kind: "trending", style: deps.style, page: 0 }).catch(() => undefined),
-      fetchCreators({ style: deps.style, limit: 12 }).catch(() => []),
+      fetchCreators({ style: deps.style, limit: 12, withLooks: true }).catch(() => []),
       // Le carrousel du haut montre toujours les tenues les plus aimées de la semaine
       deps.style ? fetchOutfits({ sort: "trending", limit: 6 }).catch(() => null) : Promise.resolve(null),
     ]);
