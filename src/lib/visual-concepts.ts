@@ -159,9 +159,6 @@ vintage|vibe|vintage retro|vintage,retro,friperie,annees 90,90s
 minimal|vibe|minimalist|minimaliste,minimal,epure,sobre
 romantic|vibe|romantic feminine|romantique,feminin,feminine,girly
 edgy|vibe|edgy dark|edgy,dark,sombre,rock
-preppy|vibe|preppy|preppy,bcbg,college
-boho|vibe|bohemian boho|boheme,boho,hippie
-gorpcore|vibe|outdoor hiking gorpcore|gorpcore,outdoor,randonnee,rando
 couple|detail|a couple matching outfits|couple,assortis,matching
 kid|detail|a child|enfant,kids,enfants
 tattoos|detail|visible tattoos|tatouages,tattoo,tatoue

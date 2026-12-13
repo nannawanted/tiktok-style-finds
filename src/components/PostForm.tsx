@@ -513,8 +513,8 @@ export function PostForm({
   // Styles proposés d'après ce que l'IA voit sur la photo
   const suggestedStyles = useMemo(() => {
     const map: Record<string, StyleKey> = {
-      streetwear: "streetwear", y2k: "y2k", vintage: "vintage", minimal: "minimal", preppy: "old-money",
-      sporty: "sport", gorpcore: "sport", elegant: "chic", luxury: "old-money", cozy: "casual",
+      streetwear: "streetwear", y2k: "y2k", vintage: "vintage", minimal: "minimal",
+      sporty: "sport", elegant: "chic", luxury: "old-money", cozy: "casual",
     };
     return [...new Set(data.visual_tags.map((k) => map[k]).filter((x): x is StyleKey => !!x))];
   }, [data.visual_tags]);
