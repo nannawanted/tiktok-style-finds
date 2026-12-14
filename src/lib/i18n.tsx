@@ -829,6 +829,9 @@ const dict = {
     scopeLabel: { fr: "Rechercher dans", en: "Search in" },
     scopeLooks: { fr: "Looks", en: "Looks" },
     scopeCreators: { fr: "Créateurs", en: "Creators" },
+    recentTitle: { fr: "Recherches récentes", en: "Recent searches" },
+    recentClear: { fr: "Tout effacer", en: "Clear all" },
+    recentRemove: { fr: "Retirer « {q} » des recherches récentes", en: "Remove “{q}” from recent searches" },
     menu: { fr: "Menu", en: "Menu" },
   },
   join: {

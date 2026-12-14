@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate, useRouter, useRouterState } from "@tanstack/react-router";
-import { Search, ChevronDown, Menu, Heart, LayoutGrid, Users, Compass, LogOut, Bell, ArrowLeft } from "lucide-react";
+import { Search, ChevronDown, Menu, Heart, LayoutGrid, Users, Compass, LogOut, Bell, ArrowLeft, History, X } from "lucide-react";
 import { REPORT_ALERT_THRESHOLD, quotaNearlyUsed, useCopyrightQueue, useImageQuota, useModerationNotices, useModerationQueue, useNotifications } from "@/lib/social";
 import { toast } from "sonner";
 import { Logo } from "./Logo";
@@ -19,6 +19,32 @@ import { Avatar } from "@/components/vitrine/OutfitCard";
 import { BRAND_COMPACT } from "@/lib/site";
 type SearchScope = "looks" | "creators";
 
+// Recherches récentes (comme Vinted / Instagram) : gardées seulement sur cet appareil,
+// jamais envoyées au serveur. Le navigateur peut refuser le stockage : on ignore alors.
+type Recent = { q: string; scope: SearchScope };
+const RECENT_KEY = "hf.recentSearches";
+const RECENT_MAX = 8;
+function readRecent(): Recent[] {
+  try {
+    const raw = JSON.parse(localStorage.getItem(RECENT_KEY) || "[]");
+    if (!Array.isArray(raw)) return [];
+    return raw
+      .filter((r): r is Recent => r && typeof r.q === "string" && (r.scope === "looks" || r.scope === "creators"))
+      .map((r) => ({ q: r.q.slice(0, 60), scope: r.scope }))
+      .slice(0, RECENT_MAX);
+  } catch {
+    return [];
+  }
+}
+function writeRecent(list: Recent[]) {
+  try {
+    if (list.length) localStorage.setItem(RECENT_KEY, JSON.stringify(list.slice(0, RECENT_MAX)));
+    else localStorage.removeItem(RECENT_KEY);
+  } catch {
+    /* stockage indisponible (navigation privée…) */
+  }
+}
+
 function SearchBox({ className = "" }: { className?: string }) {
   const { t } = useTranslation();
   const navigate = useNavigate();
@@ -35,6 +61,8 @@ function SearchBox({ className = "" }: { className?: string }) {
   const [q, setQ] = useState(currentQ);
   const [open, setOpen] = useState(false);
   const [debounced, setDebounced] = useState("");
+  const [recent, setRecent] = useState<Recent[]>([]);
+  useEffect(() => setRecent(readRecent()), []);
   useEffect(() => setQ(currentQ), [currentQ]);
   useEffect(() => {
     const id = setTimeout(() => setDebounced(cleanQuery(q)), 250);
@@ -68,17 +96,28 @@ function SearchBox({ className = "" }: { className?: string }) {
     (document.activeElement as HTMLElement | null)?.blur();
   }
 
-  function go(value = q) {
+  function saveRecent(list: Recent[]) {
+    setRecent(list);
+    writeRecent(list);
+  }
+
+  function go(value = q, where: SearchScope = scope) {
     setOpen(false);
     (document.activeElement as HTMLElement | null)?.blur();
     setQ(value);
+    setScope(where);
     const clean = value.trim() || undefined;
-    if (scope === "creators") navigate({ to: "/createurs", search: { q: clean } });
+    if (clean) {
+      const key = clean.toLowerCase();
+      saveRecent([{ q: clean, scope: where }, ...readRecent().filter((r) => !(r.q.toLowerCase() === key && r.scope === where))]);
+    }
+    if (where === "creators") navigate({ to: "/createurs", search: { q: clean } });
     else navigate({ to: "/explorer", search: { q: clean } });
   }
 
   const data = suggestions.data;
   const show = open && debounced.length >= 2;
+  const showRecent = open && q.trim().length < 2 && recent.length > 0;
   const empty = data && data.creators.length === 0 && data.outfits.length === 0 && data.terms.length === 0;
 
   return (
@@ -206,6 +245,36 @@ function SearchBox({ className = "" }: { className?: string }) {
           <button type="button" onClick={() => go()} className="mt-1 w-full rounded-2xl px-3 py-2.5 text-left text-sm font-bold text-primary hover:bg-card">
             {t("explore.resultsFor")} « {q.trim()} » →
           </button>
+        </div>
+      )}
+      {showRecent && (
+        <div
+          onMouseDown={(e) => e.preventDefault()}
+          className="absolute inset-x-0 top-[calc(100%+6px)] z-50 max-h-[70vh] overflow-y-auto rounded-3xl border border-border bg-surface p-2 shadow-[var(--shadow-card-hover)]"
+        >
+          <div className="flex items-center justify-between px-3 pb-1 pt-2">
+            <p className="text-[11px] font-bold uppercase tracking-wider text-foreground/50">{t("nav2.recentTitle")}</p>
+            <button type="button" onClick={() => saveRecent([])} className="rounded-full px-2 py-1 text-xs font-semibold text-primary hover:bg-card">
+              {t("nav2.recentClear")}
+            </button>
+          </div>
+          {recent.map((r) => (
+            <div key={`${r.scope}:${r.q}`} className="flex items-center rounded-2xl hover:bg-card">
+              <button type="button" onClick={() => go(r.q, r.scope)} className="flex min-w-0 flex-1 items-center gap-3 px-3 py-2.5 text-left">
+                <History className="h-4 w-4 shrink-0 text-foreground/45" aria-hidden="true" />
+                <span className="truncate text-[15px] font-semibold">{r.q}</span>
+                <span className="shrink-0 text-xs text-foreground/50">· {r.scope === "creators" ? t("nav2.scopeCreators") : t("nav2.scopeLooks")}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => saveRecent(recent.filter((x) => x !== r))}
+                aria-label={t("nav2.recentRemove").replace("{q}", r.q)}
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-foreground/50 hover:text-foreground"
+              >
+                <X className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </div>
+          ))}
         </div>
       )}
     </form>
