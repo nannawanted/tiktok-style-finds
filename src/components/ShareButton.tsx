@@ -3,6 +3,7 @@ import { Share, Check, Link2, Mail } from "lucide-react";
 import { toast } from "sonner";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { useTranslation } from "@/lib/i18n";
+import { pinterestSaveUrl } from "@/lib/pinterest";
 
 interface ShareButtonProps {
   /** Titre partagé (ex: le titre du post) */
@@ -13,6 +14,8 @@ interface ShareButtonProps {
   url?: string;
   /** Image (absolue) utilisée par Pinterest */
   image?: string | null;
+  /** Description de l'épingle Pinterest (sinon : titre + texte) */
+  pinText?: string;
   className?: string;
   iconClassName?: string;
   /** Texte affiché à côté de l'icône (bouton large). Sans texte : icône seule. */
@@ -60,7 +63,7 @@ const ICONS: Record<string, ReactNode> = {
  *
  * A utiliser sur toute nouvelle page qui a besoin d'une fonction de partage.
  */
-export function ShareButton({ title, text, url, image, className = "", iconClassName = "w-4 h-4", label }: ShareButtonProps) {
+export function ShareButton({ title, text, url, image, pinText, className = "", iconClassName = "w-4 h-4", label }: ShareButtonProps) {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -77,7 +80,7 @@ export function ShareButton({ title, text, url, image, className = "", iconClass
       key: "pinterest",
       label: "Pinterest",
       color: "#E60023",
-      href: `https://pinterest.com/pin/create/button/?url=${e(shareUrl)}&description=${e(message)}${image ? `&media=${e(image)}` : ""}`,
+      href: pinterestSaveUrl({ url: shareUrl, media: image, description: pinText ?? message }),
     },
     { key: "facebook", label: "Facebook", color: "#1877F2", href: `https://www.facebook.com/sharer/sharer.php?u=${e(shareUrl)}` },
     { key: "x", label: "X", color: "#111111", href: `https://twitter.com/intent/tweet?text=${e(message)}&url=${e(shareUrl)}` },

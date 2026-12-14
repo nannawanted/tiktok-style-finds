@@ -13,6 +13,7 @@ import { fetchMoreLikeThis, fetchOutfit } from "@/lib/public-data";
 import { styleLabelKey } from "@/lib/styles";
 import { absoluteUrl, clip, DEFAULT_OG_IMAGE, outfitPath, profilePath, SITE_NAME, BRAND_COMPACT } from "@/lib/site";
 import { ShareButton } from "@/components/ShareButton";
+import { pinDescription, pinterestSaveUrl } from "@/lib/pinterest";
 import { Avatar } from "@/components/vitrine/OutfitCard";
 import { SaveButton } from "@/components/vitrine/SaveButton";
 import { FollowButton } from "@/components/vitrine/FollowButton";
@@ -61,11 +62,16 @@ export const Route = createFileRoute("/post/$id")({
       meta: [
         { title },
         { name: "description", content: description },
+        // Infos lues par Pinterest pour les « épingles enrichies » (titre, description, site, date)
         { property: "og:type", content: "article" },
+        { property: "og:site_name", content: BRAND_COMPACT },
+        { property: "og:locale", content: "fr_FR" },
         { property: "og:title", content: `${post.title}, par @${post.creator_username}` },
         { property: "og:description", content: description },
         { property: "og:url", content: url },
         { property: "og:image", content: image },
+        { property: "og:image:alt", content: `Tenue « ${post.title} » de @${post.creator_username}` },
+        ...(post.created_at ? [{ property: "article:published_time", content: post.created_at }] : []),
         { name: "twitter:card", content: "summary_large_image" },
         { name: "twitter:image", content: image },
       ],
@@ -123,6 +129,7 @@ function OutfitPage() {
 
 
   const pageUrl = absoluteUrl(outfitPath(id));
+  const pinText = pinDescription(post, products, BRAND_COMPACT);
 
 
   return (
@@ -151,9 +158,35 @@ function OutfitPage() {
             onSingleTap={post.tiktok_url ? () => openVideo(post.tiktok_url!) : undefined}
           >
             {post.cover_image ? (
-              <img src={post.cover_image} alt={post.title} referrerPolicy="no-referrer" draggable={false} className="max-h-[78vh] w-full object-cover" />
+              <img
+                src={post.cover_image}
+                alt={`Tenue « ${post.title} » de @${post.creator_username}`}
+                referrerPolicy="no-referrer"
+                draggable={false}
+                // Lus par le bouton Pinterest du navigateur : bonne description et bon lien pour l'épingle
+                data-pin-description={pinText}
+                data-pin-url={pageUrl}
+                className="max-h-[78vh] w-full object-cover"
+              />
             ) : (
               <div className="aspect-[9/14] w-full" />
+            )}
+            {post.cover_image && (
+              // Bouton « Enregistrer » sur la photo, comme sur les sites mode et sur Pinterest lui-même
+              <a
+                href={pinterestSaveUrl({ url: pageUrl, media: post.cover_image, description: pinText })}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={(e) => e.stopPropagation()}
+                onDoubleClick={(e) => e.stopPropagation()}
+                aria-label={t("pin.saveLabel")}
+                className="absolute right-4 top-4 z-10 inline-flex h-10 items-center gap-1.5 rounded-full bg-[#E60023] px-4 text-sm font-bold text-white shadow-lg transition-transform hover:scale-105 active:scale-95"
+              >
+                <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2a10 10 0 0 0-3.6 19.3c-.1-.8-.2-2 0-2.9l1.2-5s-.3-.6-.3-1.5c0-1.4.8-2.5 1.8-2.5.9 0 1.3.7 1.3 1.4 0 .9-.6 2.2-.9 3.4-.2 1 .5 1.9 1.6 1.9 1.9 0 3.3-2 3.3-4.9 0-2.5-1.8-4.3-4.4-4.3a4.6 4.6 0 0 0-4.8 4.6c0 .9.3 1.9.8 2.4.1.1.1.2.1.3l-.3 1.2c0 .2-.2.3-.4.2-1.4-.7-2.2-2.7-2.2-4.3 0-3.5 2.5-6.7 7.3-6.7 3.8 0 6.8 2.7 6.8 6.4 0 3.8-2.4 6.9-5.8 6.9-1.1 0-2.2-.6-2.5-1.3l-.7 2.6c-.3 1-1 2.2-1.4 2.9A10 10 0 1 0 12 2Z" />
+                </svg>
+                {t("pin.save")}
+              </a>
             )}
             {post.tiktok_url ? (
               <a
@@ -249,6 +282,7 @@ function OutfitPage() {
               text={`@${post.creator_username} sur ${BRAND_COMPACT}`}
               url={pageUrl}
               image={post.cover_image}
+              pinText={pinText}
               label={t("outfit.share")}
               className="flex h-12 min-w-0 flex-1 items-center justify-center gap-1.5 rounded-full bg-ink px-3 text-[15px] font-semibold sm:gap-2 sm:text-base text-surface transition-colors hover:bg-ink/85"
               iconClassName="h-5 w-5"

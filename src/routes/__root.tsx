@@ -87,7 +87,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
       { name: "theme-color", content: "#E3D0B5" },
       { title: `${BRAND_COMPACT} — Le look de tes créateurs, pièce par pièce` },
-      { name: "description", content: "Retrouve chaque tenue de tes créateurs TikTok et Instagram préférés, avec le lien de chaque vêtement. Streetwear, clean girl, old money…" },
+      { name: "description", content: "Retrouve chaque tenue de tes créateurs TikTok et Instagram préférés, avec le lien de chaque vêtement. Streetwear, old money, Y2K…" },
       { property: "og:site_name", content: SITE_NAME },
       { property: "og:locale", content: "fr_FR" },
       { property: "og:type", content: "website" },

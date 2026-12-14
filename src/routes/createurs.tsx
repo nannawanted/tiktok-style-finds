@@ -22,7 +22,7 @@ export const Route = createFileRoute("/createurs")({
   head: () => ({
     meta: [
       { title: `Créateurs mode francophones par style | ${BRAND_COMPACT}` },
-      { name: "description", content: "Découvre les créateurs mode francophones par style : streetwear, clean girl, old money, Y2K… et retrouve toutes leurs tenues." },
+      { name: "description", content: "Découvre les créateurs mode francophones par style : streetwear, old money, Y2K, vintage… et retrouve toutes leurs tenues." },
       { property: "og:url", content: absoluteUrl("/createurs") },
     ],
     links: [{ rel: "canonical", href: absoluteUrl("/createurs") }],
