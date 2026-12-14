@@ -3,6 +3,7 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import { Drawer, DrawerContent, DrawerDescription, DrawerTitle } from "@/components/ui/drawer";
 import { useTranslation, type TKey } from "@/lib/i18n";
 import { Logo } from "./Logo";
+import { InAppLoginHint } from "./InAppLoginHint";
 
 const EVENT = "wf:ask-login";
 
@@ -55,6 +56,7 @@ export function AuthPromptHost() {
           >
             {t("authPrompt.login")}
           </Link>
+          <InAppLoginHint className="mt-3 w-full" />
           <button type="button" onClick={close} className="mt-2 h-11 w-full text-[15px] font-semibold text-foreground/65">
             {t("authPrompt.later")}
           </button>

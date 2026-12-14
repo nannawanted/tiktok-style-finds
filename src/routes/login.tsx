@@ -9,6 +9,7 @@ import { PasswordInput } from "@/components/PasswordInput";
 import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
 import { safeRedirect } from "@/components/AuthPrompt";
+import { InAppLoginHint } from "@/components/InAppLoginHint";
 
 import { BRAND_NAME } from "@/lib/site";
 export const Route = createFileRoute("/login")({
@@ -74,6 +75,7 @@ function LoginPage() {
     <main className="mx-auto max-w-sm px-4 py-10">
       <div className="rounded-xl bg-white p-6 shadow-card">
         <h1 className="text-2xl font-black">{t("auth.loginTitle")}</h1>
+        <InAppLoginHint target={back ?? "/dashboard"} className="mt-4" />
         <form onSubmit={onSubmit} className="mt-6 space-y-4">
           <div>
             <Label htmlFor="email">{t("auth.email")}</Label>

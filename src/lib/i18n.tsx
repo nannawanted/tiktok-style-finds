@@ -797,14 +797,12 @@ const dict = {
     postUpdated: { fr: "Post mis à jour", en: "Post updated" },
   },
   inApp: {
-    regionLabel: { fr: "Ouvrir dans ton navigateur", en: "Open in your browser" },
-    text: { fr: "Tu es dans le navigateur de {app} : ton compte n'y est pas. Ouvre le site dans {browser} pour le retrouver.", en: "You're in {app}'s browser, so your account isn't here. Open the site in {browser} to get it back." },
+    text: { fr: "Déjà connecté sur {browser} ? Tu es dans le navigateur de {app}, qui ne voit pas ta connexion. Ouvre le site dans {browser} pour la retrouver.", en: "Already signed in on {browser}? You're in {app}'s browser, which can't see your sign-in. Open the site in {browser} to get it back." },
     open: { fr: "Ouvrir dans {browser}", en: "Open in {browser}" },
     copy: { fr: "Copier le lien", en: "Copy link" },
     copied: { fr: "Lien copié : colle-le dans {browser}.", en: "Link copied: paste it into {browser}." },
     manualHint: { fr: "Touche ••• en haut de {app}, puis « Ouvrir dans le navigateur » (ou {browser}).", en: "Tap ••• at the top of {app}, then “Open in browser” (or {browser})." },
     yourBrowser: { fr: "ton navigateur", en: "your browser" },
-    close: { fr: "Fermer", en: "Close" },
   },
   root: {
     notFoundTitle: { fr: "Page introuvable.", en: "Page not found." },
