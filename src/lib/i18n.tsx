@@ -960,7 +960,7 @@ const dict = {
     pin: { fr: "Épingler", en: "Pin" },
     unpin: { fr: "Désépingler", en: "Unpin" },
     pinned: { fr: "Épinglé", en: "Pinned" },
-    maxPins: { fr: "3 looks épinglés maximum. Désépingles-en un d'abord.", en: "3 pinned looks max. Unpin one first." },
+    maxPins: { fr: "10 looks épinglés maximum. Désépingles-en un d'abord.", en: "10 pinned looks max. Unpin one first." },
     sortPopular: { fr: "Populaires", en: "Popular" },
     edit: { fr: "Modifier mon profil", en: "Edit my profile" },
     changePhoto: { fr: "Changer la photo", en: "Change photo" },

@@ -84,6 +84,10 @@ export function ProfileLooks({
 
   // ——— « À la une » : buzz (vraies ouvertures), épinglés, dernier (sans doublon) ———
   // On ne prétend jamais savoir quelle vidéo la personne vient de voir sur TikTok.
+  const pinnedSorted = useMemo(
+    () => outfits.filter((o) => o.pinned_at).sort((a, b) => (b.pinned_at ?? "").localeCompare(a.pinned_at ?? "")),
+    [outfits],
+  );
   const hero = useMemo(() => {
     if (outfits.length < 2) return [] as { o: OutfitCard; kind: HeroKind }[];
     const list: { o: OutfitCard; kind: HeroKind }[] = [];
@@ -91,13 +95,11 @@ export function ProfileLooks({
       if (o && !list.some((x) => x.o.id === o.id)) list.push({ o, kind });
     };
     add(buzzId ? byId.get(buzzId) : undefined, "buzz");
-    [...outfits]
-      .filter((o) => o.pinned_at)
-      .sort((a, b) => (b.pinned_at ?? "").localeCompare(a.pinned_at ?? ""))
-      .forEach((o) => add(o, "pinned"));
+    // « À la une » reste court : les 2 derniers épinglés ; les autres (jusqu'à 10) ouvrent « Tous les looks »
+    pinnedSorted.slice(0, HERO_PINS).forEach((o) => add(o, "pinned"));
     add(outfits[0], "latest");
     return list;
-  }, [outfits, buzzId, byId]);
+  }, [outfits, pinnedSorted, buzzId, byId]);
   const showHero = !searching && !activeFilter && sort === "recent" && hero.length > 0;
 
   // ——— Liste affichée ———
@@ -114,11 +116,11 @@ export function ProfileLooks({
       .map((o, i) => ({ o, i }))
       .sort((a, b) => b.o.likes - a.o.likes || a.i - b.i)
       .map(({ o }) => o);
-  } else if (showHero) {
-    const heroIds = new Set(hero.map((h) => h.o.id));
-    shown = filtered.filter((o) => !heroIds.has(o.id));
   } else {
-    shown = filtered;
+    // Comme Instagram / TikTok : les looks épinglés ouvrent la liste (badge « Épinglé »)
+    const heroIds = new Set(showHero ? hero.map((h) => h.o.id) : []);
+    const rest = filtered.filter((o) => !heroIds.has(o.id));
+    shown = activeFilter ? rest : [...pinnedSorted.filter((o) => !heroIds.has(o.id)), ...rest.filter((o) => !o.pinned_at)];
   }
 
   useEffect(() => setVisible(PAGE), [trimmed, activeFilter, sort]);
@@ -386,6 +388,8 @@ export function ProfileLooks({
     </div>
   );
 }
+
+const HERO_PINS = 2;
 
 function HeroCard({ outfit, kind }: { outfit: OutfitCard; kind: HeroKind }) {
   const { t } = useTranslation();
