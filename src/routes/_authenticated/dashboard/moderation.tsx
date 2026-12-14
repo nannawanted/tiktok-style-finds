@@ -260,7 +260,8 @@ function CopyrightQueue() {
     }
     const r = res as unknown as { blocked?: boolean } | null;
     toast.success(action === "keep" ? t("copyright.kept") : r?.blocked ? t("copyright.removedBlocked") : t("copyright.removed"));
-    void supabase.functions.invoke("copyright-mail", { body: { kind: "decision", id: it.id } }).catch(() => undefined);
+    // L'e-mail de décision part maintenant depuis la base (déclencheur copyright_reports_decision_mail),
+    // pour le site comme pour Retool : plus d'envoi ici, sinon il partirait en double.
     qc.invalidateQueries({ queryKey: ["copyright-queue"] });
     qc.invalidateQueries({ queryKey: ["feed"] });
     qc.invalidateQueries({ queryKey: ["admin-log"] });
