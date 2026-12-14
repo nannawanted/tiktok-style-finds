@@ -96,8 +96,29 @@ function missingAsset(request: Request): Response | null {
   });
 }
 
+// Changement d'adresse (14/12/2026) : les anciennes adresses de production renvoient vers la
+// nouvelle, même page, en redirection permanente 308 (méthode recommandée par Google pour un
+// déménagement de site). La démo et les aperçus Vercel (autres adresses) ne sont pas touchés.
+const CANONICAL_ORIGIN = "https://www.hurryfashion.com";
+const OLD_HOSTS = new Set(["wantedfashion.vercel.app", "wantedwashion.vercel.app"]);
+function redirectOldHost(request: Request): Response | null {
+  let url: URL;
+  try {
+    url = new URL(request.url);
+  } catch {
+    return null;
+  }
+  if (!OLD_HOSTS.has(url.hostname.toLowerCase())) return null;
+  return new Response(null, {
+    status: 308,
+    headers: { location: CANONICAL_ORIGIN + url.pathname + url.search, "cache-control": "public, max-age=3600" },
+  });
+}
+
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
+    const moved = redirectOldHost(request);
+    if (moved) return withSecurityHeaders(moved, request);
     const notFoundAsset = missingAsset(request);
     if (notFoundAsset) return notFoundAsset;
     try {

@@ -183,7 +183,7 @@ const dict = {
     noAccount: { fr: "Pas besoin de compte. Chaque demande est lue par une personne.", en: "No account needed. Every request is read by a person." },
     stepLook: { fr: "Le look concerné", en: "The look" },
     postUrl: { fr: `Lien exact du look sur ${BRAND_COMPACT}`, en: `Exact link to the look on ${BRAND_COMPACT}` },
-    postUrlHint: { fr: "Il ressemble à wantedfashion.vercel.app/post/…", en: "It looks like wantedfashion.vercel.app/post/…" },
+    postUrlHint: { fr: "Il ressemble à www.hurryfashion.com/post/…", en: "It looks like www.hurryfashion.com/post/…" },
     stepWork: { fr: "Ton œuvre", en: "Your work" },
     relation: { fr: "Tu es…", en: "You are…" },
     owner: { fr: "L'auteur de l'œuvre", en: "The owner of the work" },
