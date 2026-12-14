@@ -23,7 +23,7 @@ type HeroKind = "buzz" | "pinned" | "latest";
 
 /**
  * Les looks d'un créateur, pensés pour quelqu'un qui arrive depuis le lien en bio TikTok/Insta :
- * 1. « Tu viens de voir… » : le look le plus ouvert en ce moment, les épinglés, le dernier ;
+ * 1. « À la une » : le look le plus ouvert ces dernières heures, les épinglés, le dernier ;
  * 2. tous les autres, du plus récent au plus ancien ;
  * 3. une barre de recherche qui fouille marques, pièces, couleurs, hashtags et styles.
  */
@@ -82,7 +82,8 @@ export function ProfileLooks({
   const search = useMemo(() => (trimmed ? searchLooks(docs, trimmed) : null), [docs, trimmed]);
   const searching = !!search;
 
-  // ——— « Tu viens de voir… » : buzz, épinglés, dernier (sans doublon) ———
+  // ——— « À la une » : buzz (vraies ouvertures), épinglés, dernier (sans doublon) ———
+  // On ne prétend jamais savoir quelle vidéo la personne vient de voir sur TikTok.
   const hero = useMemo(() => {
     if (outfits.length < 2) return [] as { o: OutfitCard; kind: HeroKind }[];
     const list: { o: OutfitCard; kind: HeroKind }[] = [];
@@ -277,7 +278,7 @@ export function ProfileLooks({
         </div>
       )}
 
-      {/* Tu viens de voir… */}
+      {/* À la une */}
       {showHero && (
         <section aria-labelledby="hero-title" className="mb-7">
           <h2 id="hero-title" className="font-display mb-3 text-2xl font-bold">
