@@ -11,6 +11,8 @@ import { EmptyBox } from "@/components/vitrine/EmptyBox";
 // aux recherches du type « look streetwear homme », « idée tenue old money », « tenue Y2K ».
 // Titre, texte et données structurées propres à chaque style ; les looks viennent de la base.
 
+export const MIN_LOOKS_TO_INDEX = 3;
+
 // Titres et descriptions pour Google (français : la langue principale du site)
 const SEO: Record<StyleKey, { label: string; title: string; description: string }> = {
   streetwear: {
@@ -89,6 +91,8 @@ export const Route = createFileRoute("/style/$style")({
     return {
       meta: [
         { title: `${seo.title} | ${BRAND_NAME}` },
+        // Page trop pauvre pour Google tant qu'elle a moins de 3 looks (elle s'indexera toute seule ensuite)
+        ...(outfits.length < MIN_LOOKS_TO_INDEX ? [{ name: "robots", content: "noindex, follow" }] : []),
         { name: "description", content: clip(seo.description) },
         { property: "og:title", content: seo.title },
         { property: "og:description", content: clip(seo.description) },

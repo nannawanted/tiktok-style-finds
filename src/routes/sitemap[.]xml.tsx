@@ -6,7 +6,7 @@ import { STYLE_KEYS } from "@/lib/styles";
 // Plan du site pour Google : toutes les tenues et tous les profils publics.
 async function buildSitemap() {
   const [{ data: posts }, { data: creators }] = await Promise.all([
-    supabase.from("posts").select("id, created_at").order("created_at", { ascending: false }).limit(5000),
+    supabase.from("posts").select("id, created_at, styles").order("created_at", { ascending: false }).limit(5000),
     supabase.from("creators_public").select("username, created_at").limit(5000),
   ]);
   const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
@@ -17,7 +17,10 @@ async function buildSitemap() {
     url(absoluteUrl("/createurs")),
     url(absoluteUrl("/rejoindre")),
     url(absoluteUrl("/explorer")),
-    ...STYLE_KEYS.map((s) => url(absoluteUrl(`/style/${s}`))),
+    // Pages par style : seulement celles qui ont au moins 3 looks (une page vide n'intéresse pas Google)
+    ...STYLE_KEYS.filter((s) => (posts ?? []).filter((p) => (p.styles ?? []).includes(s)).length >= 3).map((s) =>
+      url(absoluteUrl(`/style/${s}`)),
+    ),
     ...(creators ?? []).filter((c) => c.username).map((c) => url(absoluteUrl(profilePath(c.username!)), c.created_at)),
     ...(posts ?? []).map((p) => url(absoluteUrl(outfitPath(p.id)), p.created_at)),
   ].join("");
