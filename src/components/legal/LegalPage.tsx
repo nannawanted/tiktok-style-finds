@@ -153,8 +153,8 @@ export function LegalPage({
 /** Petit lien e-mail de contact, réutilisé dans les textes. */
 export function ContactMail() {
   return (
-    <a href="mailto:hurrryfashion@gmail.com" className="font-semibold text-primary underline">
-      hurrryfashion@gmail.com
+    <a href="mailto:contact@hurryfashion.com" className="font-semibold text-primary underline">
+      contact@hurryfashion.com
     </a>
   );
 }

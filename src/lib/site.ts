@@ -8,7 +8,7 @@ export const BRAND_COMPACT = "Hurry Fashion"; // même valeur (gardé car utilis
 // Adresse publique du site, utilisée pour les liens absolus (aperçus de liens,
 // plan du site pour Google). À changer le jour où un vrai nom de domaine est acheté.
 export const SITE_URL = "https://www.hurryfashion.com";
-export const CONTACT_EMAIL = "hurrryfashion@gmail.com";
+export const CONTACT_EMAIL = "contact@hurryfashion.com";
 // Comptes officiels du site (même pseudo partout) : utilisés par les icônes du pied de page.
 export const SOCIAL_HANDLE = "hurrryfashion";
 export const SOCIAL_LINKS = {
