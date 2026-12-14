@@ -954,10 +954,6 @@ const dict = {
     empty: { fr: "Aucun créateur ne correspond pour l'instant.", en: "No matching creators yet." },
     metaDesc: { fr: "Découvre les créateurs mode francophones par style : streetwear, old money, Y2K…", en: "Discover French-speaking fashion creators by style: streetwear, old money, Y2K…" },
   },
-  pin: {
-    save: { fr: "Enregistrer", en: "Save" },
-    saveLabel: { fr: "Enregistrer ce look sur Pinterest", en: "Save this look to Pinterest" },
-  },
   outfit: {
     back: { fr: "Retour", en: "Back" },
     share: { fr: "Partager", en: "Share" },
