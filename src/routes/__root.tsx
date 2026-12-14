@@ -17,6 +17,7 @@ import { LanguageProvider, useTranslation } from "../lib/i18n";
 import { Header } from "../components/Header";
 import { Footer } from "../components/Footer";
 import { CookieConsent } from "../components/CookieConsent";
+import { InAppBrowserBanner } from "../components/InAppBrowserBanner";
 import { Toaster } from "../components/ui/sonner";
 import { OfflineBanner } from "../components/OfflineBanner";
 import { AnalyticsTracker } from "../components/AnalyticsTracker";
@@ -131,6 +132,7 @@ function RootComponent() {
       <LanguageProvider>
         <AuthProvider>
           <CollectionPickerProvider>
+            <InAppBrowserBanner />
             <Header />
             <NavProgress />
             <Outlet />
