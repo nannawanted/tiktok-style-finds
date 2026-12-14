@@ -1,3 +1,4 @@
+import { STYLE_KEYS, styleLabelKey } from "@/lib/styles";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { SiInstagram, SiTiktok, SiX } from "react-icons/si";
 import { SOCIAL_LINKS } from "@/lib/site";
@@ -88,6 +89,14 @@ export function Footer() {
           </a>
         </nav>
       </div>
+      {/* Liens vers les pages par style : utiles aux visiteurs et à Google (comme le pied de page de Pinterest) */}
+      <nav aria-label={t("stylePage.otherStyles")} className="mx-auto mt-6 flex max-w-7xl flex-wrap gap-x-5 gap-y-2 px-4 text-[13px] text-foreground/60 md:px-6">
+        {STYLE_KEYS.map((s) => (
+          <Link key={s} to="/style/$style" params={{ style: s }} className="hover:text-foreground hover:underline">
+            {t("stylePage.looks").replace("{style}", t(styleLabelKey(s)))}
+          </Link>
+        ))}
+      </nav>
     </footer>
   );
 }

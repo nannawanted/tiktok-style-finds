@@ -5,7 +5,7 @@ import { useAuth } from "@/lib/auth-context";
 import { useCreatorSuggestions } from "@/lib/social";
 import { fetchCreators, fetchFeedPage, fetchOutfits, type FeedKind, type OutfitCard } from "@/lib/public-data";
 import { isStyleKey, type StyleKey } from "@/lib/styles";
-import { DEFAULT_OG_IMAGE, SITE_URL, BRAND_COMPACT } from "@/lib/site";
+import { DEFAULT_OG_IMAGE, SITE_URL, BRAND_COMPACT, SITE_JSON_LD } from "@/lib/site";
 import { CreatorRow } from "@/components/vitrine/CreatorCard";
 import { FeedSection } from "@/components/vitrine/FeedSection";
 
@@ -31,12 +31,18 @@ export const Route = createFileRoute("/")({
   },
   head: () => ({
     meta: [
-      { title: `${BRAND_COMPACT} — Le look de tes créateurs, pièce par pièce` },
-      { name: "description", content: "Retrouve chaque tenue de tes créateurs TikTok et Instagram préférés, avec le lien de chaque vêtement. Streetwear, clean girl, old money…" },
+      { title: `${BRAND_COMPACT} — Le look vu sur TikTok, pièce par pièce` },
+      {
+        name: "description",
+        content:
+          "Trouve où acheter les vêtements vus sur TikTok et Instagram : chaque tenue de tes créateurs avec le lien de chaque pièce. Streetwear, old money, Y2K…",
+      },
       { property: "og:url", content: SITE_URL },
       { property: "og:image", content: DEFAULT_OG_IMAGE },
     ],
     links: [{ rel: "canonical", href: SITE_URL }],
+    // Fiche d'identité pour Google (nom du site, variantes, logo, comptes, recherche), comme les grands sites
+    scripts: [{ type: "application/ld+json", children: JSON.stringify(SITE_JSON_LD).replace(/</g, "\\u003c") }],
   }),
   component: Home,
 });

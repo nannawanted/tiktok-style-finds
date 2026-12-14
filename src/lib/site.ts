@@ -36,3 +36,38 @@ export function clip(text: string, max = 155) {
   const t = text.replace(/\s+/g, " ").trim();
   return t.length <= max ? t : `${t.slice(0, max - 1).replace(/\s+\S*$/, "")}…`;
 }
+
+/**
+ * Données structurées du site (schema.org), placées sur la page d'accueil.
+ * Elles aident Google à reconnaître la marque (même mal écrite : alternateName),
+ * à afficher son logo et ses réseaux, et à proposer la recherche du site.
+ */
+export const SITE_JSON_LD = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      url: `${SITE_URL}/`,
+      name: BRAND_NAME,
+      alternateName: ["HurryFashion", "Hurry", "Hurrry Fashion", "hurryfashion.com", "Wanted Fashion"],
+      inLanguage: ["fr", "en"],
+      publisher: { "@id": `${SITE_URL}/#organization` },
+      potentialAction: {
+        "@type": "SearchAction",
+        target: { "@type": "EntryPoint", urlTemplate: `${SITE_URL}/explorer?q={search_term_string}` },
+        "query-input": "required name=search_term_string",
+      },
+    },
+    {
+      "@type": "Organization",
+      "@id": `${SITE_URL}/#organization`,
+      name: BRAND_NAME,
+      alternateName: ["HurryFashion", "Hurrry Fashion"],
+      url: `${SITE_URL}/`,
+      logo: `${SITE_URL}/logo.png`,
+      email: CONTACT_EMAIL,
+      sameAs: [SOCIAL_LINKS.instagram, SOCIAL_LINKS.tiktok, SOCIAL_LINKS.x],
+    },
+  ],
+};

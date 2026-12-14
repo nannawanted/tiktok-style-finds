@@ -36,6 +36,7 @@ import { Route as CreatorUsernameRouteImport } from './routes/creator.$username'
 import { Route as GoProductIdRouteImport } from './routes/go.$productId'
 import { Route as PostIdRouteImport } from './routes/post.$id'
 import { Route as RapportTokenRouteImport } from './routes/rapport.$token'
+import { Route as StyleStyleRouteImport } from './routes/style.$style'
 import { Route as AuthenticatedDashboardIndexRouteImport } from './routes/_authenticated/dashboard/index'
 import { Route as AuthenticatedDashboardBrandsRouteImport } from './routes/_authenticated/dashboard/brands'
 import { Route as AuthenticatedDashboardDossierRouteImport } from './routes/_authenticated/dashboard/dossier'
@@ -188,6 +189,11 @@ const RapportTokenRoute = RapportTokenRouteImport.update({
   path: '/rapport/$token',
   getParentRoute: () => rootRouteImport,
 } as any)
+const StyleStyleRoute = StyleStyleRouteImport.update({
+  id: '/style/$style',
+  path: '/style/$style',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthenticatedDashboardIndexRoute =
   AuthenticatedDashboardIndexRouteImport.update({
     id: '/dashboard/',
@@ -300,6 +306,7 @@ export interface FileRoutesByFullPath {
   '/go/$productId': typeof GoProductIdRoute
   '/post/$id': typeof PostIdRoute
   '/rapport/$token': typeof RapportTokenRoute
+  '/style/$style': typeof StyleStyleRoute
   '/dashboard/brands': typeof AuthenticatedDashboardBrandsRoute
   '/dashboard/dossier': typeof AuthenticatedDashboardDossierRoute
   '/dashboard/earnings': typeof AuthenticatedDashboardEarningsRoute
@@ -342,6 +349,7 @@ export interface FileRoutesByTo {
   '/go/$productId': typeof GoProductIdRoute
   '/post/$id': typeof PostIdRoute
   '/rapport/$token': typeof RapportTokenRoute
+  '/style/$style': typeof StyleStyleRoute
   '/dashboard/brands': typeof AuthenticatedDashboardBrandsRoute
   '/dashboard/dossier': typeof AuthenticatedDashboardDossierRoute
   '/dashboard/earnings': typeof AuthenticatedDashboardEarningsRoute
@@ -386,6 +394,7 @@ export interface FileRoutesById {
   '/go/$productId': typeof GoProductIdRoute
   '/post/$id': typeof PostIdRoute
   '/rapport/$token': typeof RapportTokenRoute
+  '/style/$style': typeof StyleStyleRoute
   '/_authenticated/dashboard/brands': typeof AuthenticatedDashboardBrandsRoute
   '/_authenticated/dashboard/dossier': typeof AuthenticatedDashboardDossierRoute
   '/_authenticated/dashboard/earnings': typeof AuthenticatedDashboardEarningsRoute
@@ -430,6 +439,7 @@ export interface FileRouteTypes {
     | '/go/$productId'
     | '/post/$id'
     | '/rapport/$token'
+    | '/style/$style'
     | '/dashboard/brands'
     | '/dashboard/dossier'
     | '/dashboard/earnings'
@@ -472,6 +482,7 @@ export interface FileRouteTypes {
     | '/go/$productId'
     | '/post/$id'
     | '/rapport/$token'
+    | '/style/$style'
     | '/dashboard/brands'
     | '/dashboard/dossier'
     | '/dashboard/earnings'
@@ -515,6 +526,7 @@ export interface FileRouteTypes {
     | '/go/$productId'
     | '/post/$id'
     | '/rapport/$token'
+    | '/style/$style'
     | '/_authenticated/dashboard/brands'
     | '/_authenticated/dashboard/dossier'
     | '/_authenticated/dashboard/earnings'
@@ -557,6 +569,7 @@ export interface RootRouteChildren {
   GoProductIdRoute: typeof GoProductIdRoute
   PostIdRoute: typeof PostIdRoute
   RapportTokenRoute: typeof RapportTokenRoute
+  StyleStyleRoute: typeof StyleStyleRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -750,6 +763,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RapportTokenRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/style/$style': {
+      id: '/style/$style'
+      path: '/style/$style'
+      fullPath: '/style/$style'
+      preLoaderRoute: typeof StyleStyleRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_authenticated/dashboard/': {
       id: '/_authenticated/dashboard/'
       path: '/dashboard'
@@ -922,6 +942,7 @@ const rootRouteChildren: RootRouteChildren = {
   GoProductIdRoute: GoProductIdRoute,
   PostIdRoute: PostIdRoute,
   RapportTokenRoute: RapportTokenRoute,
+  StyleStyleRoute: StyleStyleRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

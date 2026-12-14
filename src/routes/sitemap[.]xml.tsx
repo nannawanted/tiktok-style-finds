@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
 import { absoluteUrl, outfitPath, profilePath } from "@/lib/site";
+import { STYLE_KEYS } from "@/lib/styles";
 
 // Plan du site pour Google : toutes les tenues et tous les profils publics.
 async function buildSitemap() {
@@ -16,6 +17,7 @@ async function buildSitemap() {
     url(absoluteUrl("/createurs")),
     url(absoluteUrl("/rejoindre")),
     url(absoluteUrl("/explorer")),
+    ...STYLE_KEYS.map((s) => url(absoluteUrl(`/style/${s}`))),
     ...(creators ?? []).filter((c) => c.username).map((c) => url(absoluteUrl(profilePath(c.username!)), c.created_at)),
     ...(posts ?? []).map((p) => url(absoluteUrl(outfitPath(p.id)), p.created_at)),
   ].join("");
