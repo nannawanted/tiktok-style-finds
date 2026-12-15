@@ -9,7 +9,8 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { toast } from "sonner";
 import { VisualIndexer } from "@/components/vitrine/VisualIndexer";
 import { REPORT_ALERT_THRESHOLD, useModerationQueue, useMyAccountStatus, usePinPost } from "@/lib/social";
-import { ArrowUpRight, BarChart3, ShieldAlert, ExternalLink, Eye, EyeOff, Heart, Link2, MoreHorizontal, MousePointerClick, Pencil, Pin, PinOff, Plus, Settings, Shirt, Trash2 } from "lucide-react";
+import { ArrowUpRight, BarChart3, ShieldAlert, ExternalLink, Eye, EyeOff, Heart, Link2, MoreHorizontal, MousePointerClick, Pencil, Pin, PinOff, Plus, Settings, Shirt, Trash2, Crown, ChevronRight } from "lucide-react";
+import { useMyReferrals, REFERRALS_FOR_FOUNDER } from "@/lib/referral";
 import { Avatar } from "@/components/vitrine/OutfitCard";
 import { absoluteUrl, outfitPath, profilePath, BRAND_NAME } from "@/lib/site";
 import {
@@ -197,6 +198,8 @@ function Dashboard() {
         <p className="mt-4 rounded-3xl bg-destructive/10 p-4 text-sm font-semibold leading-relaxed text-destructive">{t("moderation.blockedBanner")}</p>
       )}
 
+      <ReferralCard />
+
       {/* CHIFFRES */}
       <dl className="mt-5 grid grid-cols-4 gap-2">
         {[
@@ -348,5 +351,30 @@ function Dashboard() {
         </AlertDialogContent>
       </AlertDialog>
     </main>
+  );
+}
+
+/** Raccourci vers le parrainage : progression vers le badge « Créateur fondateur ». */
+function ReferralCard() {
+  const { t } = useTranslation();
+  const { data } = useMyReferrals();
+  if (!data) return null;
+  const done = !!data.founder_rank;
+  if (!done && data.places_left === 0) return null;
+  return (
+    <Link to="/dashboard/parrainage" className="mt-4 flex items-center gap-3 rounded-3xl bg-surface p-4 ring-1 ring-[#C9A227]/40 transition-transform active:scale-[.99]">
+      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#C9A227] text-white">
+        <Crown className="h-5 w-5" aria-hidden="true" />
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="block font-bold">{done ? t("referral.badgeLabel").replace("{n}", String(data.founder_rank)) : t("referral.cardTitle")}</span>
+        <span className="block text-sm text-foreground/65">
+          {done
+            ? t("referral.cardDone")
+            : `${t("referral.progress").replace("{n}", String(Math.min(data.validated, REFERRALS_FOR_FOUNDER)))} · ${t("referral.placesLeft").replace("{n}", String(data.places_left))}`}
+        </span>
+      </span>
+      <ChevronRight className="h-5 w-5 shrink-0 text-foreground/40" aria-hidden="true" />
+    </Link>
   );
 }

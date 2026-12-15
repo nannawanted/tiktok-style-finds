@@ -238,7 +238,7 @@ export function useCollectionActions() {
 
 export type NotificationRow = {
   id: string;
-  type: "new_post" | "new_follower" | "likes_milestone";
+  type: "new_post" | "new_follower" | "likes_milestone" | "referral_validated" | "founder";
   actor_id: string | null;
   post_id: string | null;
   count: number | null;

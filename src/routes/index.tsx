@@ -1,9 +1,9 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { ArrowRight, Camera, Play } from "lucide-react";
+import { ArrowRight, Camera, Crown, Play } from "lucide-react";
 import { useTranslation } from "@/lib/i18n";
 import { useAuth } from "@/lib/auth-context";
 import { useCreatorSuggestions } from "@/lib/social";
-import { fetchCreators, fetchFeedPage, fetchOutfits, type FeedKind, type OutfitCard } from "@/lib/public-data";
+import { fetchCreators, fetchFeedPage, fetchFounders, fetchOutfits, type FeedKind, type OutfitCard } from "@/lib/public-data";
 import { isStyleKey, type StyleKey } from "@/lib/styles";
 import { DEFAULT_OG_IMAGE, SITE_URL, BRAND_COMPACT, SITE_JSON_LD } from "@/lib/site";
 import { CreatorRow } from "@/components/vitrine/CreatorCard";
@@ -21,13 +21,15 @@ export const Route = createFileRoute("/")({
   loader: async ({ deps }) => {
     // Première page « Tendances » fabriquée côté serveur (Google + affichage immédiat)
     // Réseau lent ou coupé : la page s'affiche quand même, le fil réessaie de son côté
-    const [firstPage, creators, weekTop] = await Promise.all([
+    const [firstPage, creators, weekTop, founders] = await Promise.all([
       fetchFeedPage({ kind: "trending", style: deps.style, page: 0 }).catch(() => undefined),
       fetchCreators({ style: deps.style, limit: 12, withLooks: true }).catch(() => []),
       // Le carrousel du haut montre toujours les tenues les plus aimées de la semaine
       deps.style ? fetchOutfits({ sort: "trending", limit: 6 }).catch(() => null) : Promise.resolve(null),
+      // Les « Créateurs fondateurs » (100 max) : mis en avant sur l'accueil, comme promis dans /parrainage
+      fetchFounders(100).catch(() => []),
     ]);
-    return { firstPage, creators, hero: weekTop ?? (firstPage ?? []).slice(0, 6) };
+    return { firstPage, creators, founders, hero: weekTop ?? (firstPage ?? []).slice(0, 6) };
   },
   head: () => ({
     meta: [
@@ -105,7 +107,7 @@ function Home() {
   const { user } = useAuth();
   const navigate = useNavigate({ from: "/" });
   const { style, tab } = Route.useSearch();
-  const { firstPage, creators, hero } = Route.useLoaderData();
+  const { firstPage, creators, founders, hero } = Route.useLoaderData();
   const suggestions = useCreatorSuggestions(creators);
 
   return (
@@ -126,6 +128,21 @@ function Home() {
         </div>
         <HeroCollage outfits={hero} />
       </section>
+
+      {founders.length > 0 && (
+        <section className="mx-auto mb-10 max-w-7xl px-4 md:px-6">
+          <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
+            <h2 className="font-display inline-flex items-center gap-2 text-3xl font-bold">
+              <Crown className="h-7 w-7 text-[#C9A227]" aria-hidden="true" />
+              {t("referral.homeTitle")}
+            </h2>
+            <Link to="/parrainage" className="group inline-flex items-center gap-1 text-sm font-bold text-primary">
+              {t("referral.homeHow")} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+            </Link>
+          </div>
+          <CreatorRow creators={founders} />
+        </section>
+      )}
 
       {suggestions.creators.length > 0 && (
         <section className="mx-auto mb-10 max-w-7xl px-4 md:px-6">

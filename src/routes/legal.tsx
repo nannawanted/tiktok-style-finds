@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ChevronRight, Cookie, FileText, Gavel, Landmark, Lock, ShieldCheck, Users } from "lucide-react";
+import { ChevronRight, Cookie, Crown, FileText, Gavel, Landmark, Lock, ShieldCheck, Users } from "lucide-react";
 import { useTranslation } from "@/lib/i18n";
 import { LEGAL_PAGES, type LegalPath } from "@/components/legal/legal-pages";
 import { ContactMail } from "@/components/legal/LegalPage";
@@ -18,6 +18,7 @@ const ICONS: Record<LegalPath, typeof FileText> = {
   "/cookies": Cookie,
   "/droits-auteur": ShieldCheck,
   "/dsa": Gavel,
+  "/parrainage": Crown,
   "/mentions-legales": Landmark,
 };
 

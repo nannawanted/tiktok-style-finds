@@ -23,6 +23,7 @@ import { Route as LegalRouteImport } from './routes/legal'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as MentionsLegalesRouteImport } from './routes/mentions-legales'
 import { Route as MotDePasseOublieRouteImport } from './routes/mot-de-passe-oublie'
+import { Route as ParrainageRouteImport } from './routes/parrainage'
 import { Route as ReglesRouteImport } from './routes/regles'
 import { Route as ReinitialiserMotDePasseRouteImport } from './routes/reinitialiser-mot-de-passe'
 import { Route as RejoindreRouteImport } from './routes/rejoindre'
@@ -42,6 +43,7 @@ import { Route as AuthenticatedDashboardBrandsRouteImport } from './routes/_auth
 import { Route as AuthenticatedDashboardDossierRouteImport } from './routes/_authenticated/dashboard/dossier'
 import { Route as AuthenticatedDashboardEarningsRouteImport } from './routes/_authenticated/dashboard/earnings'
 import { Route as AuthenticatedDashboardModerationRouteImport } from './routes/_authenticated/dashboard/moderation'
+import { Route as AuthenticatedDashboardParrainageRouteImport } from './routes/_authenticated/dashboard/parrainage'
 import { Route as AuthenticatedDashboardRapportMarqueRouteImport } from './routes/_authenticated/dashboard/rapport-marque'
 import { Route as AuthenticatedDashboardSalesRouteImport } from './routes/_authenticated/dashboard/sales'
 import { Route as AuthenticatedDashboardSettingsRouteImport } from './routes/_authenticated/dashboard/settings'
@@ -120,6 +122,11 @@ const MentionsLegalesRoute = MentionsLegalesRouteImport.update({
 const MotDePasseOublieRoute = MotDePasseOublieRouteImport.update({
   id: '/mot-de-passe-oublie',
   path: '/mot-de-passe-oublie',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ParrainageRoute = ParrainageRouteImport.update({
+  id: '/parrainage',
+  path: '/parrainage',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ReglesRoute = ReglesRouteImport.update({
@@ -224,6 +231,12 @@ const AuthenticatedDashboardModerationRoute =
     path: '/dashboard/moderation',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedDashboardParrainageRoute =
+  AuthenticatedDashboardParrainageRouteImport.update({
+    id: '/dashboard/parrainage',
+    path: '/dashboard/parrainage',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedDashboardRapportMarqueRoute =
   AuthenticatedDashboardRapportMarqueRouteImport.update({
     id: '/dashboard/rapport-marque',
@@ -293,6 +306,7 @@ export interface FileRoutesByFullPath {
   '/login': typeof LoginRoute
   '/mentions-legales': typeof MentionsLegalesRoute
   '/mot-de-passe-oublie': typeof MotDePasseOublieRoute
+  '/parrainage': typeof ParrainageRoute
   '/regles': typeof ReglesRoute
   '/reinitialiser-mot-de-passe': typeof ReinitialiserMotDePasseRoute
   '/rejoindre': typeof RejoindreRoute
@@ -311,6 +325,7 @@ export interface FileRoutesByFullPath {
   '/dashboard/dossier': typeof AuthenticatedDashboardDossierRoute
   '/dashboard/earnings': typeof AuthenticatedDashboardEarningsRoute
   '/dashboard/moderation': typeof AuthenticatedDashboardModerationRoute
+  '/dashboard/parrainage': typeof AuthenticatedDashboardParrainageRoute
   '/dashboard/rapport-marque': typeof AuthenticatedDashboardRapportMarqueRoute
   '/dashboard/sales': typeof AuthenticatedDashboardSalesRoute
   '/dashboard/settings': typeof AuthenticatedDashboardSettingsRoute
@@ -336,6 +351,7 @@ export interface FileRoutesByTo {
   '/login': typeof LoginRoute
   '/mentions-legales': typeof MentionsLegalesRoute
   '/mot-de-passe-oublie': typeof MotDePasseOublieRoute
+  '/parrainage': typeof ParrainageRoute
   '/regles': typeof ReglesRoute
   '/reinitialiser-mot-de-passe': typeof ReinitialiserMotDePasseRoute
   '/rejoindre': typeof RejoindreRoute
@@ -354,6 +370,7 @@ export interface FileRoutesByTo {
   '/dashboard/dossier': typeof AuthenticatedDashboardDossierRoute
   '/dashboard/earnings': typeof AuthenticatedDashboardEarningsRoute
   '/dashboard/moderation': typeof AuthenticatedDashboardModerationRoute
+  '/dashboard/parrainage': typeof AuthenticatedDashboardParrainageRoute
   '/dashboard/rapport-marque': typeof AuthenticatedDashboardRapportMarqueRoute
   '/dashboard/sales': typeof AuthenticatedDashboardSalesRoute
   '/dashboard/settings': typeof AuthenticatedDashboardSettingsRoute
@@ -381,6 +398,7 @@ export interface FileRoutesById {
   '/login': typeof LoginRoute
   '/mentions-legales': typeof MentionsLegalesRoute
   '/mot-de-passe-oublie': typeof MotDePasseOublieRoute
+  '/parrainage': typeof ParrainageRoute
   '/regles': typeof ReglesRoute
   '/reinitialiser-mot-de-passe': typeof ReinitialiserMotDePasseRoute
   '/rejoindre': typeof RejoindreRoute
@@ -399,6 +417,7 @@ export interface FileRoutesById {
   '/_authenticated/dashboard/dossier': typeof AuthenticatedDashboardDossierRoute
   '/_authenticated/dashboard/earnings': typeof AuthenticatedDashboardEarningsRoute
   '/_authenticated/dashboard/moderation': typeof AuthenticatedDashboardModerationRoute
+  '/_authenticated/dashboard/parrainage': typeof AuthenticatedDashboardParrainageRoute
   '/_authenticated/dashboard/rapport-marque': typeof AuthenticatedDashboardRapportMarqueRoute
   '/_authenticated/dashboard/sales': typeof AuthenticatedDashboardSalesRoute
   '/_authenticated/dashboard/settings': typeof AuthenticatedDashboardSettingsRoute
@@ -426,6 +445,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/mentions-legales'
     | '/mot-de-passe-oublie'
+    | '/parrainage'
     | '/regles'
     | '/reinitialiser-mot-de-passe'
     | '/rejoindre'
@@ -444,6 +464,7 @@ export interface FileRouteTypes {
     | '/dashboard/dossier'
     | '/dashboard/earnings'
     | '/dashboard/moderation'
+    | '/dashboard/parrainage'
     | '/dashboard/rapport-marque'
     | '/dashboard/sales'
     | '/dashboard/settings'
@@ -469,6 +490,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/mentions-legales'
     | '/mot-de-passe-oublie'
+    | '/parrainage'
     | '/regles'
     | '/reinitialiser-mot-de-passe'
     | '/rejoindre'
@@ -487,6 +509,7 @@ export interface FileRouteTypes {
     | '/dashboard/dossier'
     | '/dashboard/earnings'
     | '/dashboard/moderation'
+    | '/dashboard/parrainage'
     | '/dashboard/rapport-marque'
     | '/dashboard/sales'
     | '/dashboard/settings'
@@ -513,6 +536,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/mentions-legales'
     | '/mot-de-passe-oublie'
+    | '/parrainage'
     | '/regles'
     | '/reinitialiser-mot-de-passe'
     | '/rejoindre'
@@ -531,6 +555,7 @@ export interface FileRouteTypes {
     | '/_authenticated/dashboard/dossier'
     | '/_authenticated/dashboard/earnings'
     | '/_authenticated/dashboard/moderation'
+    | '/_authenticated/dashboard/parrainage'
     | '/_authenticated/dashboard/rapport-marque'
     | '/_authenticated/dashboard/sales'
     | '/_authenticated/dashboard/settings'
@@ -558,6 +583,7 @@ export interface RootRouteChildren {
   LoginRoute: typeof LoginRoute
   MentionsLegalesRoute: typeof MentionsLegalesRoute
   MotDePasseOublieRoute: typeof MotDePasseOublieRoute
+  ParrainageRoute: typeof ParrainageRoute
   ReglesRoute: typeof ReglesRoute
   ReinitialiserMotDePasseRoute: typeof ReinitialiserMotDePasseRoute
   RejoindreRoute: typeof RejoindreRoute
@@ -670,6 +696,13 @@ declare module '@tanstack/react-router' {
       path: '/mot-de-passe-oublie'
       fullPath: '/mot-de-passe-oublie'
       preLoaderRoute: typeof MotDePasseOublieRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/parrainage': {
+      id: '/parrainage'
+      path: '/parrainage'
+      fullPath: '/parrainage'
+      preLoaderRoute: typeof ParrainageRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/regles': {
@@ -805,6 +838,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedDashboardModerationRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/dashboard/parrainage': {
+      id: '/_authenticated/dashboard/parrainage'
+      path: '/dashboard/parrainage'
+      fullPath: '/dashboard/parrainage'
+      preLoaderRoute: typeof AuthenticatedDashboardParrainageRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/dashboard/rapport-marque': {
       id: '/_authenticated/dashboard/rapport-marque'
       path: '/dashboard/rapport-marque'
@@ -878,6 +918,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedDashboardDossierRoute: typeof AuthenticatedDashboardDossierRoute
   AuthenticatedDashboardEarningsRoute: typeof AuthenticatedDashboardEarningsRoute
   AuthenticatedDashboardModerationRoute: typeof AuthenticatedDashboardModerationRoute
+  AuthenticatedDashboardParrainageRoute: typeof AuthenticatedDashboardParrainageRoute
   AuthenticatedDashboardRapportMarqueRoute: typeof AuthenticatedDashboardRapportMarqueRoute
   AuthenticatedDashboardSalesRoute: typeof AuthenticatedDashboardSalesRoute
   AuthenticatedDashboardSettingsRoute: typeof AuthenticatedDashboardSettingsRoute
@@ -897,6 +938,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedDashboardDossierRoute: AuthenticatedDashboardDossierRoute,
   AuthenticatedDashboardEarningsRoute: AuthenticatedDashboardEarningsRoute,
   AuthenticatedDashboardModerationRoute: AuthenticatedDashboardModerationRoute,
+  AuthenticatedDashboardParrainageRoute: AuthenticatedDashboardParrainageRoute,
   AuthenticatedDashboardRapportMarqueRoute:
     AuthenticatedDashboardRapportMarqueRoute,
   AuthenticatedDashboardSalesRoute: AuthenticatedDashboardSalesRoute,
@@ -931,6 +973,7 @@ const rootRouteChildren: RootRouteChildren = {
   LoginRoute: LoginRoute,
   MentionsLegalesRoute: MentionsLegalesRoute,
   MotDePasseOublieRoute: MotDePasseOublieRoute,
+  ParrainageRoute: ParrainageRoute,
   ReglesRoute: ReglesRoute,
   ReinitialiserMotDePasseRoute: ReinitialiserMotDePasseRoute,
   RejoindreRoute: RejoindreRoute,

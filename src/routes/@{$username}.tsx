@@ -1,4 +1,5 @@
 import { IMMUTABLE_CACHE, shrinkImage } from "@/lib/shrink-image";
+import { FounderBadge } from "@/components/referral/FounderBadge";
 import { useRef, useState } from "react";
 import { createFileRoute, Link, notFound, useRouter } from "@tanstack/react-router";
 import { Camera, Instagram, Music2, Plus } from "lucide-react";
@@ -182,6 +183,11 @@ function ProfileContent() {
           )}
         </div>
         <h1 className="font-display fade-up mt-3 text-3xl font-bold">@{creator.username}</h1>
+        {creator.founder_rank && (
+          <div className="mt-2">
+            <FounderBadge rank={creator.founder_rank} />
+          </div>
+        )}
         {creator.bio && <p className="mt-2 max-w-md whitespace-pre-line text-[15px] leading-relaxed text-foreground/75">{creator.bio}</p>}
 
         {creator.styles.length > 0 && (

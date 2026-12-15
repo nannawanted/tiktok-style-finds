@@ -16,6 +16,7 @@ async function buildSitemap() {
     url(absoluteUrl("/")),
     url(absoluteUrl("/createurs")),
     url(absoluteUrl("/rejoindre")),
+    url(absoluteUrl("/parrainage")),
     url(absoluteUrl("/explorer")),
     // Pages par style : seulement celles qui ont au moins 3 looks (une page vide n'intéresse pas Google)
     ...STYLE_KEYS.filter((s) => (posts ?? []).filter((p) => (p.styles ?? []).includes(s)).length >= 3).map((s) =>

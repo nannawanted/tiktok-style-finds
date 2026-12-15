@@ -39,7 +39,12 @@ export type CreatorCard = {
   styles: StyleKey[];
   tiktok_url: string | null;
   instagram_url: string | null;
+  /** Numéro de « Créateur fondateur » (1 à 100), sinon null */
+  founder_rank: number | null;
 };
+
+/** Colonnes publiques d'un créateur (toujours les mêmes partout) */
+const CREATOR_COLS = "id, username, bio, profile_image, banner_image, styles, tiktok_url, instagram_url, founder_rank";
 
 const OUTFIT_COLUMNS = "id, title, cover_image, creator_username, creator_id, tiktok_url, styles, views, created_at, pinned_at, cover_thumb, cover_w, cover_h, cover_color, hidden_at, products(id)";
 
@@ -76,6 +81,7 @@ function toCreatorCard(row: {
   styles: string[] | null;
   tiktok_url: string | null;
   instagram_url: string | null;
+  founder_rank?: number | null;
 }): CreatorCard | null {
   if (!row.id || !row.username) return null;
   return {
@@ -87,6 +93,7 @@ function toCreatorCard(row: {
     styles: cleanStyles(row.styles),
     tiktok_url: row.tiktok_url,
     instagram_url: row.instagram_url,
+    founder_rank: row.founder_rank ?? null,
   };
 }
 
@@ -205,7 +212,7 @@ export async function fetchCreators(opts: { style?: StyleKey | null; q?: string;
   const limit = opts.limit ?? 48;
   let query = supabase
     .from("creators_public")
-    .select("id, username, bio, profile_image, banner_image, styles, tiktok_url, instagram_url");
+    .select(CREATOR_COLS);
   if (opts.style) query = query.contains("styles", [opts.style]);
   const q = cleanQuery(opts.q);
   if (q) query = query.or(`username.ilike.%${q}%,bio.ilike.%${q}%`);
@@ -328,7 +335,7 @@ export async function fetchOutfit(id: string): Promise<OutfitDetail | null> {
       .order("position", { ascending: true }),
     supabase
       .from("creators_public")
-      .select("id, username, bio, profile_image, banner_image, styles, tiktok_url, instagram_url")
+      .select(CREATOR_COLS)
       .eq("id", post.creator_id)
       .maybeSingle(),
   ]);
@@ -345,7 +352,7 @@ export async function fetchCreatorProfile(username: string): Promise<{ creator: 
   if (!/^[a-z0-9_.]{3,30}$/.test(clean)) return null;
   const { data: row, error } = await supabase
     .from("creators_public")
-    .select("id, username, bio, profile_image, banner_image, styles, tiktok_url, instagram_url")
+    .select(CREATOR_COLS)
     .eq("username", clean)
     .maybeSingle();
   if (error) throw error;
@@ -366,6 +373,18 @@ export async function fetchOutfitsByIds(ids: string[]): Promise<OutfitCard[]> {
 }
 
 
+/** Les « Créateurs fondateurs » (100 max), dans l'ordre où ils l'ont obtenu */
+export async function fetchFounders(limit = 100): Promise<CreatorCard[]> {
+  const { data, error } = await supabase
+    .from("creators_public")
+    .select(CREATOR_COLS)
+    .not("founder_rank", "is", null)
+    .order("founder_rank", { ascending: true })
+    .limit(limit);
+  if (error) throw error;
+  return (data ?? []).map(toCreatorCard).filter((c): c is CreatorCard => c !== null);
+}
+
 // ——— Abonnements (publics, comme un compte Instagram public) ———
 
 export async function fetchFollowCounts(creatorId: string) {
@@ -380,7 +399,7 @@ async function creatorsByIds(ids: string[]): Promise<CreatorCard[]> {
   if (!ids.length) return [];
   const { data } = await supabase
     .from("creators_public")
-    .select("id, username, bio, profile_image, banner_image, styles, tiktok_url, instagram_url")
+    .select(CREATOR_COLS)
     .in("id", ids.slice(0, 500));
   const pos = new Map(ids.map((id, i) => [id, i]));
   return (data ?? [])
@@ -408,7 +427,7 @@ export async function fetchSuggestions(opts: { styles: StyleKey[]; exclude: stri
   const limit = opts.limit ?? 8;
   const exclude = new Set(opts.exclude);
   const pool: CreatorCard[] = [];
-  const cols = "id, username, bio, profile_image, banner_image, styles, tiktok_url, instagram_url";
+  const cols = CREATOR_COLS;
   if (opts.styles.length) {
     const { data } = await supabase.from("creators_public").select(cols).overlaps("styles", opts.styles).limit(60);
     for (const c of (data ?? []).map(toCreatorCard)) if (c && !exclude.has(c.id)) pool.push(c);

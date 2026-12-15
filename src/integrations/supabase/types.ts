@@ -130,6 +130,9 @@ export type Database = {
           banner_image: string | null
           bio: string | null
           created_at: string | null
+          founder_at: string | null
+          founder_rank: number | null
+          referred_by: string | null
           id: string
           is_admin: boolean
           last_known_ip: string | null
@@ -516,6 +519,7 @@ export type Database = {
       creators_public: {
         Row: {
           banner_image: string | null
+          founder_rank: number | null
           bio: string | null
           created_at: string | null
           id: string | null

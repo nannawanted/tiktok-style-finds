@@ -17,6 +17,7 @@ import { LanguageProvider, useTranslation } from "../lib/i18n";
 import { Header } from "../components/Header";
 import { Footer } from "../components/Footer";
 import { CookieConsent } from "../components/CookieConsent";
+import { InviteCatcher } from "../components/referral/InviteCatcher";
 import { Toaster } from "../components/ui/sonner";
 import { OfflineBanner } from "../components/OfflineBanner";
 import { AnalyticsTracker } from "../components/AnalyticsTracker";
@@ -136,6 +137,7 @@ function RootComponent() {
             <Outlet />
             <Footer />
             <CookieConsent />
+            <InviteCatcher />
             <OfflineBanner />
             <AnalyticsTracker />
             <TwoFactorGate />

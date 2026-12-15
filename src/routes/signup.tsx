@@ -17,6 +17,7 @@ import { createCreatorProfile } from "@/lib/create-creator-profile";
 import { TurnstileWidget } from "@/components/TurnstileWidget";
 import { CAPTCHA_ENABLED } from "@/lib/captcha";
 import { USERNAME_PATTERN, isReservedUsername } from "@/lib/username-rules";
+import { captureInvite, clearInvite, storedInvite } from "@/lib/invite";
 
 import { BRAND_NAME } from "@/lib/site";
 export const Route = createFileRoute("/signup")({
@@ -47,6 +48,12 @@ function SignupPage() {
     };
   }, [password]);
   const [username, setUsername] = useState("");
+  // Parrain (lien d'invitation) : relu sur l'appareil, revérifié par le serveur
+  const [invitedBy, setInvitedBy] = useState<string | null>(null);
+  useEffect(() => {
+    captureInvite();
+    setInvitedBy(storedInvite());
+  }, []);
   const [birth, setBirth] = useState({ d: "", m: "", y: "" });
   const [loading, setLoading] = useState(false);
   const [captchaToken, setCaptchaToken] = useState("");
@@ -132,7 +139,7 @@ function SignupPage() {
       // Le username est enregistré dans les métadonnées du compte : c'est le
       // serveur qui le relit pour créer le profil (jamais une valeur envoyée
       // directement par le navigateur à la création du profil).
-      options: { emailRedirectTo: window.location.origin, data: { username: clean, birth_date: birthDate, language: lang } },
+      options: { emailRedirectTo: window.location.origin, data: { username: clean, birth_date: birthDate, language: lang, ...(invitedBy && invitedBy !== clean ? { invited_by: invitedBy } : {}) } },
     });
     if (error || !data.user) {
       setLoading(false);
@@ -157,6 +164,7 @@ function SignupPage() {
     }
 
     setLoading(false);
+    clearInvite();
 
     // Si la confirmation d'email est activée côté Supabase, aucune session
     // n'est retournée tant que le lien reçu par email n'a pas été cliqué.
@@ -175,6 +183,11 @@ function SignupPage() {
       <div className="rounded-xl bg-white p-6 shadow-card">
         <h1 className="text-2xl font-black">{t("auth.signupTitle")}</h1>
         <p className="mt-1 text-sm text-muted-foreground">{t("auth.signupSubtitle")}</p>
+        {invitedBy && (
+          <p className="mt-3 rounded-xl bg-card px-3 py-2 text-sm">
+            {t("referral.invitedBy").replace("{name}", `@${invitedBy}`)}
+          </p>
+        )}
         <form onSubmit={onSubmit} className="mt-6 space-y-4">
           <div>
             <Label htmlFor="username">{t("auth.username")}</Label>

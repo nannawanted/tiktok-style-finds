@@ -4,6 +4,7 @@ import type { SuggestedCreator as CreatorCardData } from "@/lib/public-data";
 import { styleLabelKey } from "@/lib/styles";
 import { Avatar } from "./OutfitCard";
 import { FollowButton } from "./FollowButton";
+import { FounderBadge } from "@/components/referral/FounderBadge";
 
 export function CreatorCard({ creator, index = 0 }: { creator: CreatorCardData; index?: number }) {
   const { t } = useTranslation();
@@ -20,7 +21,10 @@ export function CreatorCard({ creator, index = 0 }: { creator: CreatorCardData; 
         <span className="rounded-full p-[3px] ring-2 ring-primary">
           <Avatar src={creator.profile_image} name={creator.username} className="h-20 w-20 text-xl" />
         </span>
-        <span className="text-[15px] font-bold text-foreground">@{creator.username}</span>
+        <span className="inline-flex items-center gap-1 text-[15px] font-bold text-foreground">
+          @{creator.username}
+          {creator.founder_rank ? <FounderBadge rank={creator.founder_rank} compact /> : null}
+        </span>
       </Link>
       {creator.followsYou && (
         <span className="rounded-full bg-primary/15 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wide text-primary">{t("social.followsYou")}</span>

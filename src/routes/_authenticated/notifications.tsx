@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { Heart, ShieldAlert, Shirt, UserPlus } from "lucide-react";
+import { Crown, Heart, ShieldAlert, Shirt, UserPlus } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useTranslation, type TKey } from "@/lib/i18n";
 
@@ -262,9 +262,13 @@ function NotificationsPage() {
             const actor = n.actor_id ? extra?.actors.get(n.actor_id) : undefined;
             const post = n.post_id ? extra?.posts.get(n.post_id) : undefined;
             const name = actor?.username ? `@${actor.username}` : t("engage.someone");
-            const Icon = n.type === "new_follower" ? UserPlus : n.type === "new_post" ? Shirt : Heart;
+            const Icon = n.type === "new_follower" ? UserPlus : n.type === "new_post" ? Shirt : n.type === "founder" || n.type === "referral_validated" ? Crown : Heart;
             const text =
-              n.type === "new_follower"
+              n.type === "founder"
+                ? t("referral.notifFounder")
+                : n.type === "referral_validated"
+                ? `${name} ${t("referral.notifValidated")}`
+                : n.type === "new_follower"
                 ? `${name} ${t("engage.notifNewFollower")}`
                 : n.type === "new_post"
                   ? `${name} ${t("engage.notifNewPost")}`
@@ -287,7 +291,11 @@ function NotificationsPage() {
                   </span>
                 </span>
                 <div className="min-w-0 flex-1">
-                  {n.type === "new_follower" && actor?.username ? (
+                  {n.type === "founder" || n.type === "referral_validated" ? (
+                    <Link to="/dashboard/parrainage" className="block text-[15px] leading-snug hover:underline">
+                      {text}
+                    </Link>
+                  ) : n.type === "new_follower" && actor?.username ? (
                     <Link to="/@{$username}" params={{ username: actor.username }} className="block text-[15px] leading-snug hover:underline">
                       {text}
                     </Link>

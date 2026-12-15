@@ -87,9 +87,21 @@ export const createCreatorProfile = createServerFn({ method: "POST" })
       return { ok: false, error: "underage" };
     }
 
+    // Parrainage : pseudo du parrain relu dans les métadonnées du compte, revérifié ici
+    // (créateur existant, non bloqué, pas soi-même). Sinon on l'ignore sans bloquer l'inscription.
+    let referredBy: string | null = null;
+    const rawInvite = userData.user.user_metadata?.invited_by;
+    const invite = typeof rawInvite === "string" ? rawInvite.trim().toLowerCase() : "";
+    if (invite && invite !== username && USERNAME_PATTERN.test(invite)) {
+      const { data: ref } = await supabaseAdmin.from("creators").select("id, blocked_at").eq("username", invite).maybeSingle();
+      const r = ref as { id: string; blocked_at: string | null } | null;
+      if (r && !r.blocked_at && r.id !== userData.user.id) referredBy = r.id;
+    }
+
     const { error } = await supabaseAdmin.from("creators").insert({
       id: userData.user.id,
       username,
+      referred_by: referredBy,
       birth_date: birthDate,
       // Preuve de l'acceptation des conditions à l'inscription (version + date)
       terms_version: TERMS_VERSION,
