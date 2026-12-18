@@ -1,7 +1,28 @@
+import { Globe } from "lucide-react";
 import { useTranslation } from "../lib/i18n";
 
-export function LanguageSwitch({ className = "" }: { className?: string }) {
+/**
+ * Choix de la langue.
+ * compact = un seul bouton (globe + langue actuelle) qui bascule FR ⇄ EN,
+ * pour la barre du haut sur téléphone, comme Zara ou Vinted.
+ */
+export function LanguageSwitch({ className = "", compact = false }: { className?: string; compact?: boolean }) {
   const { lang, setLang } = useTranslation();
+
+  if (compact) {
+    const next = lang === "fr" ? "en" : "fr";
+    return (
+      <button
+        type="button"
+        onClick={() => setLang(next)}
+        aria-label={lang === "fr" ? "Langue : français. Passer en anglais" : "Language: English. Switch to French"}
+        className={`flex h-11 items-center gap-1.5 rounded-full bg-surface px-3 text-sm font-bold ${className}`}
+      >
+        <Globe className="h-4 w-4" aria-hidden="true" />
+        {lang.toUpperCase()}
+      </button>
+    );
+  }
 
   return (
     <div className={`flex items-center rounded-full border border-border bg-card p-0.5 text-xs font-bold ${className}`}>

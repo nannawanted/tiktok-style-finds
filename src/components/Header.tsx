@@ -445,13 +445,15 @@ export function Header() {
           )}
         </div>
 
-        {user && <NotificationBell className="ml-auto md:hidden" />}
+        {/* Langue visible directement sur téléphone (pas cachée dans le menu) */}
+        <LanguageSwitch compact className="ml-auto md:hidden" />
+        {user && <NotificationBell className="md:hidden" />}
         <Sheet open={open} onOpenChange={setOpen}>
           <SheetTrigger asChild>
             <button
               type="button"
               aria-label={t("nav2.menu")}
-              className={`${user ? "" : "ml-auto "}flex h-11 w-11 items-center justify-center rounded-full bg-surface md:hidden`}
+              className="flex h-11 w-11 items-center justify-center rounded-full bg-surface md:hidden"
             >
               <Menu className="h-5 w-5" aria-hidden="true" />
             </button>
